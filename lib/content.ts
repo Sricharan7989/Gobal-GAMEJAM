@@ -1,0 +1,292 @@
+import type {
+  FaqItem,
+  NavLink,
+  Prize,
+  Sponsor,
+  TimelineItem,
+  Track,
+} from "./types";
+
+export const event = {
+  name: "PixelForge 2027", // TODO: confirm
+  college: "Your College of Engineering", // TODO: confirm
+  city: "Hyderabad", // TODO: confirm
+  dates: "30–31 January 2027", // TODO: confirm
+  venue: "Main Auditorium and CS Block Labs", // TODO: confirm
+  contactEmail: "hello@example.com", // TODO: confirm
+};
+
+export const hero = {
+  eyebrow: "36-hour gaming hackathon", // TODO: confirm
+  headline: "Build the game you wish existed.",
+  subheadline:
+    "Two days, one campus, and student teams from across India turning ideas into playable builds.",
+  primaryCta: "Register your team",
+  secondaryCta: "Explore tracks",
+};
+
+export const about = {
+  title: "About the hackathon",
+  paragraphs: [
+    "PixelForge is a student-run hackathon for people who love making and breaking games. Bring a team, pick a track and ship something playable before the clock runs out.", // TODO: confirm
+    "Mentors from studios and the developer community are on the floor throughout, so first-timers are as welcome as seasoned jammers.", // TODO: confirm
+  ],
+};
+
+export const sectionHeadings = {
+  tracks: { title: "Tracks", subtitle: "Pick one lane and go deep." },
+  timeline: { title: "Timeline", subtitle: "Two days, start to finish." },
+  prizes: { title: "Prizes", subtitle: "Cash, goodies and bragging rights." },
+  sponsors: { title: "Sponsors", subtitle: "The people making it happen." },
+  faq: { title: "FAQ", subtitle: "Everything you wanted to ask." },
+};
+
+export const cta = {
+  title: "Ready to press start?",
+  description: "Spots are limited. Lock in your team before they fill up.",
+  button: "Register now",
+  footerNote: "Made by students, for students.",
+};
+
+export const tracks: Track[] = [
+  {
+    id: "game-dev",
+    title: "Game Dev",
+    tagline: "Make it fun in 36 hours.",
+    description:
+      "Build an original game in any engine or from scratch. Tight mechanics and a playable loop matter more than scope.",
+    icon: "Gamepad2",
+    accent: "accent",
+  },
+  {
+    id: "ai-in-games",
+    title: "AI in Games",
+    tagline: "Smarter worlds, smarter foes.",
+    description:
+      "Use AI to drive NPC behaviour, procedural content, adaptive difficulty or new kinds of play.",
+    icon: "Bot",
+    accent: "accent",
+  },
+  {
+    id: "web3-gaming",
+    title: "Web3 Gaming",
+    tagline: "Players own the loot.",
+    description:
+      "Experiment with on-chain assets, player-owned economies or decentralised multiplayer. Testnets only.",
+    icon: "Blocks",
+    accent: "accent",
+  },
+  {
+    id: "open-innovation",
+    title: "Open Innovation",
+    tagline: "Break the genre.",
+    description:
+      "Anything play-related: accessibility tools, serious games, hardware controllers or ideas that fit nowhere else.",
+    icon: "Lightbulb",
+    accent: "accent",
+  },
+];
+
+// TODO: confirm the whole schedule
+export const timeline: TimelineItem[] = [
+  {
+    day: 1,
+    time: "09:00",
+    title: "Check-in and breakfast",
+    description: "Collect your ID card and kit, then find your team's desk.",
+  },
+  {
+    day: 1,
+    time: "10:30",
+    title: "Opening ceremony",
+    description: "Rules, tracks, judging criteria and sponsor introductions.",
+  },
+  {
+    day: 1,
+    time: "11:00",
+    title: "Hacking begins",
+    description: "The clock starts. Commit early, commit often.",
+  },
+  {
+    day: 1,
+    time: "18:00",
+    title: "Mentor round",
+    description: "Mentors visit each team to review scope and unblock you.",
+  },
+  {
+    day: 2,
+    time: "00:00",
+    title: "Midnight mini-games",
+    description: "Optional tournament and snacks to keep the energy up.",
+  },
+  {
+    day: 2,
+    time: "17:00",
+    title: "Code freeze and submission",
+    description: "Upload your build, repository link and a short demo video.",
+  },
+  {
+    day: 2,
+    time: "18:00",
+    title: "Demos and judging",
+    description: "Every team gets a short slot to demo a live, playable build.",
+  },
+  {
+    day: 2,
+    time: "21:00",
+    title: "Awards and closing",
+    description: "Winners announced, photos taken, everyone finally sleeps.",
+  },
+];
+
+export const prizes: Prize[] = [
+  {
+    rank: "1st Place",
+    amount: 75000, // TODO: confirm
+    perks: ["Winner's trophy", "Internship interviews", "Sponsor goodie kits"], // TODO: confirm
+    highlight: true,
+  },
+  {
+    rank: "2nd Place",
+    amount: 45000, // TODO: confirm
+    perks: ["Runner-up trophy", "Sponsor goodie kits"], // TODO: confirm
+    highlight: false,
+  },
+  {
+    rank: "3rd Place",
+    amount: 25000, // TODO: confirm
+    perks: ["Certificate of merit", "Sponsor goodie kits"], // TODO: confirm
+    highlight: false,
+  },
+];
+
+export const specialPrizes: Prize[] = [
+  {
+    rank: "Best Game Art",
+    amount: 10000, // TODO: confirm
+    perks: ["Certificate"], // TODO: confirm
+    highlight: false,
+  },
+  {
+    rank: "Best First-Year Team",
+    amount: 10000, // TODO: confirm
+    perks: ["Certificate", "Mentorship session"], // TODO: confirm
+    highlight: false,
+  },
+  {
+    rank: "Players' Choice",
+    amount: 10000, // TODO: confirm
+    perks: ["Certificate"], // TODO: confirm
+    highlight: false,
+  },
+];
+
+// TODO: confirm every sponsor name, tier and URL, and add the logo files
+export const sponsors: Sponsor[] = [
+  {
+    name: "Title Sponsor",
+    logo: "/sponsors/title.svg",
+    tier: "title",
+    url: "https://example.com",
+  },
+  {
+    name: "Gold Sponsor One",
+    logo: "/sponsors/gold-1.svg",
+    tier: "gold",
+    url: "https://example.com",
+  },
+  {
+    name: "Gold Sponsor Two",
+    logo: "/sponsors/gold-2.svg",
+    tier: "gold",
+    url: "https://example.com",
+  },
+  {
+    name: "Silver Sponsor One",
+    logo: "/sponsors/silver-1.svg",
+    tier: "silver",
+    url: "https://example.com",
+  },
+  {
+    name: "Silver Sponsor Two",
+    logo: "/sponsors/silver-2.svg",
+    tier: "silver",
+    url: "https://example.com",
+  },
+  {
+    name: "Community Partner",
+    logo: "/sponsors/partner-community.svg",
+    tier: "partner",
+    url: "https://example.com",
+  },
+  {
+    name: "Media Partner",
+    logo: "/sponsors/partner-media.svg",
+    tier: "partner",
+    url: "https://example.com",
+  },
+  {
+    name: "Food Partner",
+    logo: "/sponsors/partner-food.svg",
+    tier: "partner",
+    url: "https://example.com",
+  },
+];
+
+export const faqs: FaqItem[] = [
+  {
+    question: "Can I participate solo?",
+    answer:
+      "Yes. You can register on your own, and we will help you find teammates at check-in if you want them.", // TODO: confirm
+  },
+  {
+    question: "How big can a team be?",
+    answer:
+      "Up to 4 members. Teams can mix branches, years and colleges.", // TODO: confirm
+  },
+  {
+    question: "Is there a registration fee?",
+    answer: "No, participation is free for all college students.", // TODO: confirm
+  },
+  {
+    question: "Do I need to be an experienced game developer?",
+    answer:
+      "Not at all. Beginners are welcome, and mentors are available throughout the event.", // TODO: confirm
+  },
+  {
+    question: "What should I bring?",
+    answer:
+      "Your laptop and charger, a valid college ID, any controllers or hardware you plan to use, and an extension board if you have one.", // TODO: confirm
+  },
+  {
+    question: "Will food be provided?",
+    answer:
+      "Yes. Meals, snacks and drinks are covered on both days, with vegetarian options.", // TODO: confirm
+  },
+  {
+    question: "Is accommodation available?",
+    answer:
+      "Rest areas are available on campus overnight. Hostel accommodation for outstation participants is limited, so ask us early.", // TODO: confirm
+  },
+  {
+    question: "How are projects judged?",
+    answer:
+      "On gameplay and fun, originality, technical execution, art and polish, and the quality of your demo.", // TODO: confirm
+  },
+];
+
+export const navLinks: NavLink[] = [
+  { id: "about", label: "About", href: "#about" },
+  { id: "tracks", label: "Tracks", href: "#tracks" },
+  { id: "timeline", label: "Timeline", href: "#timeline" },
+  { id: "prizes", label: "Prizes", href: "#prizes" },
+  { id: "sponsors", label: "Sponsors", href: "#sponsors" },
+  { id: "faq", label: "FAQ", href: "#faq" },
+];
+
+// TODO: confirm the route with the backend developer; /register does not exist yet
+export const registerLink: NavLink = {
+  id: "register",
+  label: "Register",
+  href: "/register",
+};
