@@ -17,42 +17,136 @@ export const event = {
 };
 
 export const hero = {
-  eyebrow: "36-hour gaming hackathon", // TODO: confirm
+  eyebrow: "30-hour gaming hackathon", // TODO: confirm
   headline: "Build the game you wish existed.",
-  subheadline:
-    "Two days, one campus, and student teams from across India turning ideas into playable builds.",
+  subheadline: "Two days, one campus, playable games by student teams.",
   primaryCta: "Register your team",
   secondaryCta: "Explore tracks",
+  scrollCue: "Scroll",
+  statsLoading: "Loading",
+  statLabels: {
+    spotsLeft: "Spots left",
+    teams: "Teams registered",
+    prizePool: "Prize pool",
+    duration: "Of hacking",
+  },
+  duration: "30 hrs", // TODO: confirm
 };
 
 export const about = {
+  eyebrow: "The event",
   title: "About the hackathon",
   paragraphs: [
     "PixelForge is a student-run hackathon for people who love making and breaking games. Bring a team, pick a track and ship something playable before the clock runs out.", // TODO: confirm
     "Mentors from studios and the developer community are on the floor throughout, so first-timers are as welcome as seasoned jammers.", // TODO: confirm
   ],
+  bullets: [
+    "Mentors on the floor from start to finish", // TODO: confirm
+    "Meals, snacks and a place to rest included", // TODO: confirm
+    "Open to every branch, year and skill level", // TODO: confirm
+  ],
+  imageLabel: "Event photo", // TODO: confirm, replace the placeholder with a real image
 };
 
 export const sectionHeadings = {
-  tracks: { title: "Tracks", subtitle: "Pick one lane and go deep." },
-  timeline: { title: "Timeline", subtitle: "Two days, start to finish." },
-  prizes: { title: "Prizes", subtitle: "Cash, goodies and bragging rights." },
-  sponsors: { title: "Sponsors", subtitle: "The people making it happen." },
-  faq: { title: "FAQ", subtitle: "Everything you wanted to ask." },
+  tracks: {
+    eyebrow: "Choose your path",
+    title: "Tracks",
+    subtitle: "Pick one lane and go deep.",
+  },
+  timeline: {
+    eyebrow: "Schedule",
+    title: "Timeline",
+    subtitle: "Two days, start to finish.",
+  },
+  prizes: {
+    eyebrow: "Rewards",
+    title: "Prizes",
+    subtitle: "Cash, goodies and bragging rights.",
+  },
+  sponsors: {
+    eyebrow: "Backed by",
+    title: "Sponsors",
+    subtitle: "The people making it happen.",
+  },
+  faq: {
+    eyebrow: "Good to know",
+    title: "FAQ",
+    subtitle: "Everything you wanted to ask.",
+  },
+};
+
+export const trackCardCta = "Learn more";
+
+export const dayLabels = [
+  "Day 1 · Saturday, 30 January", // TODO: confirm
+  "Day 2 · Sunday, 31 January", // TODO: confirm
+];
+
+export const specialPrizesLabel = "Special category prizes";
+
+export const sponsorTierLabels = {
+  title: "Title sponsor",
+  gold: "Gold",
+  silver: "Silver",
+  partner: "Partners",
 };
 
 export const cta = {
   title: "Ready to press start?",
   description: "Spots are limited. Lock in your team before they fill up.",
   button: "Register now",
-  footerNote: "Made by students, for students.",
+  spotsLeft: "spots left",
+  closes: "Registration closes",
+  closed: "Registration is closed",
+  statsLoading: "Checking availability",
+};
+
+export const footer = {
+  navLabel: "Footer",
+  socialLabel: "Social media",
+  note: "Made by students, for students.",
+  copyright: "© 2027 PixelForge. All rights reserved.", // TODO: confirm
+  columns: [
+    {
+      title: "Explore",
+      links: [
+        { label: "About", href: "#about" },
+        { label: "Tracks", href: "#tracks" },
+        { label: "Timeline", href: "#timeline" },
+      ],
+    },
+    {
+      title: "Event",
+      links: [
+        { label: "Prizes", href: "#prizes" },
+        { label: "Sponsors", href: "#sponsors" },
+        { label: "FAQ", href: "#faq" },
+      ],
+    },
+    {
+      title: "Get involved",
+      links: [
+        { label: "Register", href: "/register" },
+        { label: "Email us", href: "mailto:hello@example.com" }, // TODO: confirm
+        { label: "Back to top", href: "#home" },
+      ],
+    },
+  ],
+  // TODO: confirm every social URL
+  socials: [
+    { id: "instagram", label: "Instagram", href: "https://instagram.com" },
+    { id: "discord", label: "Discord", href: "https://discord.com" },
+    { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" },
+    { id: "github", label: "GitHub", href: "https://github.com" },
+  ],
 };
 
 export const tracks: Track[] = [
   {
     id: "game-dev",
     title: "Game Dev",
-    tagline: "Make it fun in 36 hours.",
+    tagline: "Make it fun in 30 hours.",
     description:
       "Build an original game in any engine or from scratch. Tight mechanics and a playable loop matter more than scope.",
     icon: "Gamepad2",
@@ -283,6 +377,16 @@ export const navLinks: NavLink[] = [
   { id: "sponsors", label: "Sponsors", href: "#sponsors" },
   { id: "faq", label: "FAQ", href: "#faq" },
 ];
+
+// The header omits Sponsors; remove the filter to show it there too.
+export const headerLinks = navLinks.filter((link) => link.id !== "sponsors");
+
+export const nav = {
+  label: "Main",
+  menuLabel: "Menu",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+};
 
 // TODO: confirm the route with the backend developer; /register does not exist yet
 export const registerLink: NavLink = {

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { Suspense } from "react";
+import Navbar from "@/components/layout/Navbar";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import "./globals.css";
 
@@ -25,7 +27,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${spaceGrotesk.variable} ${inter.variable} antialiased`}
     >
       <body>
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          {/* usePathname needs a boundary on routes with dynamic params. */}
+          <Suspense>
+            <Navbar />
+          </Suspense>
+          {children}
+        </SmoothScroll>
       </body>
     </html>
   );

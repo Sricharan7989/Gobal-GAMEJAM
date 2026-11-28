@@ -12,6 +12,8 @@
   --border-color-base: #22222e;
   --text-color-hi: #f2f2f5;
   --text-color-lo: #8a8a9a;
+  /* Dark text for accent-filled surfaces. */
+  --text-color-on-accent: var(--background-color-base);
   --color-accent: #00e5a0;
 
   --radius-sm: 6px;
@@ -34,6 +36,8 @@
     color-scheme: dark;
     /* Lenis owns smooth scrolling; native smoothing would fight it. */
     scroll-behavior: auto;
+    /* Keeps the width steady when the mobile menu locks scrolling. */
+    scrollbar-gutter: stable;
     background-color: var(--background-color-base);
   }
 
@@ -41,6 +45,16 @@
     background-color: var(--background-color-base);
     color: var(--text-color-hi);
     font-family: var(--font-body), sans-serif;
+  }
+
+  /* Condensed navbar height, so anchored headings are not hidden under it. */
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  /* Sections receive focus after an anchor jump; no ring around a whole block. */
+  [tabindex="-1"]:focus {
+    outline: none;
   }
 
   h1,

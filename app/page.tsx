@@ -1,33 +1,25 @@
-const sections = [
-  "home",
-  "about",
-  "tracks",
-  "timeline",
-  "prizes",
-  "sponsors",
-  "faq",
-  "cta",
-];
+import About from "@/components/sections/About";
+import CtaFooter from "@/components/sections/CtaFooter";
+import Faq from "@/components/sections/Faq";
+import Hero from "@/components/sections/Hero";
+import Prizes from "@/components/sections/Prizes";
+import Sponsors from "@/components/sections/Sponsors";
+import Timeline from "@/components/sections/Timeline";
+import Tracks from "@/components/sections/Tracks";
 
 export default function Home() {
   return (
-    <main>
-      {sections.map((id) => (
-        <section
-          key={id}
-          id={id}
-          className="flex min-h-screen flex-col items-center justify-center gap-6 border-b border-base px-6"
-        >
-          <h2 className="text-4xl font-bold text-hi">{id}</h2>
-          <p className="text-lo">Placeholder section</p>
-          {/* Temporary: only here to verify anchor jumps until the nav exists. */}
-          {id === "home" && (
-            <a href="#tracks" className="rounded-sm text-accent underline">
-              Jump to #tracks
-            </a>
-          )}
-        </section>
-      ))}
-    </main>
+    <>
+      <main>
+        <Hero />
+        <About />
+        <Tracks />
+        <Timeline />
+        <Prizes />
+        <Sponsors />
+        <Faq />
+      </main>
+      <CtaFooter />
+    </>
   );
 }
