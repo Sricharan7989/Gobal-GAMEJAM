@@ -3,6 +3,7 @@ import Button from "@/components/ui/Button";
 import { cta, registerLink } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { getStats } from "@/lib/mock-data";
+import { CtaFooterMotion } from "./AnimatedSections";
 import Footer from "./Footer";
 
 async function Availability() {
@@ -12,8 +13,12 @@ async function Availability() {
 
   return (
     <p>
-      <span className="text-accent">
-        {stats.spotsLeft} {cta.spotsLeft}
+      <span className="text-accent tabular-nums">
+        {/* The count-up may rewrite this before React hydrates it. */}
+        <span data-count data-value={stats.spotsLeft} suppressHydrationWarning>
+          {stats.spotsLeft}
+        </span>{" "}
+        {cta.spotsLeft}
       </span>
       {" · "}
       {cta.closes}{" "}
@@ -24,10 +29,13 @@ async function Availability() {
 
 export default function CtaFooter() {
   return (
-    <>
+    <CtaFooterMotion>
       <section id="cta" className="py-section lg:py-section-lg">
         <div className="mx-auto flex max-w-site flex-col items-center px-6 text-center">
-          <h2 className="max-w-4xl text-5xl font-bold tracking-tight text-balance md:text-7xl">
+          <h2
+            data-cta-title
+            className="max-w-4xl text-5xl font-bold tracking-tight text-balance md:text-7xl"
+          >
             {cta.title}
           </h2>
           <p className="mt-6 max-w-xl text-lg text-lo">{cta.description}</p>
@@ -36,7 +44,7 @@ export default function CtaFooter() {
               {cta.button}
             </Button>
           </div>
-          <div className="mt-6 text-sm text-lo">
+          <div data-availability className="mt-6 text-sm text-lo">
             <Suspense fallback={<p>{cta.statsLoading}</p>}>
               <Availability />
             </Suspense>
@@ -44,6 +52,6 @@ export default function CtaFooter() {
         </div>
       </section>
       <Footer />
-    </>
+    </CtaFooterMotion>
   );
 }

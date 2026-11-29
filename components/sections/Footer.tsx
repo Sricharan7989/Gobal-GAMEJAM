@@ -24,7 +24,7 @@ export default function Footer() {
             className="grid grid-cols-2 gap-8 sm:grid-cols-3"
           >
             {footer.columns.map((column) => (
-              <div key={column.title}>
+              <div key={column.title} data-footer-column>
                 <h3 className="text-sm font-bold">{column.title}</h3>
                 <ul className="mt-4 space-y-3">
                   {column.links.map(({ label, href }) => (

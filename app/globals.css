@@ -98,6 +98,10 @@
   );
 }
 
+@utility accent-glow {
+  box-shadow: 0 0 32px 0 color-mix(in srgb, var(--color-accent) 28%, transparent);
+}
+
 @utility hero-pulse {
   box-shadow: 0 0 28px 4px color-mix(in srgb, var(--color-accent) 55%, transparent);
 }

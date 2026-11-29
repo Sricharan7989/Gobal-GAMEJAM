@@ -26,6 +26,9 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       gsap.ticker.add(raf);
       gsap.ticker.lagSmoothing(0);
 
+      // Web fonts reflow the page, which moves every trigger position.
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
+
       return () => {
         window.removeEventListener("click", handleAnchorClick);
         setLenis(null);
