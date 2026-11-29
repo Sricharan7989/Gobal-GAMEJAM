@@ -1,21 +1,22 @@
-import { useEffect, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { addAmbient } from "./heroAmbient";
 import { addCounters } from "./heroCounters";
+import { addDesktopExtras } from "./heroDesktop";
+import { withMotion } from "./media";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
-
-const GRID_CELL = 48;
-const MOTION = "(prefers-reduced-motion: no-preference)";
 
 export function useHeroTimeline(
   scope: RefObject<HTMLElement | null>,
   bootDone: boolean,
 ) {
   const [fontsReady, setFontsReady] = useState(false);
+  // Crossing a breakpoint rebuilds the timeline; the intro must not replay.
+  const played = useRef(false);
 
   // SplitText measures glyphs, so it has to wait for the web fonts.
   useEffect(() => {
@@ -37,35 +38,16 @@ export function useHeroTimeline(
 
       const q = gsap.utils.selector(section);
       const part = (name: string) => q(`[data-hero="${name}"]`);
-      const mm = gsap.matchMedia();
 
       // GSAP owns the hidden state from here. This must come before any
       // from() tween, or it would record opacity 0 as the destination.
       delete document.documentElement.dataset.intro;
 
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.from(q("[data-reveal]"), { opacity: 0, duration: 0.3 });
-      });
-
-      mm.add(MOTION, () => {
+      withMotion(({ isDesktop, time }) => {
         const headline = new SplitText(part("headline"), {
           type: "words,chars",
         });
         const tagline = new SplitText(part("tagline"), { type: "words" });
-
-        const grid = gsap.fromTo(
-          part("plane"),
-          { y: 0 },
-          { y: GRID_CELL, duration: 1.2, ease: "none", repeat: -1 },
-        );
-        const idle = (self: ScrollTrigger) => grid.paused(!self.isActive);
-        ScrollTrigger.create({
-          trigger: section,
-          start: "top bottom",
-          end: "bottom top",
-          onToggle: idle,
-          onRefresh: idle,
-        });
 
         gsap.set(headline.chars, {
           transformOrigin: "50% 50% -60px",
@@ -73,7 +55,11 @@ export function useHeroTimeline(
         });
 
         const intro = gsap
-          .timeline()
+          .timeline({
+            onComplete: () => {
+              played.current = true;
+            },
+          })
           .from(part("grid"), { opacity: 0, duration: 0.4 }, 0)
           .from(part("glow"), { scale: 0, duration: 0.4 }, 0)
           .from(
@@ -97,28 +83,12 @@ export function useHeroTimeline(
             1.4,
           )
           .from(part("stat"), { y: 24, opacity: 0, stagger: 0.1 }, 1.6)
-          .from(part("cue"), { opacity: 0 }, 2)
-          .fromTo(
-            part("arrow"),
-            { y: 0 },
-            { y: 8, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: -1 },
-            2,
-          );
+          .from(part("cue"), { opacity: 0 }, 2);
         const restoreCounts = addCounters(intro, part("stat"), 1.6);
+        intro.timeScale(1 / time(1));
+        if (played.current) intro.progress(1);
 
-        gsap
-          .timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: {
-              trigger: section,
-              start: "top top",
-              end: "bottom top",
-              scrub: true,
-            },
-          })
-          .to(q('[data-exit="headline"]'), { y: -80, opacity: 0 }, 0)
-          .to(q('[data-exit="stats"]'), { y: -40 }, 0)
-          .to(q('[data-exit="grid"]'), { opacity: 0.2 }, 0);
+        if (isDesktop) addDesktopExtras(section, q);
 
         return () => {
           headline.revert();
@@ -127,7 +97,13 @@ export function useHeroTimeline(
         };
       });
 
-      mm.add(`(min-width: 1024px) and ${MOTION}`, () => addAmbient(q));
+      // Cursor effects need a wide screen with a mouse.
+      withMotion(
+        ({ hasCursor, matches }) => {
+          if (hasCursor && matches.wide) return addAmbient(q);
+        },
+        { wide: "(min-width: 1024px)" },
+      );
     },
     { scope, dependencies: [start], revertOnUpdate: true },
   );

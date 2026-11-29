@@ -3,6 +3,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { isAnchorScrolling } from "./lenis";
+import { motionTime, withMotion } from "./media";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -26,10 +27,10 @@ export function useNavbarScroll(
         onRefresh: sync,
       });
 
-      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      withMotion(({ time }) => {
         const hide = gsap.to(scope.current, {
           y: -100,
-          duration: 0.3,
+          duration: time(0.3),
           paused: true,
         });
         hideTween.current = hide;
@@ -59,10 +60,7 @@ export function useNavbarScroll(
   // 80px to 64px and the content moves up by half the difference.
   useGSAP(
     () => {
-      const reduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      const shared = { duration: reduced ? 0 : 0.3, overwrite: "auto" } as const;
+      const shared = { duration: motionTime(0.3), overwrite: "auto" } as const;
 
       gsap.to("[data-nav-bg]", {
         ...shared,

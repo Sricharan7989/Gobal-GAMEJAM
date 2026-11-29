@@ -1,7 +1,7 @@
 import { Suspense, type ReactNode } from "react";
 import { hero, prizePool } from "@/lib/content";
 import { formatCount } from "@/lib/format";
-import { getStats } from "@/lib/mock-data";
+import { loadStats } from "@/lib/stats";
 
 interface CountProps {
   value: number;
@@ -27,21 +27,29 @@ function Count({ value, prefix, suffix, stat }: CountProps) {
   );
 }
 
+// Shown while loading and when the number is unknown.
+const placeholder = (label: string) => (
+  <>
+    <span aria-hidden="true">–</span>
+    <span className="sr-only">{label}</span>
+  </>
+);
+
 async function SpotsLeft() {
-  const { spotsLeft } = await getStats();
+  const { spotsLeft } = await loadStats();
+  if (spotsLeft === null) return placeholder(hero.statsUnavailable);
   return <Count value={spotsLeft} stat="spots" />;
 }
 
 async function Teams() {
-  const { teamsRegistered } = await getStats();
+  const { teamsRegistered } = await loadStats();
+  if (teamsRegistered === null) return placeholder(hero.statsUnavailable);
   return <Count value={teamsRegistered} />;
 }
 
 // Only the values are suspended, so the tiles exist for the intro to animate.
 const live = (value: ReactNode) => (
-  <Suspense fallback={<span aria-label={hero.statsLoading}>–</span>}>
-    {value}
-  </Suspense>
+  <Suspense fallback={placeholder(hero.statsLoading)}>{value}</Suspense>
 );
 
 export default function HeroStats() {

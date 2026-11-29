@@ -2,7 +2,7 @@ import type { RefObject } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { DESKTOP_MOTION, MOBILE_MOTION, MOTION } from "./media";
+import { withMotion } from "./media";
 import { revealOnScroll } from "./reveal";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -64,21 +64,22 @@ export function useTimelineAnimation(scope: RefObject<HTMLElement | null>) {
       const section = scope.current;
       if (!section) return;
       const q = gsap.utils.selector(section);
-      const mm = gsap.matchMedia();
-
-      mm.add(DESKTOP_MOTION, () => growLine(section));
-
-      mm.add(MOBILE_MOTION, () => {
-        revealOnScroll(q(".timeline-line, [data-timeline-dot]"), {});
-      });
-
-      mm.add(MOTION, () => {
-        revealOnScroll(q("[data-timeline-text]"), { x: -40 }, { stagger: 0.1 });
+      withMotion(({ isDesktop, time }) => {
+        const cleanups = [
+          revealOnScroll(time, q("[data-timeline-text]"), { x: -40 }, {
+            stagger: 0.1,
+          }),
+        ];
+        if (isDesktop) growLine(section);
+        else {
+          const marks = q(".timeline-line, [data-timeline-dot]");
+          cleanups.push(revealOnScroll(time, marks, {}));
+        }
 
         q("[data-day-divider]").forEach((divider) => {
           gsap.from(divider, {
             scaleX: 0,
-            duration: 0.5,
+            duration: time(0.5),
             ease: "power2.out",
             scrollTrigger: {
               trigger: divider,
@@ -87,6 +88,8 @@ export function useTimelineAnimation(scope: RefObject<HTMLElement | null>) {
             },
           });
         });
+
+        return () => cleanups.forEach((cleanup) => cleanup());
       });
     },
     { scope },

@@ -2,6 +2,8 @@ import { useRef, type RefObject } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
+import { withMotion } from "./media";
+
 gsap.registerPlugin(useGSAP);
 
 export function useDrawerAnimation(
@@ -13,7 +15,7 @@ export function useDrawerAnimation(
 
   useGSAP(
     () => {
-      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      withMotion(({ time }) => {
         timeline.current = gsap
           .timeline({
             paused: true,
@@ -39,6 +41,7 @@ export function useDrawerAnimation(
             { x: 0, opacity: 1, duration: 0.25, stagger: 0.06 },
             0.2,
           );
+        timeline.current.timeScale(1 / time(1));
 
         return () => {
           timeline.current = null;

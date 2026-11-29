@@ -1,31 +1,9 @@
 import { Suspense } from "react";
-import Button from "@/components/ui/Button";
-import { cta, registerLink } from "@/lib/content";
-import { formatDate } from "@/lib/format";
-import { getStats } from "@/lib/mock-data";
+import RegisterButton from "@/components/ui/RegisterButton";
+import { cta } from "@/lib/content";
 import { CtaFooterMotion } from "./AnimatedSections";
+import CtaAvailability, { CtaDescription } from "./CtaAvailability";
 import Footer from "./Footer";
-
-async function Availability() {
-  const stats = await getStats();
-
-  if (!stats.registrationOpen) return <p>{cta.closed}</p>;
-
-  return (
-    <p>
-      <span className="text-accent tabular-nums">
-        {/* The count-up may rewrite this before React hydrates it. */}
-        <span data-count data-value={stats.spotsLeft} suppressHydrationWarning>
-          {stats.spotsLeft}
-        </span>{" "}
-        {cta.spotsLeft}
-      </span>
-      {" · "}
-      {cta.closes}{" "}
-      <time dateTime={stats.closesAt}>{formatDate(stats.closesAt)}</time>
-    </p>
-  );
-}
 
 export default function CtaFooter() {
   return (
@@ -34,19 +12,25 @@ export default function CtaFooter() {
         <div className="mx-auto flex max-w-site flex-col items-center px-6 text-center">
           <h2
             data-cta-title
-            className="max-w-4xl text-5xl font-bold tracking-tight text-balance md:text-7xl"
+            className="max-w-4xl text-[clamp(2.25rem,1rem+5vw,4.5rem)] leading-[1.05] font-bold tracking-tight text-balance"
           >
             {cta.title}
           </h2>
-          <p className="mt-6 max-w-xl text-lg text-lo">{cta.description}</p>
+          <p className="mt-6 max-w-xl text-lg text-lo">
+            <Suspense fallback={cta.description}>
+              <CtaDescription />
+            </Suspense>
+          </p>
           <div className="mt-10">
-            <Button href={registerLink.href} size="lg">
-              {cta.button}
-            </Button>
+            <RegisterButton size="lg">{cta.button}</RegisterButton>
           </div>
-          <div data-availability className="mt-6 text-sm text-lo">
+          {/* Height reserved so the streamed line cannot push the footer. */}
+          <div
+            data-availability
+            className="mt-6 min-h-10 text-sm text-lo sm:min-h-5"
+          >
             <Suspense fallback={<p>{cta.statsLoading}</p>}>
-              <Availability />
+              <CtaAvailability />
             </Suspense>
           </div>
         </div>

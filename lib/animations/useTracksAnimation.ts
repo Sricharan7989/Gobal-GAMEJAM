@@ -1,13 +1,12 @@
 import type { RefObject } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { MOTION } from "./media";
+import { withMotion } from "./media";
 import { revealOnScroll } from "./reveal";
 
 gsap.registerPlugin(useGSAP);
 
 const MAX_TILT = 8;
-const TILT = `(min-width: 768px) and (hover: hover) and (pointer: fine) and ${MOTION}`;
 
 /** Tilts [data-tilt] towards the cursor; the untilted parent takes the events. */
 function addTilt(card: Element) {
@@ -26,14 +25,27 @@ function addTilt(card: Element) {
     rotateX(-y * 2 * MAX_TILT);
     rotateY(x * 2 * MAX_TILT);
   };
+  // Promoted to its own layer only while it can move.
+  const settle = gsap
+    .delayedCall(0.5, () => {
+      gsap.set(face, { willChange: "auto" });
+    })
+    .pause();
+  const onEnter = () => {
+    settle.pause();
+    gsap.set(face, { willChange: "transform" });
+  };
   const reset = () => {
     rotateX(0);
     rotateY(0);
+    settle.restart(true);
   };
 
+  card.addEventListener("pointerenter", onEnter);
   card.addEventListener("pointermove", onMove);
   card.addEventListener("pointerleave", reset);
   return () => {
+    card.removeEventListener("pointerenter", onEnter);
     card.removeEventListener("pointermove", onMove);
     card.removeEventListener("pointerleave", reset);
   };
@@ -43,19 +55,20 @@ export function useTracksAnimation(scope: RefObject<HTMLElement | null>) {
   useGSAP(
     () => {
       const q = gsap.utils.selector(scope);
-      const mm = gsap.matchMedia();
-
-      mm.add(MOTION, () => {
-        revealOnScroll(
-          q("[data-track]"),
+      withMotion(({ hasCursor, time }) => {
+        const cards = q("[data-track]");
+        const stopReveal = revealOnScroll(
+          time,
+          cards,
           { y: 60 },
           { stagger: 0.12, ease: "power3.out" },
         );
-      });
+        const removers = hasCursor ? cards.map(addTilt) : [];
 
-      mm.add(TILT, () => {
-        const removers = q("[data-track]").map(addTilt);
-        return () => removers.forEach((remove) => remove());
+        return () => {
+          stopReveal();
+          removers.forEach((remove) => remove());
+        };
       });
     },
     { scope },

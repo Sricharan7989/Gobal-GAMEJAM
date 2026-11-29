@@ -1,10 +1,9 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Gamepad2, Menu } from "lucide-react";
-import Button from "@/components/ui/Button";
-import { event, nav, navLinks, registerLink } from "@/lib/content";
+import { event, nav, navLinks } from "@/lib/content";
 import { useActiveSection } from "@/lib/animations/useActiveSection";
 import { useNavbarScroll } from "@/lib/animations/useNavbarScroll";
 import MobileMenu from "./MobileMenu";
@@ -14,7 +13,13 @@ import NavLinks from "./NavLinks";
 const sectionIds = navLinks.map((link) => link.id);
 const MENU_ID = "mobile-menu";
 
-export default function Navbar() {
+interface NavbarProps {
+  /** Server-rendered, because they depend on whether registration is open. */
+  register: ReactNode;
+  drawerRegister: ReactNode;
+}
+
+export default function Navbar({ register, drawerRegister }: NavbarProps) {
   const header = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -58,9 +63,7 @@ export default function Navbar() {
             <NavLinks activeId={activeId} />
 
             <div className="hidden justify-self-end lg:block">
-              <Button href={registerLink.href}>
-                <span className="uppercase">{registerLink.label}</span>
-              </Button>
+              {register}
             </div>
 
             <button
@@ -84,6 +87,7 @@ export default function Navbar() {
         onClose={close}
         activeId={activeId}
         triggerRef={trigger}
+        register={drawerRegister}
       />
     </>
   );

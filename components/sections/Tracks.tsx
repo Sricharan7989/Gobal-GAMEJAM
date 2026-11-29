@@ -36,12 +36,12 @@ export default function Tracks() {
                 <div data-tilt className="relative h-full">
                   <span
                     aria-hidden="true"
-                    className="accent-glow pointer-events-none absolute inset-0 rounded-lg border border-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    className="accent-glow pointer-events-none absolute inset-0 rounded-lg border border-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100 motion-reduce:transition-none"
                   />
                   <Card className="flex h-full flex-col">
                     <Icon
                       aria-hidden="true"
-                      className={`size-8 transition-transform duration-300 motion-safe:group-hover:scale-112 ${accents[track.accent] ?? "text-accent"}`}
+                      className={`size-8 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-112 ${accents[track.accent] ?? "text-accent"}`}
                     />
                     <h3 className="mt-6 text-2xl font-bold">{track.title}</h3>
                     <p className="mt-2 text-sm font-medium">{track.tagline}</p>

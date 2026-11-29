@@ -3,11 +3,16 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { MOTION } from "./media";
+import { withMotion, type Motion } from "./media";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
-function buildReveal(root: Element, eyebrow: Element, split: SplitText) {
+function buildReveal(
+  root: Element,
+  eyebrow: Element,
+  split: SplitText,
+  time: Motion["time"],
+) {
   // Room for descenders, which a tight mask would clip.
   split.masks.forEach((mask) =>
     mask.classList.add("pb-[0.15em]", "-mb-[0.15em]"),
@@ -29,14 +34,19 @@ function buildReveal(root: Element, eyebrow: Element, split: SplitText) {
       .fromTo(
         eyebrow,
         { clipPath: "inset(0 100% 0 0)" },
-        { clipPath: "inset(0 0% 0 0)", duration: 0.5 },
+        { clipPath: "inset(0 0% 0 0)", duration: time(0.5) },
         0,
       )
       // Past 100 so nothing peeks into the descender padding.
       .from(
         split.words,
-        { yPercent: 120, duration: 0.7, stagger: 0.04, ease: "power3.out" },
-        0.1,
+        {
+          yPercent: 120,
+          duration: time(0.7),
+          stagger: time(0.04),
+          ease: "power3.out",
+        },
+        time(0.1),
       )
   );
 }
@@ -50,13 +60,13 @@ export function useHeadingReveal(scope: RefObject<HTMLElement | null>) {
       const title = root.querySelector("[data-title]");
       if (!eyebrow || !title) return;
 
-      gsap.matchMedia().add(MOTION, () => {
+      withMotion(({ time }) => {
         // autoSplit re-splits the lines if fonts load or the width changes.
         const split = SplitText.create(title, {
           type: "words,lines",
           mask: "lines",
           autoSplit: true,
-          onSplit: (self) => buildReveal(root, eyebrow, self),
+          onSplit: (self) => buildReveal(root, eyebrow, self, time),
         });
 
         return () => {

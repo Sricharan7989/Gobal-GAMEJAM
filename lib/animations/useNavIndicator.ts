@@ -2,6 +2,8 @@ import { useEffect, useState, type RefObject } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
+import { motionTime } from "./media";
+
 gsap.registerPlugin(useGSAP);
 
 /** Slides a 1px-wide bar under the active link using x and scaleX. */
@@ -27,10 +29,7 @@ export function useNavIndicator(
       const link = activeId
         ? scope.current?.querySelector<HTMLElement>(`a[href="#${activeId}"]`)
         : null;
-      const duration = window.matchMedia("(prefers-reduced-motion: reduce)")
-        .matches
-        ? 0
-        : 0.3;
+      const duration = motionTime(0.3);
 
       if (!link) {
         gsap.to(bar, { opacity: 0, duration, overwrite: "auto" });

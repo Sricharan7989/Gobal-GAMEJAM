@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { BOOT_KEY } from "@/lib/animations/heroIntroScript";
+import { isMobileScreen, motionTime } from "@/lib/animations/media";
 import { boot, prizePool, tracks } from "@/lib/content";
 import { formatCount } from "@/lib/format";
 
@@ -38,6 +39,12 @@ export default function HeroBoot({ onDone }: { onDone: () => void }) {
         },
       });
       timeline.current = sequence;
+      sequence.timeScale(1 / (motionTime(1) || 1));
+
+      const skipOnEscape = (event: KeyboardEvent) => {
+        if (event.key === "Escape") sequence.progress(1);
+      };
+      window.addEventListener("keydown", skipOnEscape);
 
       gsap.utils.toArray<HTMLElement>("[data-boot-line]").forEach((line, i) => {
         sequence.fromTo(
@@ -70,13 +77,18 @@ export default function HeroBoot({ onDone }: { onDone: () => void }) {
         )
         .to(scope.current, { opacity: 0, duration: 0.3 }, 1.7);
 
-      gsap.to("[data-boot-cursor]", {
-        opacity: 0,
-        duration: 0.35,
-        ease: "steps(1)",
-        yoyo: true,
-        repeat: -1,
-      });
+      // No looping cursor on small screens.
+      if (!isMobileScreen()) {
+        gsap.to("[data-boot-cursor]", {
+          opacity: 0,
+          duration: 0.35,
+          ease: "steps(1)",
+          yoyo: true,
+          repeat: -1,
+        });
+      }
+
+      return () => window.removeEventListener("keydown", skipOnEscape);
     },
     { scope },
   );

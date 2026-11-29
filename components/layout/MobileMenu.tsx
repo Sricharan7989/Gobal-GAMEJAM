@@ -1,10 +1,14 @@
 "use client";
 
-import { useRef, type MouseEvent, type RefObject } from "react";
+import {
+  useRef,
+  type MouseEvent,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { Globe, X } from "lucide-react";
-import Button from "@/components/ui/Button";
 import { socialIcons } from "@/components/ui/socialIcons";
-import { footer, headerLinks, nav, registerLink } from "@/lib/content";
+import { footer, headerLinks, nav } from "@/lib/content";
 import { scrollToSection } from "@/lib/animations/lenis";
 import { useDrawerAnimation } from "@/lib/animations/useDrawerAnimation";
 import { useDrawerBehaviour } from "./useDrawerBehaviour";
@@ -15,10 +19,11 @@ interface MobileMenuProps {
   onClose: () => void;
   activeId: string | null;
   triggerRef: RefObject<HTMLButtonElement | null>;
+  register: ReactNode;
 }
 
 export default function MobileMenu(props: MobileMenuProps) {
-  const { id, open, onClose, activeId, triggerRef } = props;
+  const { id, open, onClose, activeId, triggerRef, register } = props;
   const root = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
 
@@ -82,9 +87,7 @@ export default function MobileMenu(props: MobileMenuProps) {
 
         <div className="mt-auto pt-8">
           <div data-drawer-item onClick={onClose} className="grid">
-            <Button href={registerLink.href} size="lg">
-              {registerLink.label}
-            </Button>
+            {register}
           </div>
           <ul
             aria-label={footer.socialLabel}

@@ -21,7 +21,7 @@ export default function SponsorMarquee({ sponsors }: { sponsors: Sponsor[] }) {
               <SponsorLink
                 sponsor={sponsor}
                 duplicate={copy > 0}
-                className="h-20 text-sm"
+                className="h-20 text-sm focus-visible:-outline-offset-2"
               />
             </li>
           )),

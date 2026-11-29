@@ -24,6 +24,7 @@ export const hero = {
   secondaryCta: "Explore tracks",
   scrollCue: "Scroll",
   statsLoading: "Loading",
+  statsUnavailable: "Not available",
   statLabels: {
     spotsLeft: "Spots left",
     teams: "Teams registered",
@@ -110,7 +111,8 @@ export const cta = {
   button: "Register now",
   spotsLeft: "spots left",
   closes: "Registration closes",
-  closed: "Registration is closed",
+  closedDescription: "This year's teams are locked in. See you at the event.",
+  unavailable: "Live availability is unavailable right now",
   statsLoading: "Checking availability",
 };
 
@@ -406,6 +408,10 @@ export const registerLink: NavLink = {
   label: "Register",
   href: "/register",
 };
+
+export const registrationClosedLabel = "Registrations closed";
+
+export const skipLinkLabel = "Skip to content";
 
 export const prizePool = [...prizes, ...specialPrizes].reduce(
   (total, prize) => total + prize.amount,

@@ -2,7 +2,7 @@ import type { RefObject } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { MOTION } from "./media";
+import { withMotion } from "./media";
 import { revealOnScroll } from "./reveal";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -17,7 +17,10 @@ function addMarquee(viewport: Element, track: Element) {
       { xPercent: -50, duration: 30, ease: "none" },
     );
 
-  const idle = (self: ScrollTrigger) => loop.paused(!self.isActive);
+  const idle = (self: ScrollTrigger) => {
+    loop.paused(!self.isActive);
+    gsap.set(track, { willChange: self.isActive ? "transform" : "auto" });
+  };
   ScrollTrigger.create({
     trigger: viewport,
     start: "top bottom",
@@ -30,10 +33,19 @@ function addMarquee(viewport: Element, track: Element) {
     gsap.to(loop, { timeScale, duration: 0.4, overwrite: true });
   const slow = () => ease(0);
   const resume = () => ease(1);
+  // Keyboard focus can land on a card that has scrolled out of the window.
+  const showFocused = (event: Event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const item = target?.closest("li");
+    if (item && track instanceof HTMLElement && target?.matches(":focus-visible")) {
+      loop.progress(item.offsetLeft / (track.scrollWidth / 2));
+    }
+    loop.timeScale(0);
+  };
   const events = [
     ["pointerenter", slow],
     ["pointerleave", resume],
-    ["focusin", slow],
+    ["focusin", showFocused],
     ["focusout", resume],
   ] as const;
 
@@ -51,12 +63,20 @@ export function useSponsorsAnimation(scope: RefObject<HTMLElement | null>) {
     () => {
       const q = gsap.utils.selector(scope);
 
-      gsap.matchMedia().add(MOTION, () => {
-        revealOnScroll(q("[data-tier]"), { y: 40 }, { stagger: 0.12 });
-
+      withMotion(({ time }) => {
+        const stopReveal = revealOnScroll(time, q("[data-tier]"), { y: 40 }, {
+          stagger: 0.12,
+        });
         const [viewport] = q("[data-marquee]");
         const [track] = q(".marquee-track");
-        if (viewport && track) return addMarquee(viewport, track);
+        // The one loop that also runs on small screens.
+        const stopMarquee =
+          viewport && track ? addMarquee(viewport, track) : undefined;
+
+        return () => {
+          stopReveal();
+          stopMarquee?.();
+        };
       });
     },
     { scope },

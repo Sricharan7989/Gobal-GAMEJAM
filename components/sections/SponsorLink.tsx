@@ -22,7 +22,7 @@ export default function SponsorLink({
       tabIndex={duplicate ? -1 : undefined}
       className={`group flex flex-col items-center justify-center rounded-lg border border-base bg-raised p-4 text-center font-display font-bold ${className}`}
     >
-      <span className="text-accent opacity-60 grayscale group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0">
+      <span className="text-accent opacity-70 grayscale group-hover:opacity-100 group-hover:grayscale-0 group-focus-visible:opacity-100 group-focus-visible:grayscale-0">
         {sponsor.name}
       </span>
     </a>

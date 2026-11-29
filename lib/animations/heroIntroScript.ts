@@ -11,13 +11,13 @@ export const BOOT_KEY = "booted";
  * ES5. The timeout restores the hero if the app bundle never takes over.
  */
 export const heroIntroScript = `(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var root = document.documentElement;
   var seen = true;
   try { seen = !!sessionStorage.getItem("${BOOT_KEY}"); } catch (e) {}
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var deepLink = location.hash && location.hash !== "#home";
   root.setAttribute("data-intro", "pending");
-  if (!seen && !reduce && !deepLink) root.setAttribute("data-boot", "pending");
+  if (!seen && !deepLink) root.setAttribute("data-boot", "pending");
   window.heroFailsafe = setTimeout(function () {
     root.removeAttribute("data-intro");
     root.removeAttribute("data-boot");

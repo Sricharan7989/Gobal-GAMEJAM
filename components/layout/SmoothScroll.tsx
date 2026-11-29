@@ -8,6 +8,8 @@ import Lenis from "lenis";
 import { handleAnchorClick, setLenis } from "@/lib/animations/lenis";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
+// A phone's collapsing address bar must not re-measure every trigger.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   const scope = useRef<HTMLDivElement>(null);

@@ -1,9 +1,40 @@
 import Link from "next/link";
 import { Gamepad2, Globe } from "lucide-react";
+import RegistrationGate from "@/components/ui/RegistrationGate";
 import { socialIcons } from "@/components/ui/socialIcons";
-import { event, footer } from "@/lib/content";
+import {
+  event,
+  footer,
+  registerLink,
+  registrationClosedLabel,
+} from "@/lib/content";
 
-const linkClass = "rounded-sm text-sm text-lo hover:text-hi";
+const textClass = "inline-block py-1 text-sm text-lo";
+const linkClass = `${textClass} rounded-sm hover:text-hi`;
+
+function FooterLink({ label, href }: { label: string; href: string }) {
+  if (!href.startsWith("/")) {
+    return (
+      <a href={href} className={linkClass}>
+        {label}
+      </a>
+    );
+  }
+
+  const link = (
+    <Link href={href} className={linkClass}>
+      {label}
+    </Link>
+  );
+  if (href !== registerLink.href) return link;
+
+  return (
+    <RegistrationGate
+      open={link}
+      closed={<span className={textClass}>{registrationClosedLabel}</span>}
+    />
+  );
+}
 
 export default function Footer() {
   return (
@@ -26,18 +57,10 @@ export default function Footer() {
             {footer.columns.map((column) => (
               <div key={column.title} data-footer-column>
                 <h3 className="text-sm font-bold">{column.title}</h3>
-                <ul className="mt-4 space-y-3">
-                  {column.links.map(({ label, href }) => (
-                    <li key={label}>
-                      {href.startsWith("/") ? (
-                        <Link href={href} className={linkClass}>
-                          {label}
-                        </Link>
-                      ) : (
-                        <a href={href} className={linkClass}>
-                          {label}
-                        </a>
-                      )}
+                <ul className="mt-3 space-y-1">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <FooterLink {...link} />
                     </li>
                   ))}
                 </ul>

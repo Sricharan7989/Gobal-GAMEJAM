@@ -12,6 +12,7 @@ export function countUpOnEnter(
   trigger: Element,
   getNode: () => HTMLElement | null,
   format: (value: number) => string,
+  duration: number,
 ) {
   const state = { progress: 0 };
   let tween: gsap.core.Tween | undefined;
@@ -33,7 +34,7 @@ export function countUpOnEnter(
     onEnter: () => {
       tween = gsap.to(state, {
         progress: 1,
-        duration: 1.4,
+        duration,
         ease: "power1.out",
         onUpdate: () => write(state.progress),
       });

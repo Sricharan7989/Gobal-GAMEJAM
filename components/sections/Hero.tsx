@@ -1,8 +1,9 @@
 import { ArrowDown } from "lucide-react";
 import Button from "@/components/ui/Button";
+import RegisterButton from "@/components/ui/RegisterButton";
 import InlineScript from "@/components/ui/InlineScript";
 import { heroIntroScript } from "@/lib/animations/heroIntroScript";
-import { event, hero, registerLink } from "@/lib/content";
+import { event, hero } from "@/lib/content";
 import HeroBackdrop from "./HeroBackdrop";
 import HeroMotion from "./HeroMotion";
 import HeroStats from "./HeroStats";
@@ -39,7 +40,7 @@ export default function Hero() {
                 <h1
                   data-hero="headline"
                   data-reveal
-                  className="max-w-5xl text-5xl font-bold tracking-tight text-balance md:text-7xl xl:text-8xl"
+                  className="max-w-5xl text-[clamp(2.25rem,1rem+6vw,6rem)] leading-[1.05] font-bold tracking-tight text-balance"
                 >
                   {hero.headline}
                 </h1>
@@ -55,15 +56,18 @@ export default function Hero() {
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <div data-hero="button" data-reveal className="relative isolate grid">
+            {/* No glow behind the closed state. */}
+            <div
+              data-hero="button"
+              data-reveal
+              className="relative isolate grid [&:has([data-registration=closed])>[data-hero=pulse]]:hidden"
+            >
               <span
                 aria-hidden="true"
                 data-hero="pulse"
                 className="hero-pulse absolute inset-0 -z-10 rounded-md opacity-0"
               />
-              <Button href={registerLink.href} size="lg">
-                {hero.primaryCta}
-              </Button>
+              <RegisterButton size="lg">{hero.primaryCta}</RegisterButton>
             </div>
             <div data-hero="button" data-reveal className="grid">
               <Button href="#tracks" variant="ghost" size="lg">
@@ -81,7 +85,7 @@ export default function Hero() {
           href="#about"
           data-hero="cue"
           data-reveal
-          className="mx-auto mb-4 flex flex-col items-center gap-1 rounded-sm font-mono text-xs uppercase tracking-widest text-lo hover:text-hi"
+          className="mx-auto mt-3 mb-4 flex flex-col items-center gap-1 rounded-sm font-mono text-xs uppercase tracking-widest text-lo hover:text-hi"
         >
           {hero.scrollCue}
           <span data-hero="arrow">
