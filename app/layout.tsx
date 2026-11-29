@@ -24,6 +24,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // The hero's pre-paint script adds attributes here before hydration.
+      suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${inter.variable} antialiased`}
     >
       <body>

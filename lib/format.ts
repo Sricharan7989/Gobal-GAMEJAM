@@ -14,4 +14,8 @@ const date = new Intl.DateTimeFormat("en-IN", {
 
 export const formatRupees = (amount: number) => rupees.format(amount);
 
+// Shared by the server render and the count-up so both end on the same string.
+export const formatCount = (value: number, prefix = "", suffix = "") =>
+  `${prefix}${Math.round(value).toLocaleString("en-IN")}${suffix}`;
+
 export const formatDate = (iso: string) => date.format(new Date(iso));

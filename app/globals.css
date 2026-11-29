@@ -76,3 +76,44 @@
     outline-offset: 2px;
   }
 }
+
+@utility hero-horizon {
+  perspective: 400px;
+  mask-image: linear-gradient(to bottom, transparent, black 75%);
+}
+
+/* The 48px cell must match GRID_CELL in useHeroTimeline for a seamless loop. */
+@utility hero-floor {
+  --hero-line: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  background-image:
+    repeating-linear-gradient(to bottom, var(--hero-line) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(to right, var(--hero-line) 0 1px, transparent 1px 48px);
+}
+
+@utility hero-glow {
+  background-image: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-accent) 16%, transparent),
+    transparent
+  );
+}
+
+@utility hero-pulse {
+  box-shadow: 0 0 28px 4px color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+/*
+  Both attributes are set on <html> by the hero's pre-paint script, so without
+  JavaScript the hero renders in its final state and the overlay never shows.
+*/
+html[data-intro="pending"] [data-reveal] {
+  opacity: 0;
+}
+
+.boot-overlay {
+  display: none;
+}
+
+html[data-boot="pending"] .boot-overlay {
+  display: flex;
+}

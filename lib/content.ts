@@ -30,7 +30,8 @@ export const hero = {
     prizePool: "Prize pool",
     duration: "Of hacking",
   },
-  duration: "30 hrs", // TODO: confirm
+  durationHours: 30, // TODO: confirm
+  durationSuffix: " hrs",
 };
 
 export const about = {
@@ -82,6 +83,17 @@ export const dayLabels = [
   "Day 1 · Saturday, 30 January", // TODO: confirm
   "Day 2 · Sunday, 31 January", // TODO: confirm
 ];
+
+export const boot = {
+  label: "Loading",
+  init: "> initializing arena...",
+  tracks: "> tracks loaded",
+  prizePool: "> prize pool",
+  slots: "> slots remaining",
+  currency: "Rs ",
+  pending: "--",
+  skip: "Skip",
+};
 
 export const specialPrizesLabel = "Special category prizes";
 
@@ -394,3 +406,8 @@ export const registerLink: NavLink = {
   label: "Register",
   href: "/register",
 };
+
+export const prizePool = [...prizes, ...specialPrizes].reduce(
+  (total, prize) => total + prize.amount,
+  0,
+);
