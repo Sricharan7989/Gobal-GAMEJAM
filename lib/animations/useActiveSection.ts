@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { classicPath } from "@/lib/content";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -41,5 +42,5 @@ export function useActiveSection(ids: string[], pathname: string) {
     { dependencies: [pathname], revertOnUpdate: true },
   );
 
-  return pathname === "/" ? activeId : null;
+  return pathname === classicPath ? activeId : null;
 }

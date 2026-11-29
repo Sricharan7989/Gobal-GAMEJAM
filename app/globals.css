@@ -41,6 +41,11 @@
     background-color: var(--background-color-base);
   }
 
+  /* The 3D page never scrolls, so a reserved gutter would show as a strip. */
+  html:has([data-world]) {
+    scrollbar-gutter: auto;
+  }
+
   body {
     background-color: var(--background-color-base);
     color: var(--text-color-hi);

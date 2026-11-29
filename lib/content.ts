@@ -409,6 +409,13 @@ export const registerLink: NavLink = {
   href: "/register",
 };
 
+export const classicPath = "/classic";
+
+export const world = {
+  loading: "Loading the island...",
+  skipToClassic: "Skip to classic site",
+};
+
 export const registrationClosedLabel = "Registrations closed";
 
 export const skipLinkLabel = "Skip to content";

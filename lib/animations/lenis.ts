@@ -1,4 +1,5 @@
 import type Lenis from "lenis";
+import { classicPath } from "@/lib/content";
 
 // Module-level so event handlers can reach Lenis: child effects run before
 // the provider creates it, so context would be empty at mount.
@@ -19,7 +20,7 @@ export function scrollToSection(hash: string, { moveFocus = true } = {}) {
   if (!target || target.getClientRects().length === 0) {
     // No router outside React; a full load also rebuilds the scroll triggers.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign(`/${hash}`);
+    window.location.assign(`${classicPath}${hash}`);
     return;
   }
 
