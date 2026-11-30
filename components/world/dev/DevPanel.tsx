@@ -5,7 +5,7 @@ import { formatTuning } from "./formatTuning";
 
 const FOLDERS = [...new Set(TUNING_KEYS.map((key) => TUNABLES[key].folder))];
 // Closed at first so the whole panel fits on a laptop screen.
-const COLLAPSED = ["stations", "beam"];
+const COLLAPSED = ["stations", "path", "beam"];
 
 function control(key: TuningKey) {
   const { folder, label, value, range } = TUNABLES[key];

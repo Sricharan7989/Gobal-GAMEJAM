@@ -47,12 +47,10 @@ export default function Station({
   useFrame((_, delta) => {
     if (!pop.current) return;
     const target = isActive ? STATION_ACTIVE_SCALE : 1;
-    const { y } = pop.current.scale;
-    const next = y + (target - y) * smoothing(STATION_FADE_LERP, delta);
-    // The long lantern path only grows upward; growing sideways would slide
-    // its end lamps off their blockers.
-    const side = id === "lanternPath" ? 1 : next;
-    pop.current.scale.set(side, next, side);
+    const { x } = pop.current.scale;
+    pop.current.scale.setScalar(
+      x + (target - x) * smoothing(STATION_FADE_LERP, delta),
+    );
   });
 
   return (

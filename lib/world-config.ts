@@ -17,8 +17,11 @@ export type StationId =
   | "lanternPath"
   | "prizeVault";
 
+/** Stations that stand at one spot. The lantern path is laid out separately. */
+export type PropStationId = Exclude<StationId, "lanternPath">;
+
 export interface Station {
-  id: StationId;
+  id: PropStationId;
   label: string;
   /** y is the height of the surface the station stands on. */
   position: Vec3;
@@ -88,12 +91,6 @@ export const STATIONS: Station[] = [
   },
   { id: "well", label: "THE WELL", position: [0, 0, 12], panelKey: "faq" },
   {
-    id: "lanternPath",
-    label: "THE PATH",
-    position: [-12, 0, 6],
-    panelKey: "timeline",
-  },
-  {
     id: "prizeVault",
     label: "PRIZE VAULT",
     position: [-11, 0, -6],
@@ -106,7 +103,6 @@ export const THRONE_SCALE = 1;
 export const NOTICEBOARD_SCALE = 1;
 export const BANNERS_SCALE = 1;
 export const WELL_SCALE = 1;
-export const LANTERN_PATH_SCALE = 1;
 export const PRIZE_VAULT_SCALE = 1;
 
 export const THRONE_PLATFORM = {
@@ -127,21 +123,6 @@ export const PRIZE_VAULT = {
   chest: { width: 1, height: 0.55, depth: 0.65, z: 1.1 },
 };
 
-export const LANTERN_PATH = {
-  count: 8,
-  spacing: 2.5,
-  height: 2.5,
-  /** Yaw of the line, pointing away from the island centre. */
-  heading: Math.atan2(-12, 6),
-  /** Slides the line inward from its station so the last lamp stays ashore. */
-  centerOffset: -3.2,
-};
-
-/** Distance of lamp `index` from the station, along the path's own axis. */
-export const lampOffset = (index: number) =>
-  LANTERN_PATH.centerOffset +
-  (index - (LANTERN_PATH.count - 1) / 2) * LANTERN_PATH.spacing;
-
 /** An invisible footprint the player cannot enter, in station space. */
 export type BlockerSpec =
   | { x: number; z: number; radius: number }
@@ -155,7 +136,7 @@ interface StationParts {
 
 const { chest } = PRIZE_VAULT;
 
-export const STATION_PARTS: Record<StationId, StationParts> = {
+export const STATION_PARTS: Record<PropStationId, StationParts> = {
   throne: {
     ringRadius: 4.3,
     labelHeight: 3.3,
@@ -186,15 +167,6 @@ export const STATION_PARTS: Record<StationId, StationParts> = {
     labelHeight: 2.1,
     blockers: [{ x: 0, z: 0, radius: WELL.radius }],
   },
-  lanternPath: {
-    ringRadius: 1.6,
-    labelHeight: 3.2,
-    blockers: Array.from({ length: LANTERN_PATH.count }, (_, index) => ({
-      x: Math.sin(LANTERN_PATH.heading) * lampOffset(index),
-      z: Math.cos(LANTERN_PATH.heading) * lampOffset(index),
-      radius: 0.15,
-    })),
-  },
   prizeVault: {
     ringRadius: 2.4,
     labelHeight: 2.4,
@@ -219,6 +191,33 @@ export const BEAM_PULSE_SPEED = 1.5;
 export const BEAM_RADIUS = 1.4;
 export const BEAM_SPIN_SPEED = 0.25;
 export const BEAM_LIGHT_INTENSITY = 30;
+
+/*
+ * The lantern path: one lamp per timeline entry in content.ts, laid along a
+ * curve from START towards END. BEND bows it sideways.
+ */
+export const PATH_START_X = -3;
+export const PATH_START_Z = 2;
+export const PATH_END_X = -12;
+export const PATH_END_Z = 13;
+export const PATH_BEND = 9;
+/** Gap between lamps. Shrinks when the entries would not fit the curve. */
+export const LAMP_SPACING = 2.5;
+export const LAMP_HEIGHT = 2.5;
+/** How far inside ISLAND_RADIUS the curve is kept. */
+export const PATH_MARGIN = 1.5;
+export const LAMP_INTERACT_RADIUS = 2.5;
+export const LAMP_HEAD_SIZE = 0.35;
+export const LAMP_BLOCKER_RADIUS = 0.15;
+/** Brightness of a lamp never reached, already passed, and being read. */
+export const LAMP_LEVELS = { untouched: 0.14, visited: 0.55, active: 1.35 };
+export const LAMP_POOL = { radius: 1.3, strength: 0.4 };
+export const LAMP_HALO = { size: 2.4, opacity: 0.7 };
+export const LAMP_LIGHT = { intensity: 16, distance: 9 };
+/** Seconds for the timeline card to fade out or in. */
+export const LAMP_CARD_FADE = 0.2;
+/** Gap between the lamp's top and its card. */
+export const LAMP_CARD_LIFT = 0.5;
 
 export const RIM = { height: 0.4, width: 0.5, glowOpacity: 0.55 };
 

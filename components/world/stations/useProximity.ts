@@ -20,6 +20,13 @@ function activateNearest() {
   if (nearest !== activeStationId) setActiveStationId(nearest);
 }
 
+/** Enters a station into the nearest-wins contest, or withdraws it with null. */
+export function reportDistance(id: StationId, distance: number | null) {
+  if (distance === null) inRange.delete(id);
+  else inRange.set(id, distance);
+  activateNearest();
+}
+
 export function useProximity(
   id: StationId,
   station: RefObject<Object3D | null>,
@@ -27,13 +34,7 @@ export function useProximity(
 ) {
   const frame = useRef(0);
 
-  useEffect(
-    () => () => {
-      inRange.delete(id);
-      activateNearest();
-    },
-    [id],
-  );
+  useEffect(() => () => reportDistance(id, null), [id]);
 
   useFrame(() => {
     if (frame.current++ % PROXIMITY_INTERVAL !== 0 || !station.current) return;
@@ -41,8 +42,6 @@ export function useProximity(
     // Read from the object, so a dev-mode drag moves the trigger with it.
     const { position } = station.current;
     const distance = Math.hypot(position.x - x, position.z - z);
-    if (distance <= radius) inRange.set(id, distance);
-    else inRange.delete(id);
-    activateNearest();
+    reportDistance(id, distance <= radius ? distance : null);
   });
 }

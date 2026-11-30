@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
 import { Html } from "@react-three/drei";
 import { world } from "@/lib/content";
 import type { Vec3 } from "@/lib/world-config";
+import { useDeferredMount } from "./useDeferredMount";
 
 interface StationLabelProps {
   position: Vec3;
@@ -14,13 +14,7 @@ export default function StationLabel({
   text,
   active,
 }: StationLabelProps) {
-  // drei's Html creates its own React root in an effect. Mounted straight away,
-  // dev mode's double effect run races that root and can leave a label empty.
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setReady(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
+  const ready = useDeferredMount();
 
   if (!ready) return null;
 

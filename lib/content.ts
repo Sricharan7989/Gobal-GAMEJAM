@@ -419,6 +419,8 @@ export const world = {
   interactKey: "E",
   panelPlaceholder: "Panel content arrives in the next phase.",
   closePanel: "Close",
+  day: "Day",
+  fullSchedule: "Full schedule",
   minimapLabel: "Map of the island",
 };
 
