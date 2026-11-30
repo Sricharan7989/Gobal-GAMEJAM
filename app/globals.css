@@ -7,14 +7,16 @@
   --color-base could not hold both the background and the border value.
 */
 @theme {
-  --background-color-base: #07070a;
-  --background-color-raised: #111118;
-  --border-color-base: #22222e;
-  --text-color-hi: #f2f2f5;
-  --text-color-lo: #8a8a9a;
+  /* The --token-* values come from COLORS in lib/world-config.ts, set by the root layout. */
+  --background-color-base: var(--token-base);
+  --background-color-raised: var(--token-raised);
+  --border-color-base: var(--token-border);
+  --text-color-hi: var(--token-text-hi);
+  --text-color-lo: var(--token-text-lo);
   /* Dark text for accent-filled surfaces. */
   --text-color-on-accent: var(--background-color-base);
-  --color-accent: #00e5a0;
+  --color-accent: var(--token-accent);
+  --color-accent-alt: var(--token-accent-alt);
 
   --radius-sm: 6px;
   --radius-md: 12px;

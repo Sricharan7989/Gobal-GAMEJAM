@@ -31,9 +31,10 @@ export default function FollowCamera() {
     if (controls) return;
     const delta = Math.min(frameDelta, 0.1);
     const { yawLeft, yawRight } = getKeys();
-    const { playerPosition, isInputLocked } = useWorldStore.getState();
+    const { playerPosition, isInputLocked, openPanelKey } =
+      useWorldStore.getState();
 
-    if (!isInputLocked) {
+    if (!isInputLocked && !openPanelKey) {
       const turn = Number(yawRight) - Number(yawLeft);
       yaw.current = MathUtils.clamp(
         yaw.current + turn * CAMERA_YAW_SPEED * delta,

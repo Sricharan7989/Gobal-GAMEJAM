@@ -4,7 +4,9 @@ import { Suspense, useCallback, useState } from "react";
 import dynamic from "next/dynamic";
 import { KeyboardControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
+import Minimap from "@/components/hud/Minimap";
 import Prompt from "@/components/hud/Prompt";
+import StationPanel from "@/components/hud/StationPanel";
 import { world } from "@/lib/content";
 import {
   CAMERA_FOV,
@@ -72,7 +74,11 @@ export default function Experience() {
         </Canvas>
       </KeyboardControls>
       {isReady ? (
-        <Prompt />
+        <>
+          <Prompt />
+          <Minimap />
+          <StationPanel />
+        </>
       ) : (
         // Plain DOM: drei's Html errors when it unmounts as a Suspense fallback.
         <p

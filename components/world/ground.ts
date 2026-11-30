@@ -1,5 +1,6 @@
 import { Raycaster, Vector3, type Intersection, type Object3D } from "three";
-import { GROUND_RAY_HEIGHT } from "@/lib/world-config";
+import { GROUND_RAY_HEIGHT, MAX_STRIDE } from "@/lib/world-config";
+import { entersBlocker } from "./blockers";
 
 const walkables: Object3D[] = [];
 const raycaster = new Raycaster();
@@ -25,7 +26,7 @@ function groundHeight(x: number, z: number, fromY: number) {
   return hits.length > 0 ? hits[0].point.y : null;
 }
 
-/** Moves if there is ground there and it is not too high. Returns the ground. */
+/** Moves if the spot has ground, is not too high and is clear. Returns ground. */
 function tryStep(
   position: Vector3,
   dx: number,
@@ -36,6 +37,8 @@ function tryStep(
   if (dx === 0 && dz === 0) return ground;
   const next = groundHeight(position.x + dx, position.z + dz, ground);
   if (next === null || next - ground > maxStep) return ground;
+  const { x, z } = position;
+  if (entersBlocker(x, z, x + dx, z + dz)) return ground;
   position.x += dx;
   position.z += dz;
   return next;
@@ -50,10 +53,9 @@ const DEFLECTIONS = [15, 30, 45, 60, 75].flatMap((degrees) => {
 
 /**
  * Moves with a single raycast in open ground. When that is blocked, each axis is
- * tried alone, so the player slides instead of stopping. Returns the ground
- * height to settle on.
+ * tried alone, so the player slides instead of stopping.
  */
-export function moveOnGround(
+function slide(
   position: Vector3,
   dx: number,
   dz: number,
@@ -84,6 +86,22 @@ export function moveOnGround(
       maxStep,
     );
     if (progressed()) break;
+  }
+  return result;
+}
+
+/** Returns the ground height to settle on. */
+export function moveOnGround(
+  position: Vector3,
+  dx: number,
+  dz: number,
+  ground: number,
+  maxStep: number,
+) {
+  const count = Math.max(1, Math.ceil(Math.hypot(dx, dz) / MAX_STRIDE));
+  let result = ground;
+  for (let i = 0; i < count; i++) {
+    result = slide(position, dx / count, dz / count, result, maxStep);
   }
   return result;
 }

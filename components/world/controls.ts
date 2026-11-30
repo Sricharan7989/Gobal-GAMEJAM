@@ -15,6 +15,7 @@ export const KEY_MAP: KeyboardControlsEntry<Control>[] = [
   { name: "left", keys: ["KeyA", "ArrowLeft"] },
   { name: "right", keys: ["KeyD", "ArrowRight"] },
   { name: "run", keys: ["ShiftLeft", "ShiftRight"] },
-  { name: "yawLeft", keys: ["KeyQ"] },
-  { name: "yawRight", keys: ["KeyE"] },
+  // E is the interact key, so the camera turns on Z and C.
+  { name: "yawLeft", keys: ["KeyZ"] },
+  { name: "yawRight", keys: ["KeyC"] },
 ];

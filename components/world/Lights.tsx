@@ -1,4 +1,4 @@
-import { ISLAND_RADIUS, LIGHT_COLORS } from "@/lib/world-config";
+import { COLORS, ISLAND_RADIUS, LIGHT_COLORS } from "@/lib/world-config";
 
 const SHADOW_EXTENT = ISLAND_RADIUS + 2;
 
@@ -7,8 +7,12 @@ export default function Lights() {
   return (
     <>
       <ambientLight color={LIGHT_COLORS.ambient} intensity={1.4} />
-      {/* Weak fill so faces turned towards the camera stay readable. */}
-      <directionalLight color={LIGHT_COLORS.ambient} position={[6, 8, 20]} />
+      {/* Violet night-sky fill, so faces turned to the camera stay readable. */}
+      <directionalLight
+        color={COLORS.accentAlt}
+        position={[6, 8, 20]}
+        intensity={0.5}
+      />
       {/* Behind the island, so the throne gets a rim of moonlight. */}
       <directionalLight
         castShadow

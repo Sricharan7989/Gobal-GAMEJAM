@@ -1,4 +1,4 @@
-import { COLORS, LIGHT_COLORS, THRONE_PLATFORM } from "@/lib/world-config";
+import { COLORS, THRONE_PLATFORM } from "@/lib/world-config";
 import { walkableRef } from "../ground";
 import GreyBox from "./GreyBox";
 
@@ -7,8 +7,8 @@ const { radius, stepCount, stepWidth, stepDepth } = THRONE_PLATFORM;
 // at the radius instead would leave notches of bare ground to fall into.
 const stepJoin = Math.sqrt(radius ** 2 - (stepWidth / 2) ** 2);
 
-/** The origin is the platform's top surface; `height` is how far down the ground is. */
-export default function Throne({ height }: { height: number }) {
+/** The origin is the platform's top surface; `height` is the drop to ground. */
+export default function ThronePlatform({ height }: { height: number }) {
   const rise = height / (stepCount + 1);
 
   return (
@@ -43,22 +43,6 @@ export default function Throne({ height }: { height: number }) {
           />
         );
       })}
-
-      {/* Seat, back, two arms. */}
-      <GreyBox size={[1.8, 0.8, 1.5]} position={[0, 0.4, 0]} />
-      <GreyBox size={[1.8, 3, 0.4]} position={[0, 1.5, -0.8]} />
-      <GreyBox size={[0.35, 1.4, 1.5]} position={[-1.05, 0.7, 0]} />
-      <GreyBox size={[0.35, 1.4, 1.5]} position={[1.05, 0.7, 0]} />
-
-      {[-2.6, 2.6].map((x) => (
-        <pointLight
-          key={x}
-          position={[x, 2, 1.5]}
-          color={LIGHT_COLORS.gold}
-          intensity={35}
-          distance={14}
-        />
-      ))}
     </>
   );
 }

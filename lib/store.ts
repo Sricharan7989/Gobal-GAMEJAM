@@ -15,7 +15,10 @@ interface WorldState {
   openPanelKey: PanelKey | null;
   /** Set while something else owns the keyboard. */
   isInputLocked: boolean;
+  /** Panels that have already opened themselves on approach. */
+  autoOpened: StationId[];
   setPlayer: (position: Vec3, isMoving: boolean, isRunning: boolean) => void;
+  autoOpenPanel: (id: StationId, key: PanelKey) => void;
   setActiveStationId: (id: StationId | null) => void;
   setOpenPanelKey: (key: PanelKey | null) => void;
   setInputLocked: (locked: boolean) => void;
@@ -29,6 +32,13 @@ export const useWorldStore = create<WorldState>()((set) => ({
   activeStationId: null,
   openPanelKey: null,
   isInputLocked: false,
+  autoOpened: [],
+  autoOpenPanel: (id, key) =>
+    set((state) =>
+      state.autoOpened.includes(id)
+        ? state
+        : { autoOpened: [...state.autoOpened, id], openPanelKey: key },
+    ),
   setPlayer: (playerPosition, isMoving, isRunning) =>
     set((state) => ({
       playerPosition,

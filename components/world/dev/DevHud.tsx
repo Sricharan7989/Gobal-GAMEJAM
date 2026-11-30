@@ -31,7 +31,8 @@ export default function DevHud() {
   return (
     <aside
       aria-label="Dev placement mode"
-      className="fixed right-4 bottom-4 z-50 w-80 rounded-md border border-base bg-raised p-3 font-mono text-xs text-lo"
+      // Bottom left: the tuning panel takes the right edge, the minimap the top.
+      className="fixed bottom-16 left-4 z-50 w-80rounded-md border border-base bg-raised p-3 font-mono text-xs text-lo"
     >
       <p className="text-accent">DEV MODE: {mode}</p>
       <p className="mt-1">T move, R rotate, S scale, G grid, ` exit</p>

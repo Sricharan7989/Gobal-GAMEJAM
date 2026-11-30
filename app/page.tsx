@@ -8,7 +8,7 @@ export default function Home() {
       {/* A full page load, so the WebGL context is torn down cleanly. */}
       <a
         href={classicPath}
-        className="fixed top-4 right-4 z-50 rounded-md border border-base bg-raised px-4 py-3 text-sm font-medium text-lo hover:text-hi"
+        className="fixed top-4 right-4 z-50 rounded-md border border-base bg-raised px-4 py-3 text-sm font-medium text-lo hover:border-accent hover:text-hi"
       >
         {world.skipToClassic}
       </a>

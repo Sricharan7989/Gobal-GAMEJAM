@@ -416,6 +416,10 @@ export const world = {
   skipToClassic: "Skip to classic site",
   moveHint: "move",
   runHint: "SHIFT to run",
+  interactKey: "E",
+  panelPlaceholder: "Panel content arrives in the next phase.",
+  closePanel: "Close",
+  minimapLabel: "Map of the island",
 };
 
 export const registrationClosedLabel = "Registrations closed";

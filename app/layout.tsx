@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { COLORS } from "@/lib/world-config";
 import "./globals.css";
+
+// Turns COLORS.textHi into --token-text-hi, which globals.css builds on.
+const tokens = Object.entries(COLORS)
+  .map(([name, value]) => {
+    const kebab = name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+    return `--token-${kebab}:${value}`;
+  })
+  .join(";");
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
@@ -25,6 +34,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${inter.variable} antialiased`}
     >
+      <head>
+        <style>{`:root{${tokens}}`}</style>
+      </head>
       <body>{children}</body>
     </html>
   );

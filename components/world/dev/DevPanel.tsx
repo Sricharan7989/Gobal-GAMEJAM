@@ -1,55 +1,48 @@
 import { button, Leva, useControls } from "leva";
-import { useTuning, type Tuning } from "@/lib/tuning";
+import { TUNABLES, TUNING_KEYS, useTuning, type TuningKey } from "@/lib/tuning";
 import { useDevStore } from "./devStore";
 import { formatTuning } from "./formatTuning";
 
-const defaults = useTuning.getInitialState();
+const FOLDERS = [...new Set(TUNING_KEYS.map((key) => TUNABLES[key].folder))];
+// Closed at first so the whole panel fits on a laptop screen.
+const COLLAPSED = ["stations", "beam"];
 
-function slider(
-  key: keyof Tuning,
-  label: string,
-  [min, max, step]: [number, number, number],
-  onPanelChange?: () => void,
-) {
+function control(key: TuningKey) {
+  const { folder, label, value, range } = TUNABLES[key];
+  const [min, max, step] = range;
   return {
-    value: defaults[key],
+    value,
     min,
     max,
     step,
     label,
     onChange: (
-      value: number,
+      next: number,
       _path: string,
       { fromPanel }: { fromPanel: boolean },
     ) => {
-      useTuning.setState({ [key]: value });
-      if (fromPanel) onPanelChange?.();
+      useTuning.setState({ [key]: next });
+      // Orbit owns the camera in dev mode, so hand it back to show the change.
+      if (fromPanel && folder === "camera") {
+        useDevStore.getState().setOrbit(false);
+      }
     },
   };
 }
 
-// Orbit controls own the camera in dev mode, so hand it back to show the change.
-const showFollowCamera = () => useDevStore.getState().setOrbit(false);
+function Folder({ name }: { name: string }) {
+  const keys = TUNING_KEYS.filter((key) => TUNABLES[key].folder === name);
+  useControls(
+    name,
+    Object.fromEntries(keys.map((key) => [key, control(key)])),
+    { collapsed: COLLAPSED.includes(name) },
+  );
+  return null;
+}
 
 export default function DevPanel() {
   const enabled = useDevStore((state) => state.enabled);
 
-  useControls("player", {
-    scale: slider("playerScale", "scale", [0.2, 1.5, 0.05]),
-    walk: slider("walkSpeed", "walk speed", [1, 12, 0.5]),
-    run: slider("runSpeed", "run speed", [2, 20, 0.5]),
-    turn: slider("turnLerp", "turn lerp", [0.02, 0.5, 0.01]),
-  });
-  useControls("camera", {
-    fov: slider("fov", "fov", [35, 80, 1], showFollowCamera),
-    offsetY: slider("cameraOffsetY", "offset Y", [4, 25, 0.5], showFollowCamera),
-    offsetZ: slider("cameraOffsetZ", "offset Z", [4, 30, 0.5], showFollowCamera),
-    lerp: slider("cameraLerp", "lerp", [0.01, 0.4, 0.01], showFollowCamera),
-  });
-  useControls("world", {
-    maxStep: slider("maxStepHeight", "max step", [0.1, 2, 0.05]),
-    ground: slider("groundLerp", "ground lerp", [0.05, 1, 0.01]),
-  });
   useControls({
     "log current values": button(() =>
       console.log(formatTuning(useTuning.getState())),
@@ -57,10 +50,14 @@ export default function DevPanel() {
   });
 
   return (
-    <Leva
-      hidden={!enabled}
-      // Below the "skip to classic" link.
-      titleBar={{ title: "tuning", position: { x: 0, y: 64 } }}
-    />
+    <>
+      {FOLDERS.map((name) => (
+        <Folder key={name} name={name} />
+      ))}
+      {/* Leva does not scroll itself, so it fills a box that does. */}
+      <div className="fixed top-20 right-4 z-50 max-h-[calc(100vh-6rem)] w-72 overflow-y-auto">
+        <Leva fill hidden={!enabled} titleBar={false} />
+      </div>
+    </>
   );
 }

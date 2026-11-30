@@ -43,10 +43,10 @@ export default function Player() {
     // Stops a long stall (tab switch) from teleporting the player.
     const delta = Math.min(frameDelta, 0.1);
     const keys = getKeys();
-    const { isInputLocked, setPlayer } = useWorldStore.getState();
+    const { isInputLocked, openPanelKey, setPlayer } = useWorldStore.getState();
     const tuning = useTuning.getState();
     inputDirection(keys, camera, direction);
-    if (isInputLocked) direction.set(0, 0, 0);
+    if (isInputLocked || openPanelKey) direction.set(0, 0, 0);
 
     const speed = keys.run ? tuning.runSpeed : tuning.walkSpeed;
     const stride = speed * delta;
