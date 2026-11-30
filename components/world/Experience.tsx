@@ -1,20 +1,27 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useCallback, useState } from "react";
 import dynamic from "next/dynamic";
-import { Html, OrbitControls } from "@react-three/drei";
+import { KeyboardControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
+import Prompt from "@/components/hud/Prompt";
 import { world } from "@/lib/content";
 import {
   CAMERA_FOV,
   CAMERA_OFFSET,
-  CAMERA_TARGET,
   COLORS,
   FOG_FAR,
   FOG_NEAR,
+  SPAWN,
+  type Vec3,
 } from "@/lib/world-config";
+import { KEY_MAP } from "./controls";
+import FollowCamera from "./FollowCamera";
 import Island from "./Island";
 import Lights from "./Lights";
+import Player from "./Player";
+import SceneReady from "./SceneReady";
+import { useReleaseKeysOnBlur } from "./useReleaseKeysOnBlur";
 
 // The condition must stay inline so the bundler drops these imports in production.
 const DevScene =
@@ -25,41 +32,58 @@ const DevHud =
   process.env.NODE_ENV === "development"
     ? dynamic(() => import("./dev/DevHud"), { ssr: false })
     : null;
+const DevPanel =
+  process.env.NODE_ENV === "development"
+    ? dynamic(() => import("./dev/DevPanel"), { ssr: false })
+    : null;
 
-const loading = (
-  <Html center>
-    <p role="status" className="font-mono text-sm whitespace-nowrap text-lo">
-      {world.loading}
-    </p>
-  </Html>
-);
+// Where the follow camera rests, so the first frame does not swoop.
+const START: Vec3 = [
+  SPAWN[0] + CAMERA_OFFSET[0],
+  SPAWN[1] + CAMERA_OFFSET[1],
+  SPAWN[2] + CAMERA_OFFSET[2],
+];
 
 export default function Experience() {
+  useReleaseKeysOnBlur();
+  const [isReady, setReady] = useState(false);
+  const onReady = useCallback(() => setReady(true), []);
+
   return (
     <div data-world className="fixed inset-0 bg-base">
-      <Canvas
-        // The default soft shadow type is deprecated in current three.
-        shadows="percentage"
-        dpr={[1, 2]}
-        camera={{ fov: CAMERA_FOV, position: CAMERA_OFFSET }}
-      >
-        <color attach="background" args={[COLORS.base]} />
-        <fog attach="fog" args={[COLORS.base, FOG_NEAR, FOG_FAR]} />
-        <Suspense fallback={loading}>
-          <Lights />
-          <Island />
-          {DevScene && <DevScene />}
-        </Suspense>
-        {/* TEMPORARY, for inspecting the layout. Remove before the final build. */}
-        <OrbitControls
-          makeDefault
-          target={CAMERA_TARGET}
-          minDistance={8}
-          maxDistance={38}
-          maxPolarAngle={Math.PI / 2.1}
-        />
-      </Canvas>
+      <KeyboardControls map={KEY_MAP}>
+        <Canvas
+          // The default soft shadow type is deprecated in current three.
+          shadows="percentage"
+          dpr={[1, 2]}
+          camera={{ fov: CAMERA_FOV, position: START }}
+        >
+          <color attach="background" args={[COLORS.base]} />
+          <fog attach="fog" args={[COLORS.base, FOG_NEAR, FOG_FAR]} />
+          <Suspense>
+            <Lights />
+            <Island />
+            {/* Order matters: the camera reads the position set this frame. */}
+            <Player />
+            <FollowCamera />
+            {DevScene && <DevScene />}
+            <SceneReady onReady={onReady} />
+          </Suspense>
+        </Canvas>
+      </KeyboardControls>
+      {isReady ? (
+        <Prompt />
+      ) : (
+        // Plain DOM: drei's Html errors when it unmounts as a Suspense fallback.
+        <p
+          role="status"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center font-mono text-sm text-lo"
+        >
+          {world.loading}
+        </p>
+      )}
       {DevHud && <DevHud />}
+      {DevPanel && <DevPanel />}
     </div>
   );
 }

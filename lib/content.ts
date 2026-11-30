@@ -414,6 +414,8 @@ export const classicPath = "/classic";
 export const world = {
   loading: "Loading the island...",
   skipToClassic: "Skip to classic site",
+  moveHint: "move",
+  runHint: "SHIFT to run",
 };
 
 export const registrationClosedLabel = "Registrations closed";

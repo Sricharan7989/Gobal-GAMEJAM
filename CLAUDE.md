@@ -25,8 +25,13 @@ Icons:  lucide-react
 NO physics engine. NO framer-motion. NO shadcn.
 
 ## World rules
-- The island is FLAT. Movement is position math plus bounds clamping.
-  No gravity, no rigid bodies, no raycast ground detection.
+- No physics engine. No gravity, no rigid bodies, no character controller.
+- Elevation comes from ONE downward raycast per frame against meshes
+  marked userData.walkable. The player's Y is lerped to the hit point.
+- MAX_STEP_HEIGHT blocks moves onto surfaces too tall to step up,
+  which is what makes walls behave like walls.
+- A raycast that hits nothing means no ground, so the move is rejected.
+  That is the island boundary. There is no radius clamp.
 - All readable content lives in 2D HTML overlay panels, never as 3D text.
 - 3D is navigation only. lib/content.ts is the single source of content.
 - Repeated props (trees, rocks, lanterns) use drei <Instances>.

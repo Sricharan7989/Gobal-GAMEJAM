@@ -1,7 +1,11 @@
 import { COLORS, LIGHT_COLORS, THRONE_PLATFORM } from "@/lib/world-config";
+import { walkableRef } from "../ground";
 import GreyBox from "./GreyBox";
 
 const { radius, stepCount, stepWidth, stepDepth } = THRONE_PLATFORM;
+// Where the corners of the top step meet the round platform. Stopping the step
+// at the radius instead would leave notches of bare ground to fall into.
+const stepJoin = Math.sqrt(radius ** 2 - (stepWidth / 2) ** 2);
 
 /** The origin is the platform's top surface; `height` is how far down the ground is. */
 export default function Throne({ height }: { height: number }) {
@@ -9,7 +13,13 @@ export default function Throne({ height }: { height: number }) {
 
   return (
     <>
-      <mesh position={[0, -height / 2, 0]} castShadow receiveShadow>
+      {/* A downward ray only ever meets the cap, never the vertical side. */}
+      <mesh
+        ref={walkableRef}
+        position={[0, -height / 2, 0]}
+        castShadow
+        receiveShadow
+      >
         <cylinderGeometry args={[radius, radius, height, 48]} />
         <meshStandardMaterial color={COLORS.textLo} />
       </mesh>
@@ -22,12 +32,14 @@ export default function Throne({ height }: { height: number }) {
       {/* Steps climb from the island centre side (+z). */}
       {Array.from({ length: stepCount }, (_, index) => {
         const stepHeight = rise * (index + 1);
-        const distance = radius + (stepCount - index - 0.5) * stepDepth;
+        const outer = radius + (stepCount - index) * stepDepth;
+        const inner = index === stepCount - 1 ? stepJoin : outer - stepDepth;
         return (
           <GreyBox
             key={index}
-            size={[stepWidth, stepHeight, stepDepth]}
-            position={[0, stepHeight / 2 - height, distance]}
+            walkable
+            size={[stepWidth, stepHeight, outer - inner]}
+            position={[0, stepHeight / 2 - height, (inner + outer) / 2]}
           />
         );
       })}

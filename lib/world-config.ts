@@ -32,10 +32,10 @@ export interface Station {
 
 export const ISLAND_RADIUS = 20;
 export const SPAWN: Vec3 = [0, 0, 4];
-export const CAMERA_OFFSET: Vec3 = [0, 9, 12];
+export const CAMERA_OFFSET: Vec3 = [0, 11, 15];
 export const CAMERA_LERP = 0.08;
-export const WALK_SPEED = 2.5;
-export const RUN_SPEED = 5;
+export const WALK_SPEED = 4.5;
+export const RUN_SPEED = 9;
 export const TURN_LERP = 0.15;
 export const PLAYER_SCALE = 0.6;
 export const INTERACT_RADIUS = 3;
@@ -75,9 +75,21 @@ export const STATIONS: Station[] = [
   },
 ];
 
-export const CAMERA_FOV = 45;
-/** Where the camera looks until there is a player to follow. */
-export const CAMERA_TARGET: Vec3 = [0, 1, -4];
+export const CAMERA_FOV = 55;
+/** Height above the player's feet that the camera looks at. */
+export const CAMERA_LOOK_HEIGHT = 1;
+/** Radians either side of straight ahead, for Q and E. */
+export const CAMERA_YAW_LIMIT = Math.PI / 4;
+/** Radians per second. */
+export const CAMERA_YAW_SPEED = 1.5;
+/** Tallest rise the player can walk up; anything higher is a wall. */
+export const MAX_STEP_HEIGHT = 0.8;
+/** How quickly the player's height settles onto a new surface. */
+export const GROUND_LERP = 0.35;
+/** How far above the current surface the ground ray starts. */
+export const GROUND_RAY_HEIGHT = 3;
+/** Seconds to crossfade between player animations. */
+export const ANIMATION_FADE = 0.2;
 
 export const FOG_NEAR = 28;
 export const FOG_FAR = 72;

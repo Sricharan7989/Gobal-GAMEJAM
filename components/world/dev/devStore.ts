@@ -8,10 +8,13 @@ interface DevState {
   selectedId: StationId | null;
   mode: GizmoMode;
   showGrid: boolean;
+  /** Orbit controls when true, otherwise the game's follow camera. */
+  orbit: boolean;
   /** The selected object's transform, ready to paste into world-config. */
   line: string;
   toggle: () => void;
   toggleGrid: () => void;
+  setOrbit: (orbit: boolean) => void;
   select: (id: StationId | null) => void;
   setMode: (mode: GizmoMode) => void;
   setLine: (line: string) => void;
@@ -22,10 +25,17 @@ export const useDevStore = create<DevState>()((set) => ({
   selectedId: null,
   mode: "translate",
   showGrid: SHOW_GRID,
+  orbit: true,
   line: "",
   toggle: () =>
-    set((state) => ({ enabled: !state.enabled, selectedId: null, line: "" })),
+    set((state) => ({
+      enabled: !state.enabled,
+      orbit: true,
+      selectedId: null,
+      line: "",
+    })),
   toggleGrid: () => set((state) => ({ showGrid: !state.showGrid })),
+  setOrbit: (orbit) => set({ orbit }),
   select: (selectedId) => set({ selectedId, line: "" }),
   setMode: (mode) => set({ mode }),
   setLine: (line) => set({ line }),
