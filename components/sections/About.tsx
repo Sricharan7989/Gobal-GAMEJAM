@@ -16,7 +16,7 @@ export default function About() {
         </div>
 
         <div>
-          <SectionHeading eyebrow={about.eyebrow} title={about.title} />
+          <SectionHeading eyebrow={about.eyebrow} title={about.heading} />
           {about.paragraphs.map((paragraph) => (
             <p
               key={paragraph}

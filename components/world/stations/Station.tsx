@@ -18,6 +18,7 @@ import { useInteract } from "./useInteract";
 import { useProximity } from "./useProximity";
 
 type StationProps = StationConfig & {
+  label: string;
   /** Scenery that must not grow or be rescaled, such as walkable surfaces. */
   base?: ReactNode;
   children: ReactNode;

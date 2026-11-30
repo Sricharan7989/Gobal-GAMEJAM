@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { stationLabels } from "@/lib/content";
 import { STATIONS, type PropStationId } from "@/lib/world-config";
 import LanternPath from "../lantern-path/LanternPath";
 import Banners from "../shapes/Banners";
@@ -23,6 +24,7 @@ export default function Stations() {
         <Station
           key={station.id}
           {...station}
+          label={stationLabels[station.id]}
           base={
             station.id === "throne" && (
               <>

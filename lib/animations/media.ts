@@ -41,6 +41,9 @@ export function withMotion(
   });
 }
 
+export const prefersReducedMotion = () =>
+  window.matchMedia(QUERIES.reduce).matches;
+
 /** For tweens fired by state changes: 0 under reduced motion. */
 export function motionTime(seconds: number) {
   if (window.matchMedia(QUERIES.reduce).matches) return 0;

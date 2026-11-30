@@ -33,10 +33,10 @@ export default function Prompt() {
       className={`pointer-events-none fixed inset-0 z-40 flex flex-col items-center justify-end gap-3 pb-24 transition-opacity duration-500 ${hidden ? "opacity-0" : "opacity-100"}`}
     >
       <div className="grid grid-cols-3 gap-1">
-        <Key label="W" className="col-start-2" />
-        <Key label="A" className="col-start-1" />
-        <Key label="S" />
-        <Key label="D" />
+        <Key label={world.moveKeys.up} className="col-start-2" />
+        <Key label={world.moveKeys.left} className="col-start-1" />
+        <Key label={world.moveKeys.down} />
+        <Key label={world.moveKeys.right} />
       </div>
       <p className="font-display text-lg font-semibold text-hi">
         {world.moveHint}

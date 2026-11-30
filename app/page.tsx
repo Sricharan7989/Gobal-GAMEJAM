@@ -1,5 +1,6 @@
+import RegisterButton from "@/components/ui/RegisterButton";
 import Experience from "@/components/world/Experience";
-import { classicPath, event, world } from "@/lib/content";
+import { classicPath, event, hud, world } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -12,6 +13,10 @@ export default function Home() {
       >
         {world.skipToClassic}
       </a>
+      {/* Outside the 3D tree: signing up never waits for the island. */}
+      <div className="fixed right-4 bottom-4 z-50">
+        <RegisterButton>{hud.register}</RegisterButton>
+      </div>
       <Experience />
     </main>
   );

@@ -1,15 +1,14 @@
 import { useMemo } from "react";
 import { QuadraticBezierCurve, Vector2 } from "three";
-import { dayLabels, timeline, world } from "@/lib/content";
+import { timeline } from "@/lib/content";
+import { formatDay } from "@/lib/format";
 import { useTuning } from "@/lib/tuning";
 import { ISLAND_RADIUS, PATH_MARGIN } from "@/lib/world-config";
 
 /** One per timeline entry, in content order. */
 export const LAMPS = timeline.map((item) => ({
   ...item,
-  // The shared type has no id; day, time and title together are unique.
-  id: `${item.day} ${item.time} ${item.title}`,
-  dayLabel: dayLabels[item.day - 1] ?? `${world.day} ${item.day}`,
+  dayLabel: formatDay(item.day),
 }));
 
 interface PathShape {

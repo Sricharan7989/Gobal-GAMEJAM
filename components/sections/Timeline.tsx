@@ -34,7 +34,7 @@ export default function Timeline() {
               />
               <ol className="mt-6 space-y-8">
                 {day.items.map((item) => (
-                  <li key={item.time} className="timeline-item relative pl-10">
+                  <li key={item.id} className="timeline-item relative pl-10">
                     <span
                       aria-hidden="true"
                       data-timeline-dot

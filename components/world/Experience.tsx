@@ -5,8 +5,8 @@ import dynamic from "next/dynamic";
 import { KeyboardControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import Minimap from "@/components/hud/Minimap";
+import Panel from "@/components/hud/Panel";
 import Prompt from "@/components/hud/Prompt";
-import StationPanel from "@/components/hud/StationPanel";
 import { world } from "@/lib/content";
 import {
   CAMERA_FOV,
@@ -59,6 +59,11 @@ export default function Experience() {
           shadows="percentage"
           dpr={[1, 2]}
           camera={{ fov: CAMERA_FOV, position: START }}
+          // Focusable, so a closing panel can hand focus back to the game.
+          onCreated={({ gl }) => {
+            gl.domElement.tabIndex = -1;
+            gl.domElement.classList.add("outline-none");
+          }}
         >
           <color attach="background" args={[COLORS.base]} />
           <fog attach="fog" args={[COLORS.base, FOG_NEAR, FOG_FAR]} />
@@ -77,7 +82,7 @@ export default function Experience() {
         <>
           <Prompt />
           <Minimap />
-          <StationPanel />
+          <Panel />
         </>
       ) : (
         // Plain DOM: drei's Html errors when it unmounts as a Suspense fallback.

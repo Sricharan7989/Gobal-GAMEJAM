@@ -1,10 +1,6 @@
 import { create } from "zustand";
-import {
-  SPAWN,
-  type PanelKey,
-  type StationId,
-  type Vec3,
-} from "@/lib/world-config";
+import type { PanelKey } from "@/lib/types";
+import { SPAWN, type StationId, type Vec3 } from "@/lib/world-config";
 
 interface WorldState {
   playerPosition: Vec3;

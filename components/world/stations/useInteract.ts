@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useWorldStore } from "@/lib/store";
-import type { PanelKey, StationId } from "@/lib/world-config";
+import type { PanelKey } from "@/lib/types";
+import type { StationId } from "@/lib/world-config";
 
 /** While a station is active: E opens or closes it, and some open themselves. */
 export function useInteract(

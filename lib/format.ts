@@ -1,3 +1,5 @@
+import { dayLabels, world } from "./content";
+
 const rupees = new Intl.NumberFormat("en-IN", {
   style: "currency",
   currency: "INR",
@@ -19,3 +21,6 @@ export const formatCount = (value: number, prefix = "", suffix = "") =>
   `${prefix}${Math.round(value).toLocaleString("en-IN")}${suffix}`;
 
 export const formatDate = (iso: string) => date.format(new Date(iso));
+
+export const formatDay = (day: number) =>
+  dayLabels[day - 1] ?? `${world.day} ${day}`;

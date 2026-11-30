@@ -55,7 +55,7 @@ export default function DevPanel() {
         <Folder key={name} name={name} />
       ))}
       {/* Leva does not scroll itself, so it fills a box that does. */}
-      <div className="fixed top-20 right-4 z-50 max-h-[calc(100vh-6rem)] w-72 overflow-y-auto">
+      <div className="fixed top-20 right-4 z-50 max-h-[calc(100vh-10rem)] w-72 overflow-y-auto">
         <Leva fill hidden={!enabled} titleBar={false} />
       </div>
     </>

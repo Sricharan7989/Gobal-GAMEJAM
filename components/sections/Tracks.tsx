@@ -1,22 +1,9 @@
-import {
-  ArrowRight,
-  Blocks,
-  Bot,
-  Gamepad2,
-  Lightbulb,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, Gamepad2 } from "lucide-react";
 import Card from "@/components/ui/Card";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { trackIcons } from "@/components/ui/trackIcons";
 import { sectionHeadings, trackCardCta, tracks } from "@/lib/content";
 import { TracksSection } from "./AnimatedSections";
-
-const icons: Record<string, LucideIcon> = {
-  Gamepad2,
-  Bot,
-  Blocks,
-  Lightbulb,
-};
 
 const accents: Record<string, string> = {
   accent: "text-accent",
@@ -29,7 +16,7 @@ export default function Tracks() {
         <SectionHeading {...sectionHeadings.tracks} />
         <ul className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {tracks.map((track) => {
-            const Icon = icons[track.icon] ?? Gamepad2;
+            const Icon = trackIcons[track.icon] ?? Gamepad2;
             return (
               // Reveal moves the li, tilt rotates the child: no shared transform.
               <li key={track.id} data-track className="group">

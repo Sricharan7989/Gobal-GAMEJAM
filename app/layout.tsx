@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { siteMeta } from "@/lib/content";
 import { COLORS } from "@/lib/world-config";
 import "./globals.css";
 
@@ -21,10 +22,7 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Gaming Hackathon",
-  description: "A college gaming hackathon.",
-};
+export const metadata: Metadata = siteMeta;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

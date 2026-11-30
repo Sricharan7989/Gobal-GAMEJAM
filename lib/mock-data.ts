@@ -1,14 +1,18 @@
 import type { EventStats } from "./types";
 
+const TWO_WEEKS_MS = 14 * 24 * 60 * 60 * 1000;
+const DELAY_MS = 300;
+
+// TODO: confirm, every number here is replaced by the real endpoint
 export const mockStats: EventStats = {
-  spotsTotal: 200,
-  spotsLeft: 64,
-  teamsRegistered: 38,
+  spotsTotal: 60,
+  spotsLeft: 37,
+  teamsRegistered: 23,
   registrationOpen: true,
-  closesAt: "2027-01-15T23:59:00+05:30", // TODO: confirm
+  closesAt: new Date(Date.now() + TWO_WEEKS_MS).toISOString(),
 };
 
 export async function getStats(): Promise<EventStats> {
-  await new Promise((resolve) => setTimeout(resolve, 300));
+  await new Promise((resolve) => setTimeout(resolve, DELAY_MS));
   return mockStats;
 }

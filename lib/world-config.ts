@@ -1,13 +1,6 @@
-export type Vec3 = [x: number, y: number, z: number];
+import type { PanelKey } from "./types";
 
-/** Which content a station's overlay panel will show. */
-export type PanelKey =
-  | "about"
-  | "tracks"
-  | "timeline"
-  | "prizes"
-  | "sponsors"
-  | "faq";
+export type Vec3 = [x: number, y: number, z: number];
 
 export type StationId =
   | "throne"
@@ -22,7 +15,6 @@ export type PropStationId = Exclude<StationId, "lanternPath">;
 
 export interface Station {
   id: PropStationId;
-  label: string;
   /** y is the height of the surface the station stands on. */
   position: Vec3;
   panelKey: PanelKey;
@@ -71,28 +63,24 @@ export const INTERACT_RADIUS = 3;
 export const STATIONS: Station[] = [
   {
     id: "throne",
-    label: "THE THRONE",
     position: [0, 2, -14],
-    panelKey: "about",
+    panelKey: "register",
     interactRadius: 5,
     autoOpen: true,
   },
   {
     id: "noticeboard",
-    label: "NOTICEBOARD",
     position: [10, 0, -6],
-    panelKey: "sponsors",
+    panelKey: "about",
   },
   {
     id: "banners",
-    label: "THE TRACKS",
     position: [12, 0, 4],
     panelKey: "tracks",
   },
-  { id: "well", label: "THE WELL", position: [0, 0, 12], panelKey: "faq" },
+  { id: "well", position: [0, 0, 12], panelKey: "faq" },
   {
     id: "prizeVault",
-    label: "PRIZE VAULT",
     position: [-11, 0, -6],
     panelKey: "prizes",
   },
@@ -218,6 +206,15 @@ export const LAMP_LIGHT = { intensity: 16, distance: 9 };
 export const LAMP_CARD_FADE = 0.2;
 /** Gap between the lamp's top and its card. */
 export const LAMP_CARD_LIFT = 0.5;
+
+/** The overlay panel. Times are seconds, offsets are pixels. */
+export const PANEL_MOTION = {
+  open: 0.35,
+  close: 0.2,
+  reducedFade: 0.15,
+  fromScale: 0.95,
+  fromY: 20,
+};
 
 export const RIM = { height: 0.4, width: 0.5, glowOpacity: 0.55 };
 

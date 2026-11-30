@@ -1,11 +1,14 @@
 import type {
+  AboutBlock,
   FaqItem,
   NavLink,
+  PanelKey,
   Prize,
   Sponsor,
   TimelineItem,
   Track,
 } from "./types";
+import type { PropStationId } from "./world-config";
 
 export const event = {
   name: "PixelForge 2027", // TODO: confirm
@@ -35,9 +38,9 @@ export const hero = {
   durationSuffix: " hrs",
 };
 
-export const about = {
+export const about: AboutBlock & { eyebrow: string; imageLabel: string } = {
   eyebrow: "The event",
-  title: "About the hackathon",
+  heading: "About the hackathon", // TODO: confirm
   paragraphs: [
     "PixelForge is a student-run hackathon for people who love making and breaking games. Bring a team, pick a track and ship something playable before the clock runs out.", // TODO: confirm
     "Mentors from studios and the developer community are on the floor throughout, so first-timers are as welcome as seasoned jammers.", // TODO: confirm
@@ -160,7 +163,7 @@ export const tracks: Track[] = [
   {
     id: "game-dev",
     title: "Game Dev",
-    tagline: "Make it fun in 30 hours.",
+    tagline: "Make it fun in 30 hours.", // TODO: confirm
     description:
       "Build an original game in any engine or from scratch. Tight mechanics and a playable loop matter more than scope.",
     icon: "Gamepad2",
@@ -169,7 +172,7 @@ export const tracks: Track[] = [
   {
     id: "ai-in-games",
     title: "AI in Games",
-    tagline: "Smarter worlds, smarter foes.",
+    tagline: "Smarter worlds, smarter foes.", // TODO: confirm
     description:
       "Use AI to drive NPC behaviour, procedural content, adaptive difficulty or new kinds of play.",
     icon: "Bot",
@@ -178,7 +181,7 @@ export const tracks: Track[] = [
   {
     id: "web3-gaming",
     title: "Web3 Gaming",
-    tagline: "Players own the loot.",
+    tagline: "Players own the loot.", // TODO: confirm
     description:
       "Experiment with on-chain assets, player-owned economies or decentralised multiplayer. Testnets only.",
     icon: "Blocks",
@@ -187,7 +190,7 @@ export const tracks: Track[] = [
   {
     id: "open-innovation",
     title: "Open Innovation",
-    tagline: "Break the genre.",
+    tagline: "Break the genre.", // TODO: confirm
     description:
       "Anything play-related: accessibility tools, serious games, hardware controllers or ideas that fit nowhere else.",
     icon: "Lightbulb",
@@ -198,50 +201,58 @@ export const tracks: Track[] = [
 // TODO: confirm the whole schedule
 export const timeline: TimelineItem[] = [
   {
+    id: "check-in",
     day: 1,
-    time: "09:00",
+    time: "09:00", // TODO: confirm
     title: "Check-in and breakfast",
     description: "Collect your ID card and kit, then find your team's desk.",
   },
   {
+    id: "opening",
     day: 1,
-    time: "10:30",
+    time: "10:30", // TODO: confirm
     title: "Opening ceremony",
     description: "Rules, tracks, judging criteria and sponsor introductions.",
   },
   {
+    id: "hacking",
     day: 1,
-    time: "11:00",
+    time: "11:00", // TODO: confirm
     title: "Hacking begins",
     description: "The clock starts. Commit early, commit often.",
   },
   {
+    id: "mentor-round",
     day: 1,
-    time: "18:00",
+    time: "18:00", // TODO: confirm
     title: "Mentor round",
     description: "Mentors visit each team to review scope and unblock you.",
   },
   {
+    id: "midnight-games",
     day: 2,
-    time: "00:00",
+    time: "00:00", // TODO: confirm
     title: "Midnight mini-games",
     description: "Optional tournament and snacks to keep the energy up.",
   },
   {
+    id: "code-freeze",
     day: 2,
-    time: "17:00",
+    time: "17:00", // TODO: confirm
     title: "Code freeze and submission",
     description: "Upload your build, repository link and a short demo video.",
   },
   {
+    id: "demos",
     day: 2,
-    time: "18:00",
+    time: "18:00", // TODO: confirm
     title: "Demos and judging",
     description: "Every team gets a short slot to demo a live, playable build.",
   },
   {
+    id: "awards",
     day: 2,
-    time: "21:00",
+    time: "21:00", // TODO: confirm
     title: "Awards and closing",
     description: "Winners announced, photos taken, everyone finally sleeps.",
   },
@@ -249,19 +260,19 @@ export const timeline: TimelineItem[] = [
 
 export const prizes: Prize[] = [
   {
-    rank: "1st Place",
+    rank: "1st Place", // TODO: confirm
     amount: 75000, // TODO: confirm
     perks: ["Winner's trophy", "Internship interviews", "Sponsor goodie kits"], // TODO: confirm
     highlight: true,
   },
   {
-    rank: "2nd Place",
+    rank: "2nd Place", // TODO: confirm
     amount: 45000, // TODO: confirm
     perks: ["Runner-up trophy", "Sponsor goodie kits"], // TODO: confirm
     highlight: false,
   },
   {
-    rank: "3rd Place",
+    rank: "3rd Place", // TODO: confirm
     amount: 25000, // TODO: confirm
     perks: ["Certificate of merit", "Sponsor goodie kits"], // TODO: confirm
     highlight: false,
@@ -270,19 +281,19 @@ export const prizes: Prize[] = [
 
 export const specialPrizes: Prize[] = [
   {
-    rank: "Best Game Art",
+    rank: "Best Game Art", // TODO: confirm
     amount: 10000, // TODO: confirm
     perks: ["Certificate"], // TODO: confirm
     highlight: false,
   },
   {
-    rank: "Best First-Year Team",
+    rank: "Best First-Year Team", // TODO: confirm
     amount: 10000, // TODO: confirm
     perks: ["Certificate", "Mentorship session"], // TODO: confirm
     highlight: false,
   },
   {
-    rank: "Players' Choice",
+    rank: "Players' Choice", // TODO: confirm
     amount: 10000, // TODO: confirm
     perks: ["Certificate"], // TODO: confirm
     highlight: false,
@@ -292,49 +303,49 @@ export const specialPrizes: Prize[] = [
 // TODO: confirm every sponsor name, tier and URL, and add the logo files
 export const sponsors: Sponsor[] = [
   {
-    name: "Title Sponsor",
+    name: "Title Sponsor", // TODO: confirm
     logo: "/sponsors/title.svg",
     tier: "title",
     url: "https://example.com",
   },
   {
-    name: "Gold Sponsor One",
+    name: "Gold Sponsor One", // TODO: confirm
     logo: "/sponsors/gold-1.svg",
     tier: "gold",
     url: "https://example.com",
   },
   {
-    name: "Gold Sponsor Two",
+    name: "Gold Sponsor Two", // TODO: confirm
     logo: "/sponsors/gold-2.svg",
     tier: "gold",
     url: "https://example.com",
   },
   {
-    name: "Silver Sponsor One",
+    name: "Silver Sponsor One", // TODO: confirm
     logo: "/sponsors/silver-1.svg",
     tier: "silver",
     url: "https://example.com",
   },
   {
-    name: "Silver Sponsor Two",
+    name: "Silver Sponsor Two", // TODO: confirm
     logo: "/sponsors/silver-2.svg",
     tier: "silver",
     url: "https://example.com",
   },
   {
-    name: "Community Partner",
+    name: "Community Partner", // TODO: confirm
     logo: "/sponsors/partner-community.svg",
     tier: "partner",
     url: "https://example.com",
   },
   {
-    name: "Media Partner",
+    name: "Media Partner", // TODO: confirm
     logo: "/sponsors/partner-media.svg",
     tier: "partner",
     url: "https://example.com",
   },
   {
-    name: "Food Partner",
+    name: "Food Partner", // TODO: confirm
     logo: "/sponsors/partner-food.svg",
     tier: "partner",
     url: "https://example.com",
@@ -343,40 +354,48 @@ export const sponsors: Sponsor[] = [
 
 export const faqs: FaqItem[] = [
   {
+    id: "solo",
     question: "Can I participate solo?",
     answer:
       "Yes. You can register on your own, and we will help you find teammates at check-in if you want them.", // TODO: confirm
   },
   {
+    id: "team-size",
     question: "How big can a team be?",
     answer:
       "Up to 4 members. Teams can mix branches, years and colleges.", // TODO: confirm
   },
   {
+    id: "fee",
     question: "Is there a registration fee?",
     answer: "No, participation is free for all college students.", // TODO: confirm
   },
   {
+    id: "skill",
     question: "Do I need to be an experienced game developer?",
     answer:
       "Not at all. Beginners are welcome, and mentors are available throughout the event.", // TODO: confirm
   },
   {
+    id: "bring",
     question: "What should I bring?",
     answer:
       "Your laptop and charger, a valid college ID, any controllers or hardware you plan to use, and an extension board if you have one.", // TODO: confirm
   },
   {
+    id: "food",
     question: "Will food be provided?",
     answer:
       "Yes. Meals, snacks and drinks are covered on both days, with vegetarian options.", // TODO: confirm
   },
   {
+    id: "stay",
     question: "Is accommodation available?",
     answer:
       "Rest areas are available on campus overnight. Hostel accommodation for outstation participants is limited, so ask us early.", // TODO: confirm
   },
   {
+    id: "judging",
     question: "How are projects judged?",
     answer:
       "On gameplay and fun, originality, technical execution, art and polish, and the quality of your demo.", // TODO: confirm
@@ -417,11 +436,54 @@ export const world = {
   moveHint: "move",
   runHint: "SHIFT to run",
   interactKey: "E",
-  panelPlaceholder: "Panel content arrives in the next phase.",
-  closePanel: "Close",
+  moveKeys: { up: "W", left: "A", down: "S", right: "D" },
   day: "Day",
   fullSchedule: "Full schedule",
   minimapLabel: "Map of the island",
+};
+
+export const stationLabels: Record<PropStationId, string> = {
+  throne: "THE THRONE",
+  noticeboard: "NOTICEBOARD",
+  banners: "THE TRACKS",
+  well: "THE WELL",
+  prizeVault: "PRIZE VAULT",
+};
+
+export const hud = { register: "REGISTER" };
+
+export const panels = {
+  close: "Close panel",
+  titles: {
+    register: "The throne is yours",
+    about: about.heading,
+    tracks: sectionHeadings.tracks.title,
+    timeline: sectionHeadings.timeline.title,
+    prizes: sectionHeadings.prizes.title,
+    faq: sectionHeadings.faq.title,
+  } satisfies Record<PanelKey, string>,
+};
+
+export const registerPanel = {
+  eyebrow: "You reached the throne",
+  headline: "Your seat is waiting.", // TODO: confirm
+  pitch: "Bring up to three friends, ship a playable game in 30 hours and play for the prize pool.", // TODO: confirm
+  /** {left} and {total} are replaced with live numbers. */
+  slots: "{left} of {total} slots left",
+  unknownCount: "–",
+  slotsLoading: "Checking availability",
+  slotsUnavailable: "Live availability is unavailable right now",
+  progressLabel: "Slots claimed",
+  closes: "Registration closes",
+  closesUnknown: "to be announced",
+  button: "CLAIM YOUR PLACE",
+  closedTitle: "Registrations closed",
+  closedBody: cta.closedDescription,
+};
+
+export const siteMeta = {
+  title: "Gaming Hackathon", // TODO: confirm
+  description: "A college gaming hackathon.", // TODO: confirm
 };
 
 export const registrationClosedLabel = "Registrations closed";
