@@ -40,7 +40,11 @@ function layoutLamps(count: number, { start, end, bend, spacing }: PathShape) {
   return Array.from({ length: count }, (_, index) => {
     const along = length ? Math.min((index * gap) / length, 1) : 0;
     const point = curve.getPointAt(along);
-    return { x: point.x, z: point.y };
+    const tangent = curve.getTangentAt(along);
+    const normal = new Vector2(-tangent.y, tangent.x);
+    // Whichever side of the path faces the island centre.
+    if (normal.dot(point) > 0) normal.negate();
+    return { x: point.x, z: point.y, yaw: Math.atan2(normal.x, normal.y) };
   });
 }
 

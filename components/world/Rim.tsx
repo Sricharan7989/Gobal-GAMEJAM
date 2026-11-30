@@ -12,7 +12,7 @@ const profile = [
   new Vector2(outer, 0),
 ];
 
-/** A line on top of the wall, and a wider, fainter one for the glow. */
+/** A line on top of the wall, and a wider, fainter one; both fade into fog. */
 const GLOW = [
   { from: 0.05, to: 0.13, strength: 1 },
   { from: -0.1, to: 0.3, strength: 0.3 },
@@ -38,14 +38,12 @@ export default function Rim() {
           <ringGeometry
             args={[ISLAND_RADIUS + from, ISLAND_RADIUS + to, SEGMENTS]}
           />
-          {/* Unfogged, so the edge reads from across the island. */}
           <meshBasicMaterial
             color={COLORS.accent}
             transparent
             opacity={RIM.glowOpacity * strength}
             blending={AdditiveBlending}
             depthWrite={false}
-            fog={false}
           />
         </mesh>
       ))}

@@ -11,7 +11,9 @@ import {
 } from "three";
 import { useTuning } from "@/lib/tuning";
 import {
+  BEAM_LIGHT_DISTANCE,
   BEAM_LIGHT_INTENSITY,
+  BEAM_LIGHT_POSITION,
   BEAM_RADIUS,
   BEAM_SPIN_SPEED,
   COLORS,
@@ -70,9 +72,9 @@ export default function ThroneBeam() {
       </mesh>
       <pointLight
         ref={light}
-        position={[0, 4, 0]}
+        position={BEAM_LIGHT_POSITION}
         color={COLORS.accent}
-        distance={18}
+        distance={BEAM_LIGHT_DISTANCE}
       />
     </>
   );

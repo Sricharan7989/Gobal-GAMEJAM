@@ -14,6 +14,7 @@ import { smoothing } from "../movement";
 import Blockers from "./Blockers";
 import StationLabel from "./StationLabel";
 import StationRing from "./StationRing";
+import { useStationBlockers } from "./useStationBlockers";
 import { useInteract } from "./useInteract";
 import { useProximity } from "./useProximity";
 
@@ -40,7 +41,8 @@ export default function Station({
   const pop = useRef<Group>(null);
   const isActive = useWorldStore((state) => state.activeStationId === id);
   const size = useTuning((state) => state[`${id}Scale`]);
-  const { ringRadius, labelHeight, blockers } = STATION_PARTS[id];
+  const { ringRadius, labelHeight } = STATION_PARTS[id];
+  const blockers = useStationBlockers(id);
 
   useProximity(id, root, interactRadius);
   useInteract(id, panelKey, isActive, autoOpen);

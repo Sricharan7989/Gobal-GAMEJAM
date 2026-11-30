@@ -15,6 +15,9 @@ export function blockerRef(mesh: Mesh | null) {
   };
 }
 
+/** For the dev wireframe view. */
+export const getBlockers = (): readonly Mesh[] => blockers;
+
 /** Footprint test in the blocker's own space, so yaw and scale are respected. */
 function contains(mesh: Mesh, x: number, z: number) {
   if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();

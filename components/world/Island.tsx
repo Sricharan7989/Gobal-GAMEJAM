@@ -1,6 +1,9 @@
-import { COLORS, ISLAND_RADIUS, PLAYER_RADIUS } from "@/lib/world-config";
+import { ISLAND_RADIUS, PLAYER_RADIUS } from "@/lib/world-config";
 import { walkableRef } from "./ground";
+import GroundSurface from "./floor/GroundSurface";
+import Walkway from "./floor/Walkway";
 import Rim from "./Rim";
+import Scatter from "./scatter/Scatter";
 import Stations from "./stations/Stations";
 
 // Walkable ground stops short of the rim, so the player's body does not sink
@@ -10,14 +13,13 @@ const walkRadius = ISLAND_RADIUS - PLAYER_RADIUS;
 export default function Island() {
   return (
     <group>
-      <mesh ref={walkableRef} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+      {/* Never drawn; the raycaster still hits it. */}
+      <mesh ref={walkableRef} rotation={[-Math.PI / 2, 0, 0]} visible={false}>
         <circleGeometry args={[walkRadius, 96]} />
-        <meshStandardMaterial color={COLORS.border} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <ringGeometry args={[walkRadius, ISLAND_RADIUS, 96]} />
-        <meshStandardMaterial color={COLORS.border} />
-      </mesh>
+      <GroundSurface />
+      <Walkway />
+      <Scatter />
       <Rim />
       <Stations />
     </group>

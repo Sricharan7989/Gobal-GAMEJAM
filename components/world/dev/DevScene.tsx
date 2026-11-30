@@ -3,6 +3,7 @@ import { TransformControls } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
 import { useWorldStore } from "@/lib/store";
 import { COLORS, ISLAND_RADIUS } from "@/lib/world-config";
+import DevBlockers from "./DevBlockers";
 import DevOrbit from "./DevOrbit";
 import { useDevStore } from "./devStore";
 import { formatTransform } from "./formatTransform";
@@ -30,7 +31,8 @@ export default function DevScene() {
   return (
     <>
       {enabled && orbit && <DevOrbit />}
-      {showGrid && (
+      <DevBlockers />
+      {enabled && showGrid && (
         // Rings every 2 units, for reading off coordinates.
         <polarGridHelper
           args={[

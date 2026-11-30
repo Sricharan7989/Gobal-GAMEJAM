@@ -1,97 +1,99 @@
-import { useRef } from "react";
-import { useFrame } from "@react-three/fiber";
-import { Instance, Instances, type PositionMesh } from "@react-three/drei";
-import { AdditiveBlending, Color } from "three";
-import { useTuning } from "@/lib/tuning";
+import { useMemo, useRef, type RefObject } from "react";
 import {
-  COLORS,
-  LAMP_HEAD_SIZE,
-  LAMP_POOL,
-  LIGHT_COLORS,
+  Instance,
+  Instances,
+  useGLTF,
+  type PositionMesh,
+} from "@react-three/drei";
+import { useFrame } from "@react-three/fiber";
+import { MeshBasicMaterial, MeshStandardMaterial } from "three";
+import type { Placement, Transform } from "@/lib/props";
+import {
+  LAMP_GLASS,
+  LANTERN_MODEL,
+  PROPS,
   STATION_FADE_LERP,
 } from "@/lib/world-config";
+import { modelParts, nightParts } from "../modelParts";
 import { smoothing } from "../movement";
-import { glowTexture } from "./glowTexture";
 import { stepLevels } from "./lampLevels";
+import LampPools from "./LampPools";
 
-const gold = new Color(LIGHT_COLORS.gold);
-
-/** Posts, glowing heads and light pools: one draw call each. */
+/** The lantern model, instanced: one draw call for posts, one for glass. */
 export default function LampPosts({
   lamps,
+  transform,
+  levels,
 }: {
-  lamps: { x: number; z: number }[];
+  lamps: Placement[];
+  transform: Transform;
+  levels: RefObject<number[]>;
 }) {
-  const height = useTuning((state) => state.lampHeight);
-  const heads = useRef<(PositionMesh | null)[]>([]);
-  const pools = useRef<(PositionMesh | null)[]>([]);
-  const levels = useRef<number[]>([]);
-  const post = Math.max(height - LAMP_HEAD_SIZE, 0.05);
+  const { scene } = useGLTF(PROPS.lantern.url);
+  const glass = useRef<(PositionMesh | null)[]>([]);
+
+  // The glass is unlit, so its instance colour alone says how bright it burns.
+  const parts = useMemo(
+    () =>
+      nightParts(modelParts(scene), PROPS.lantern.selfLight).map((part) => {
+        const { name, geometry, material } = part;
+        const lit = name === LANTERN_MODEL.glassMesh;
+        return {
+          geometry,
+          lit,
+          material:
+            lit && material instanceof MeshStandardMaterial
+              ? new MeshBasicMaterial({ map: material.map, toneMapped: false })
+              : material,
+        };
+      }),
+    [scene],
+  );
 
   useFrame((_, delta) => {
     stepLevels(levels.current, smoothing(STATION_FADE_LERP, delta));
     levels.current.forEach((level, index) => {
-      heads.current[index]?.color.copy(gold).multiplyScalar(level);
-      // Additive, so darker is fainter. Squared to keep untouched lamps dark.
-      pools.current[index]?.color
-        .copy(gold)
-        .multiplyScalar(level * level * LAMP_POOL.strength);
+      glass.current[index]?.color.setScalar(
+        LAMP_GLASS.base + level * LAMP_GLASS.gain,
+      );
     });
   });
 
   // Culling is off: the bounds are computed before instances register.
   return (
     <>
-      <Instances
-        limit={lamps.length}
-        castShadow
-        receiveShadow
-        frustumCulled={false}
-      >
-        <cylinderGeometry args={[0.06, 0.08, 1, 8]} />
-        <meshStandardMaterial color={COLORS.textLo} />
-        {lamps.map(({ x, z }, index) => (
-          <Instance
-            key={index}
-            position={[x, post / 2, z]}
-            scale={[1, post, 1]}
-          />
-        ))}
-      </Instances>
-      <Instances limit={lamps.length} frustumCulled={false}>
-        <boxGeometry args={[LAMP_HEAD_SIZE, LAMP_HEAD_SIZE, LAMP_HEAD_SIZE]} />
-        <meshBasicMaterial toneMapped={false} />
-        {lamps.map(({ x, z }, index) => (
-          <Instance
-            key={index}
-            ref={(instance: PositionMesh | null) => {
-              heads.current[index] = instance;
-            }}
-            position={[x, height - LAMP_HEAD_SIZE / 2, z]}
-          />
-        ))}
-      </Instances>
-      <Instances limit={lamps.length} frustumCulled={false}>
-        <circleGeometry args={[LAMP_POOL.radius, 32]} />
-        <meshBasicMaterial
-          map={glowTexture}
-          transparent
-          depthWrite={false}
-          blending={AdditiveBlending}
-          toneMapped={false}
-          fog={false}
-        />
-        {lamps.map(({ x, z }, index) => (
-          <Instance
-            key={index}
-            ref={(instance: PositionMesh | null) => {
-              pools.current[index] = instance;
-            }}
-            position={[x, 0.02, z]}
-            rotation={[-Math.PI / 2, 0, 0]}
-          />
-        ))}
-      </Instances>
+      {parts.map(({ geometry, material, lit }) => (
+        <Instances
+          key={geometry.uuid}
+          limit={lamps.length}
+          geometry={geometry}
+          material={material}
+          castShadow
+          receiveShadow
+          frustumCulled={false}
+        >
+          {lamps.map(({ x, z, yaw }, index) => (
+            <group key={index} position={[x, 0, z]} rotation={[0, yaw, 0]}>
+              <group
+                position={transform.position}
+                rotation={transform.rotation}
+                scale={transform.scale}
+              >
+                <Instance
+                  ref={
+                    lit
+                      ? (instance: PositionMesh | null) => {
+                          glass.current[index] = instance;
+                        }
+                      : undefined
+                  }
+                />
+              </group>
+            </group>
+          ))}
+        </Instances>
+      ))}
+      <LampPools lamps={lamps} transform={transform} levels={levels} />
     </>
   );
 }

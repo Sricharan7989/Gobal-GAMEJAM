@@ -1,24 +1,32 @@
-import { COLORS, ISLAND_RADIUS, LIGHT_COLORS } from "@/lib/world-config";
+import { useTuning } from "@/lib/tuning";
+import {
+  COLORS,
+  FILL_INTENSITY,
+  ISLAND_RADIUS,
+  LIGHT_COLORS,
+} from "@/lib/world-config";
 
 const SHADOW_EXTENT = ISLAND_RADIUS + 2;
 
-/** Sky light only. Gold point lights live with the stations they belong to. */
+/** Sky light only; the moon alone casts shadows. Gold lights live with props. */
 export default function Lights() {
+  const ambient = useTuning((state) => state.ambientIntensity);
+  const moon = useTuning((state) => state.moonIntensity);
+
   return (
     <>
-      <ambientLight color={LIGHT_COLORS.ambient} intensity={1.4} />
-      {/* Violet night-sky fill, so faces turned to the camera stay readable. */}
+      <ambientLight color={LIGHT_COLORS.ambient} intensity={ambient} />
       <directionalLight
         color={COLORS.accentAlt}
         position={[6, 8, 20]}
-        intensity={0.5}
+        intensity={FILL_INTENSITY}
       />
       {/* Behind the island, so the throne gets a rim of moonlight. */}
       <directionalLight
         castShadow
         color={LIGHT_COLORS.moon}
         position={[-10, 24, -20]}
-        intensity={2.4}
+        intensity={moon}
         shadow-mapSize={[1024, 1024]}
         shadow-camera-left={-SHADOW_EXTENT}
         shadow-camera-right={SHADOW_EXTENT}

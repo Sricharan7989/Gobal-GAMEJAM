@@ -35,7 +35,7 @@ function Folder({ name }: { name: string }) {
   useControls(
     name,
     Object.fromEntries(keys.map((key) => [key, control(key)])),
-    { collapsed: COLLAPSED.includes(name) },
+    { collapsed: COLLAPSED.includes(name) || name.startsWith("prop:") },
   );
   return null;
 }

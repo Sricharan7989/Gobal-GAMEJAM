@@ -22,6 +22,44 @@ function slider(
 
 const [, offsetY, offsetZ] = config.CAMERA_OFFSET;
 
+export const PROP_IDS = Object.keys(config.PROPS) as config.PropId[];
+const AXES = ["x", "y", "z", "rx", "ry", "rz", "s"] as const;
+type PropKey = `${config.PropId}_${(typeof AXES)[number]}`;
+
+/** The seven slider keys of one prop, in AXES order. */
+export const propKeys = (id: config.PropId) =>
+  AXES.map((axis): PropKey => `${id}_${axis}`);
+
+function propSliders() {
+  const sliders = {} as Record<PropKey, Tunable>;
+  for (const id of PROP_IDS) {
+    const { group, position, rotation, scale } = config.PROPS[id];
+    const values = [...position, ...rotation, scale];
+    const ranges: Tunable["range"][] = [
+      [-8, 8, 0.05],
+      [-3, 10, 0.05],
+      [-8, 8, 0.05],
+      [-3.15, 3.15, 0.01],
+      [-3.15, 3.15, 0.01],
+      [-3.15, 3.15, 0.01],
+      [0.05, 5, 0.01],
+    ];
+    const labels = ["x", "y", "z", "rotate x", "rotate y", "rotate z", "scale"];
+    propKeys(id).forEach((key, index) => {
+      // The crown's y is its hover height.
+      const label = key === "crown_y" ? "height" : labels[index];
+      sliders[key] = slider(
+        `prop: ${group}`,
+        label,
+        null,
+        values[index],
+        ...ranges[index],
+      );
+    });
+  }
+  return sliders;
+}
+
 // One line here adds a slider: the panel and the log button read this table.
 // prettier-ignore
 export const TUNABLES = {
@@ -47,9 +85,21 @@ export const TUNABLES = {
   pathBend: slider("path", "bend", "PATH_BEND", config.PATH_BEND, -20, 20, 0.5),
   lampSpacing: slider("path", "lamp spacing", "LAMP_SPACING", config.LAMP_SPACING, 0.5, 6, 0.1),
   lampHeight: slider("path", "lamp height", "LAMP_HEIGHT", config.LAMP_HEIGHT, 0.5, 8, 0.1),
+  crownSpin: slider("prop: crown", "rotation speed", "CROWN_SPIN_SPEED", config.CROWN_SPIN_SPEED, 0, 5, 0.05),
+  crownBob: slider("prop: crown", "bob amount", "CROWN_BOB", config.CROWN_BOB, 0, 1, 0.01),
+  crownGlow: slider("prop: crown", "glow intensity", "CROWN_GLOW", config.CROWN_GLOW, 0, 5, 0.05),
   beamHeight: slider("beam", "height", "BEAM_HEIGHT", config.BEAM_HEIGHT, 1, 80, 0.5),
   beamOpacity: slider("beam", "opacity", "BEAM_OPACITY", config.BEAM_OPACITY, 0, 1, 0.01),
   beamPulseSpeed: slider("beam", "pulse speed", "BEAM_PULSE_SPEED", config.BEAM_PULSE_SPEED, 0, 12, 0.1),
+  treeCount: slider("scatter", "tree count", "TREE_COUNT", config.TREE_COUNT, 0, config.SCATTER_MAX, 1),
+  rockCount: slider("scatter", "rock count", "ROCK_COUNT", config.ROCK_COUNT, 0, config.SCATTER_MAX, 1),
+  scatterFalloff: slider("scatter", "density falloff", "SCATTER_FALLOFF", config.SCATTER_FALLOFF, 0, 8, 0.25),
+  scatterSeed: slider("scatter", "seed", "SCATTER_SEED", config.SCATTER_SEED, 1, 999, 1),
+  ambientIntensity: slider("lighting", "ambient", "AMBIENT_INTENSITY", config.AMBIENT_INTENSITY, 0, 4, 0.05),
+  moonIntensity: slider("lighting", "moon", "MOON_INTENSITY", config.MOON_INTENSITY, 0, 5, 0.05),
+  lanternIntensity: slider("lighting", "lantern intensity", "LANTERN_INTENSITY", config.LANTERN_INTENSITY, 0, 60, 0.5),
+  lanternRadius: slider("lighting", "lantern radius", "LANTERN_RADIUS", config.LANTERN_RADIUS, 1, 20, 0.5),
+  ...propSliders(),
 } satisfies Record<string, Tunable>;
 
 export type TuningKey = keyof typeof TUNABLES;

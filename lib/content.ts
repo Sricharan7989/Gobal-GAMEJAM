@@ -432,6 +432,8 @@ export const classicPath = "/classic";
 
 export const world = {
   loading: "Loading the island...",
+  /** {percent} is replaced with the load progress. */
+  loadingPercent: "{percent}%",
   skipToClassic: "Skip to classic site",
   moveHint: "move",
   runHint: "SHIFT to run",

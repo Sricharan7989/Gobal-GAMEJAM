@@ -8,6 +8,9 @@ interface DevState {
   selectedId: StationId | null;
   mode: GizmoMode;
   showGrid: boolean;
+  /** Draws every invisible blocker as a red wireframe. */
+  showBlockers: boolean;
+  toggleBlockers: () => void;
   /** Orbit controls when true, otherwise the game's follow camera. */
   orbit: boolean;
   /** The selected object's transform, ready to paste into world-config. */
@@ -25,6 +28,8 @@ export const useDevStore = create<DevState>()((set) => ({
   selectedId: null,
   mode: "translate",
   showGrid: SHOW_GRID,
+  showBlockers: false,
+  toggleBlockers: () => set((state) => ({ showBlockers: !state.showBlockers })),
   orbit: true,
   line: "",
   toggle: () =>

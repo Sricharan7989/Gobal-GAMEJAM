@@ -36,6 +36,7 @@ export default function DevHud() {
     >
       <p className="text-accent">DEV MODE: {mode}</p>
       <p className="mt-1">T move, R rotate, S scale, G grid, ` exit</p>
+      <p>B blockers</p>
       <p>O camera: {orbit ? "orbit" : "follow"}</p>
       <p className="mt-2 text-hi">player: [{player}]</p>
       {selectedId ? (

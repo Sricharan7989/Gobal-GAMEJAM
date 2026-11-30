@@ -4,16 +4,17 @@ import { Suspense, useCallback, useState } from "react";
 import dynamic from "next/dynamic";
 import { KeyboardControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
+import LoadingScreen from "@/components/hud/LoadingScreen";
 import Minimap from "@/components/hud/Minimap";
 import Panel from "@/components/hud/Panel";
 import Prompt from "@/components/hud/Prompt";
-import { world } from "@/lib/content";
 import {
   CAMERA_FOV,
   CAMERA_OFFSET,
   COLORS,
   FOG_FAR,
   FOG_NEAR,
+  MAX_PIXEL_RATIO,
   SPAWN,
   type Vec3,
 } from "@/lib/world-config";
@@ -50,6 +51,8 @@ export default function Experience() {
   useReleaseKeysOnBlur();
   const [isReady, setReady] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
+  const [isLoading, setLoading] = useState(true);
+  const onLoadingGone = useCallback(() => setLoading(false), []);
 
   return (
     <div data-world className="fixed inset-0 bg-base">
@@ -57,7 +60,7 @@ export default function Experience() {
         <Canvas
           // The default soft shadow type is deprecated in current three.
           shadows="percentage"
-          dpr={[1, 2]}
+          dpr={[1, MAX_PIXEL_RATIO]}
           camera={{ fov: CAMERA_FOV, position: START }}
           // Focusable, so a closing panel can hand focus back to the game.
           onCreated={({ gl }) => {
@@ -78,21 +81,15 @@ export default function Experience() {
           </Suspense>
         </Canvas>
       </KeyboardControls>
-      {isReady ? (
+      {isReady && (
         <>
           <Prompt />
           <Minimap />
           <Panel />
         </>
-      ) : (
-        // Plain DOM: drei's Html errors when it unmounts as a Suspense fallback.
-        <p
-          role="status"
-          className="pointer-events-none absolute inset-0 flex items-center justify-center font-mono text-sm text-lo"
-        >
-          {world.loading}
-        </p>
       )}
+      {/* Plain DOM: drei's Html errors when it unmounts as a Suspense fallback. */}
+      {isLoading && <LoadingScreen ready={isReady} onGone={onLoadingGone} />}
       {DevHud && <DevHud />}
       {DevPanel && <DevPanel />}
     </div>
