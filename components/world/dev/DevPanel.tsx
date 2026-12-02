@@ -1,11 +1,14 @@
 import { button, Leva, useControls } from "leva";
+import { replayIntro } from "../arrival/introSequence";
+import { resetThrone } from "../arrival/throneSequence";
 import { TUNABLES, TUNING_KEYS, useTuning, type TuningKey } from "@/lib/tuning";
 import { useDevStore } from "./devStore";
 import { formatTuning } from "./formatTuning";
 
 const FOLDERS = [...new Set(TUNING_KEYS.map((key) => TUNABLES[key].folder))];
 // Closed at first so the whole panel fits on a laptop screen.
-const COLLAPSED = ["stations", "path", "beam"];
+const COLLAPSED = ["stations", "path", "beam", "intro", "throne moment"];
+const CAMERA_FOLDERS = ["camera", "intro", "throne moment"];
 
 function control(key: TuningKey) {
   const { folder, label, value, range } = TUNABLES[key];
@@ -23,7 +26,7 @@ function control(key: TuningKey) {
     ) => {
       useTuning.setState({ [key]: next });
       // Orbit owns the camera in dev mode, so hand it back to show the change.
-      if (fromPanel && folder === "camera") {
+      if (fromPanel && CAMERA_FOLDERS.includes(folder)) {
         useDevStore.getState().setOrbit(false);
       }
     },
@@ -47,6 +50,11 @@ export default function DevPanel() {
     "log current values": button(() =>
       console.log(formatTuning(useTuning.getState())),
     ),
+    "replay intro": button(() => {
+      useDevStore.getState().setOrbit(false);
+      replayIntro();
+    }),
+    "reset throne moment": button(() => resetThrone({ forget: true })),
   });
 
   return (

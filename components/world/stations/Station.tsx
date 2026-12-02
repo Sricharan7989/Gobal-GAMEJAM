@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Group } from "three";
+import { useArrival } from "@/lib/arrival";
 import { useWorldStore } from "@/lib/store";
 import { useTuning } from "@/lib/tuning";
 import {
@@ -31,7 +32,6 @@ export default function Station({
   position,
   interactRadius = INTERACT_RADIUS,
   panelKey,
-  autoOpen = false,
   rotation = [0, 0, 0],
   scale = [1, 1, 1],
   base,
@@ -40,12 +40,16 @@ export default function Station({
   const root = useRef<Group>(null);
   const pop = useRef<Group>(null);
   const isActive = useWorldStore((state) => state.activeStationId === id);
+  // From the throne view, its own label would sit right over the crown.
+  const isLabelHidden = useArrival(
+    (state) => id === "throne" && state.isSummitView,
+  );
   const size = useTuning((state) => state[`${id}Scale`]);
   const { ringRadius, labelHeight } = STATION_PARTS[id];
   const blockers = useStationBlockers(id);
 
   useProximity(id, root, interactRadius);
-  useInteract(id, panelKey, isActive, autoOpen);
+  useInteract(panelKey, isActive);
 
   useFrame((_, delta) => {
     if (!pop.current) return;
@@ -78,7 +82,7 @@ export default function Station({
       <StationLabel
         position={[0, labelHeight * size, 0]}
         text={label}
-        active={isActive}
+        active={isActive && !isLabelHidden}
       />
     </group>
   );

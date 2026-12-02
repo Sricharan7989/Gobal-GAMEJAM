@@ -15,8 +15,6 @@ export interface Station {
   panelKey: PanelKey;
   /** Falls back to INTERACT_RADIUS. */
   interactRadius?: number;
-  /** Opens its panel on approach, once, without a key press. */
-  autoOpen?: boolean;
   /** Radians. */
   rotation?: Vec3;
   scale?: Vec3;
@@ -45,7 +43,7 @@ export const LIGHT_COLORS = {
 
 export const ISLAND_RADIUS = 20;
 export const SPAWN: Vec3 = [0, 0, 4];
-export const CAMERA_OFFSET: Vec3 = [0, 11, 15];
+export const CAMERA_OFFSET: Vec3 = [0, 6.5, 14.5];
 export const CAMERA_LERP = 0.08;
 export const WALK_SPEED = 4.5;
 export const RUN_SPEED = 9;
@@ -61,7 +59,6 @@ export const STATIONS: Station[] = [
     position: [0, 2, -14],
     panelKey: "register",
     interactRadius: 5,
-    autoOpen: true,
   },
   {
     id: "noticeboard",
@@ -80,6 +77,9 @@ export const STATIONS: Station[] = [
     panelKey: "prizes",
   },
 ];
+
+/** Every station in STATIONS, plus the lantern path. */
+export const STATION_COUNT = STATIONS.length + 1;
 
 /** Multipliers on each station's props. The throne's scales the chair only. */
 export const THRONE_SCALE = 1;
@@ -419,4 +419,68 @@ export const SCATTER_MODELS = {
     scale: 0.6,
     radius: 0.72,
   },
+};
+
+/* The opening camera sweep. It starts here and settles into the follow view. */
+export const INTRO_START_X = 16;
+export const INTRO_START_Y = 22;
+export const INTRO_START_Z = 24;
+export const INTRO_DURATION = 3.5;
+export const INTRO_LOOK: Vec3 = [0, 3, -9];
+
+/* The view from the throne platform, added on top of the follow camera. */
+export const SUMMIT_RISE = 20;
+export const SUMMIT_PULL = 26;
+export const SUMMIT_FOV = 8;
+export const SUMMIT_DURATION = 1.2;
+/** How far the camera's aim moves from the player towards the island centre. */
+export const SUMMIT_LOOK_BIAS = 0.7;
+export const THRONE_PANEL_DELAY = 1;
+/** Platform edges, in world units. The slack stops flickering at the lip. */
+export const SUMMIT_ZONE = { enterDrop: 0.15, leaveDrop: 0.35, leaveSlack: 0.3 };
+
+/** Fog for the wide shots; the everyday fog would swallow the island. */
+export const CINEMA_FOG = { near: 48, far: 115 };
+
+/** The crown's answer to an arrival. spin multiplies its usual speed. */
+export const CROWN_ARRIVAL = {
+  rise: 0.45,
+  settle: 2.2,
+  peak: { spin: 7, glow: 1.4, lift: 0.8 },
+  rest: { spin: 0.55, glow: 0.3, lift: 0.3 },
+};
+/** The "over here" pulse for an idle visitor. */
+export const CROWN_PULSE = { seconds: 0.6, beats: 2, scale: 0.18, glow: 1 };
+
+export const MOTE_COUNT = 160;
+export const MOTES = {
+  seed: 23,
+  size: 0.28,
+  radius: 3.3,
+  /** Sideways wander, in units per second. */
+  sway: 0.18,
+  /** How quickly a burst slows to a drift. */
+  drag: 1.1,
+  burst: { speed: [2.5, 7], life: [1.8, 3.2], brightness: 1 },
+  drift: { speed: [0.25, 0.7], life: [4, 7], brightness: 0.6 },
+} as const;
+
+/** Seconds. */
+export const HINTS = {
+  fade: 0.4,
+  moveFor: 8,
+  pathDelay: 2,
+  pathFor: 9,
+  interactFor: 7,
+  idle: 12,
+};
+/** Stones ahead of the nearest one that the path arrow aims at. */
+export const PATH_ARROW_LOOKAHEAD = 8;
+
+export const DISCOVERY_CELEBRATION = {
+  scale: 1.3,
+  grow: 0.35,
+  settle: 0.9,
+  /** Glow left on the badge afterwards. */
+  rest: 0.4,
 };

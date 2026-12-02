@@ -3,6 +3,7 @@ import { useAnimations, useGLTF, useKeyboardControls } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { Mesh, Vector3, type Group } from "three";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
+import { isCinematic } from "@/lib/arrival";
 import { useWorldStore } from "@/lib/store";
 import { useTuning } from "@/lib/tuning";
 import { SPAWN } from "@/lib/world-config";
@@ -46,7 +47,7 @@ export default function Player() {
     const { isInputLocked, openPanelKey, setPlayer } = useWorldStore.getState();
     const tuning = useTuning.getState();
     inputDirection(keys, camera, direction);
-    if (isInputLocked || openPanelKey) direction.set(0, 0, 0);
+    if (isInputLocked || openPanelKey || isCinematic()) direction.set(0, 0, 0);
 
     const speed = keys.run ? tuning.runSpeed : tuning.walkSpeed;
     const stride = speed * delta;

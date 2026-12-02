@@ -22,7 +22,7 @@ export default function LanternPath() {
   );
 
   useLampProximity(lamps);
-  useInteract("lanternPath", "timeline", isActive, false);
+  useInteract("timeline", isActive);
 
   return (
     <group name="lanternPath">

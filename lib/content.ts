@@ -437,6 +437,11 @@ export const world = {
   skipToClassic: "Skip to classic site",
   moveHint: "move",
   runHint: "SHIFT to run",
+  pathHint: "follow the path",
+  /** {key} is replaced with the interact key. */
+  interactHint: "press {key}",
+  /** {found} and {total} are replaced with station counts. */
+  discovered: "{found} / {total} discovered",
   interactKey: "E",
   moveKeys: { up: "W", left: "A", down: "S", right: "D" },
   day: "Day",

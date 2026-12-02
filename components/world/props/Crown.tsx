@@ -9,11 +9,13 @@ import {
   type PointLight,
   type Sprite,
 } from "three";
+import { crownMood } from "@/lib/arrival";
 import { usePropTransform } from "@/lib/props";
 import { useTuning } from "@/lib/tuning";
 import {
   CROWN_BOB_SPEED,
   CROWN_LIGHT,
+  CROWN_PULSE,
   LIGHT_COLORS,
   PROPS,
 } from "@/lib/world-config";
@@ -51,12 +53,18 @@ export default function Crown() {
   );
 
   useFrame(({ clock }, delta) => {
-    const { crownSpin, crownBob, crownGlow } = useTuning.getState();
+    const tuning = useTuning.getState();
+    const { pulse, lift } = crownMood;
+    const crownGlow =
+      tuning.crownGlow * (1 + crownMood.glow + pulse * CROWN_PULSE.glow);
     if (float.current) {
-      float.current.position.y =
-        Math.sin(clock.elapsedTime * CROWN_BOB_SPEED) * crownBob;
+      const bob = Math.sin(clock.elapsedTime * CROWN_BOB_SPEED);
+      float.current.position.y = bob * tuning.crownBob + lift;
+      float.current.scale.setScalar(1 + pulse * CROWN_PULSE.scale);
     }
-    if (spin.current) spin.current.rotation.y += crownSpin * delta;
+    if (spin.current) {
+      spin.current.rotation.y += tuning.crownSpin * crownMood.spin * delta;
+    }
     spin.current?.traverse((object) => {
       if (object instanceof Mesh) object.material.emissiveIntensity = crownGlow;
     });

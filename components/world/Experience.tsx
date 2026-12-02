@@ -4,10 +4,11 @@ import { Suspense, useCallback, useState } from "react";
 import dynamic from "next/dynamic";
 import { KeyboardControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
+import Discovered from "@/components/hud/Discovered";
+import Hints from "@/components/hud/hints/Hints";
 import LoadingScreen from "@/components/hud/LoadingScreen";
 import Minimap from "@/components/hud/Minimap";
 import Panel from "@/components/hud/Panel";
-import Prompt from "@/components/hud/Prompt";
 import {
   CAMERA_FOV,
   CAMERA_OFFSET,
@@ -18,6 +19,8 @@ import {
   SPAWN,
   type Vec3,
 } from "@/lib/world-config";
+import { useIntro } from "./arrival/useIntro";
+import { useThroneArrival } from "./arrival/useThroneArrival";
 import { KEY_MAP } from "./controls";
 import FollowCamera from "./FollowCamera";
 import Island from "./Island";
@@ -53,6 +56,8 @@ export default function Experience() {
   const onReady = useCallback(() => setReady(true), []);
   const [isLoading, setLoading] = useState(true);
   const onLoadingGone = useCallback(() => setLoading(false), []);
+  useIntro(!isLoading);
+  useThroneArrival();
 
   return (
     <div data-world className="fixed inset-0 bg-base">
@@ -83,7 +88,8 @@ export default function Experience() {
       </KeyboardControls>
       {isReady && (
         <>
-          <Prompt />
+          <Hints />
+          <Discovered />
           <Minimap />
           <Panel />
         </>

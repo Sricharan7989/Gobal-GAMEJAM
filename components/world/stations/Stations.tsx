@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { stationLabels } from "@/lib/content";
 import { STATIONS, type PropStationId } from "@/lib/world-config";
+import ThroneMotes from "../arrival/ThroneMotes";
 import LanternPath from "../lantern-path/LanternPath";
 import Banners from "../props/Banners";
 import Noticeboard from "../props/Noticeboard";
@@ -37,6 +38,7 @@ export default function Stations() {
                 <ThroneBeam />
                 <Crown />
                 <Wizard />
+                <ThroneMotes />
               </>
             )
           }

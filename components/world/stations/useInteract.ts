@@ -1,19 +1,11 @@
 import { useEffect } from "react";
 import { useWorldStore } from "@/lib/store";
 import type { PanelKey } from "@/lib/types";
-import type { StationId } from "@/lib/world-config";
 
-/** While a station is active: E opens or closes it, and some open themselves. */
-export function useInteract(
-  id: StationId,
-  panelKey: PanelKey,
-  isActive: boolean,
-  autoOpen: boolean,
-) {
+/** While a station is active, E opens or closes its panel. */
+export function useInteract(panelKey: PanelKey, isActive: boolean) {
   useEffect(() => {
     if (!isActive) return;
-    if (autoOpen) useWorldStore.getState().autoOpenPanel(id, panelKey);
-
     const onKeyDown = (event: KeyboardEvent) => {
       // A held key repeats, which would flicker the panel open and shut.
       if (event.code !== "KeyE" || event.repeat) return;
@@ -26,5 +18,5 @@ export function useInteract(
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [id, panelKey, isActive, autoOpen]);
+  }, [panelKey, isActive]);
 }
