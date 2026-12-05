@@ -2,7 +2,9 @@ import express, { type Express } from "express";
 import rateLimit from "express-rate-limit";
 import { createPool } from "./config/database.js";
 import { createHealthRouter } from "./health/health.routes.js";
-import { registrationSchema } from "./registration/validation.js";
+import { PostgresRegistrationRepository } from "./registration/registration.repository.js";
+import { createRegistrationRouter } from "./registration/registration.routes.js";
+import { RegistrationService } from "./registration/registration.service.js";
 
 export function createApp(): Express {
   const app = express();
@@ -18,16 +20,7 @@ export function createApp(): Express {
     }),
   );
   app.use(createHealthRouter(pool));
-
-  app.post("/api/registrations", (request, response) => {
-    const result = registrationSchema.safeParse(request.body);
-    if (!result.success) {
-      response.status(400).json({ error: "Invalid registration details" });
-      return;
-    }
-
-    response.status(501).json({ error: "Registration storage is not configured" });
-  });
+  app.use("/api", createRegistrationRouter(new RegistrationService(new PostgresRegistrationRepository(pool))));
 
   return app;
 }
