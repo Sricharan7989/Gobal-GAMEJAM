@@ -1,11 +1,12 @@
 import RegisterButton from "@/components/ui/RegisterButton";
 import { cta } from "@/lib/content";
+import { registrationStatusOf } from "@/lib/live-stats";
 import { loadStats } from "@/lib/stats";
 import Availability from "./Availability";
 
 export default async function Cta() {
   const stats = await loadStats();
-  const closed = stats.registrationOpen === false;
+  const closed = registrationStatusOf(stats) === "closed";
 
   return (
     <section

@@ -80,11 +80,14 @@ export type PanelKey =
 
 // Live data (backend will provide this)
 
+export type RegistrationStatus = "coming_soon" | "open" | "closed";
+
 export interface EventStats {
   spotsTotal: number;
   spotsLeft: number;
   teamsRegistered: number;
   registrationOpen: boolean;
+  registrationStatus: RegistrationStatus;
   /** ISO 8601 string with timezone offset */
   closesAt: string;
 }

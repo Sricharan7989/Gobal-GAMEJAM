@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useComingSoon } from "@/lib/coming-soon";
 import { useControlsCard } from "@/lib/controls-card";
 import { CONTROLS_CARD } from "@/lib/world-config";
 
@@ -17,6 +18,8 @@ export function useControlsKeys() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
       if (event.target instanceof HTMLInputElement) return;
+      // The coming-soon card is modal.
+      if (useComingSoon.getState().open) return;
       const { mode: current, toggle, close } = useControlsCard.getState();
       if (event.code === "KeyH") return toggle();
       if (!current) return;

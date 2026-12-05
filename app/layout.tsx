@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import ComingSoonHost from "@/components/ui/coming-soon/ComingSoonHost";
 import { siteMeta } from "@/lib/content";
 import { COLORS } from "@/lib/world-config";
 import "./globals.css";
@@ -35,7 +36,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <style>{`:root{${tokens}}`}</style>
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <ComingSoonHost />
+      </body>
     </html>
   );
 }

@@ -11,6 +11,12 @@ export const buttonSizes = {
   lg: "h-14 px-8 text-base",
 };
 
+export const buttonClass = (
+  variant: keyof typeof variants,
+  size: keyof typeof buttonSizes,
+) =>
+  `inline-flex items-center justify-center gap-2 rounded-md border font-semibold ${variants[variant]} ${buttonSizes[size]}`;
+
 interface ButtonProps {
   href: string;
   children: ReactNode;
@@ -24,7 +30,7 @@ export default function Button({
   variant = "primary",
   size = "md",
 }: ButtonProps) {
-  const className = `inline-flex items-center justify-center gap-2 rounded-md border font-semibold ${variants[variant]} ${buttonSizes[size]}`;
+  const className = buttonClass(variant, size);
 
   // Hash links stay plain anchors so Lenis can handle the scroll.
   return href.startsWith("/") ? (

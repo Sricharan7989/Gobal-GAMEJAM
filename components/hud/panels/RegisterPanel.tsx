@@ -1,13 +1,14 @@
-import Link from "next/link";
-import { ArrowRight, Crown, Lock } from "lucide-react";
-import { registerLink, registerPanel as copy } from "@/lib/content";
+import { Crown, Lock } from "lucide-react";
+import { registerPanel as copy } from "@/lib/content";
+import { registrationStatusOf } from "@/lib/live-stats";
 import { useLiveStats } from "@/lib/useLiveStats";
+import RegisterCta from "./RegisterCta";
 import SlotMeter from "./SlotMeter";
 
 /** The reward for reaching the throne. */
 export default function RegisterPanel() {
   const stats = useLiveStats();
-  const closed = stats?.registrationOpen === false;
+  const status = stats && registrationStatusOf(stats);
 
   return (
     <div className="flex flex-col items-center gap-5 py-2 text-center">
@@ -24,7 +25,7 @@ export default function RegisterPanel() {
         <p className="mx-auto mt-2 max-w-md text-lo">{copy.pitch}</p>
       </div>
 
-      {closed ? (
+      {status === "closed" ? (
         <div className="w-full max-w-md rounded-md border border-base p-5">
           <Lock aria-hidden="true" className="mx-auto size-6 text-lo" />
           <p className="mt-2 font-display text-xl font-bold">
@@ -36,13 +37,7 @@ export default function RegisterPanel() {
         <>
           <SlotMeter stats={stats} />
           {/* Shown even if the numbers fail: /register has the final say. */}
-          <Link
-            href={registerLink.href}
-            className="accent-glow inline-flex h-16 w-full max-w-md items-center justify-center gap-3 rounded-md bg-accent font-display text-xl font-bold text-on-accent hover:opacity-90"
-          >
-            {copy.button}
-            <ArrowRight aria-hidden="true" className="size-6" />
-          </Link>
+          <RegisterCta status={status} />
         </>
       )}
     </div>

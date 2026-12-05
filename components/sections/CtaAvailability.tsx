@@ -1,17 +1,19 @@
 import { cta } from "@/lib/content";
 import { formatDate } from "@/lib/format";
+import { registrationStatusOf } from "@/lib/live-stats";
 import { loadStats } from "@/lib/stats";
 
 export async function CtaDescription() {
-  const { registrationOpen } = await loadStats();
-  return registrationOpen === false ? cta.closedDescription : cta.description;
+  const closed = registrationStatusOf(await loadStats()) === "closed";
+  return closed ? cta.closedDescription : cta.description;
 }
 
 export default async function CtaAvailability() {
-  const { spotsLeft, closesAt, registrationOpen } = await loadStats();
+  const stats = await loadStats();
+  const { spotsLeft, closesAt } = stats;
 
   // The button above already says registration is closed.
-  if (registrationOpen === false) return null;
+  if (registrationStatusOf(stats) === "closed") return null;
   if (spotsLeft === null && closesAt === null) return <p>{cta.unavailable}</p>;
 
   return (

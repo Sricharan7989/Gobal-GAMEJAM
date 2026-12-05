@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Gamepad2, Globe } from "lucide-react";
+import ComingSoonTrigger from "@/components/ui/coming-soon/ComingSoonTrigger";
 import RegistrationGate from "@/components/ui/RegistrationGate";
 import { socialIcons } from "@/components/ui/socialIcons";
 import {
@@ -31,6 +32,9 @@ function FooterLink({ label, href }: { label: string; href: string }) {
   return (
     <RegistrationGate
       open={link}
+      comingSoon={
+        <ComingSoonTrigger className={linkClass}>{label}</ComingSoonTrigger>
+      }
       closed={<span className={textClass}>{registrationClosedLabel}</span>}
     />
   );

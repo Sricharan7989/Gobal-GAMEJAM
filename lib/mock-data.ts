@@ -9,6 +9,8 @@ export const mockStats: EventStats = {
   spotsLeft: 37,
   teamsRegistered: 23,
   registrationOpen: true,
+  // Flip to "open" once /register ships, or "closed" to shut sign-ups.
+  registrationStatus: "coming_soon",
   closesAt: new Date(Date.now() + TWO_WEEKS_MS).toISOString(),
 };
 

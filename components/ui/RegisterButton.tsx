@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { registerLink, registrationClosedLabel } from "@/lib/content";
-import Button, { buttonSizes } from "./Button";
+import Button, { buttonClass, buttonSizes } from "./Button";
+import ComingSoonTrigger from "./coming-soon/ComingSoonTrigger";
 import RegistrationGate from "./RegistrationGate";
 
 interface RegisterButtonProps {
@@ -18,6 +19,11 @@ export default function RegisterButton({
         <Button href={registerLink.href} size={size}>
           {children}
         </Button>
+      }
+      comingSoon={
+        <ComingSoonTrigger className={buttonClass("primary", size)}>
+          {children}
+        </ComingSoonTrigger>
       }
       closed={
         <span

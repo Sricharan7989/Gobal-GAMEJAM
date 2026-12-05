@@ -185,7 +185,7 @@ export const PROPS: Record<PropId, PropConfig> = {
     selfLight: 0,
   },
   crown: {
-    url: "/models/Crown by Poly by Google - 0seQ0mn72s5.glb",
+    url: "/models/crown-by-poly-by-google-0seq0mn72s5.glb",
     group: "crown",
     // y is the hover height. The top of the throne's back is at about 3.
     position: [0, 3.9, 0.2],
@@ -196,7 +196,7 @@ export const PROPS: Record<PropId, PropConfig> = {
     selfLight: 0,
   },
   noticeboard: {
-    url: "/models/Park Info Board by J-Toastie - KUjDbhPG3K.glb",
+    url: "/models/park-info-board-by-j-toastie-kujdbhpg3k.glb",
     group: "noticeboard",
     position: [0, 0, 0],
     rotation: [0, -0.35, 0],
@@ -206,7 +206,7 @@ export const PROPS: Record<PropId, PropConfig> = {
     selfLight: 0.05,
   },
   banners: {
-    url: "/models/Banner by Quaternius - svYG8KZxjq.glb",
+    url: "/models/banner-by-quaternius-svyg8kzxjq.glb",
     group: "banners",
     position: [0, 0, 0],
     rotation: [0, 0, 0],
@@ -216,7 +216,7 @@ export const PROPS: Record<PropId, PropConfig> = {
     selfLight: 0.1,
   },
   well: {
-    url: "/models/Well by Quaternius - QlqncKYxXb.glb",
+    url: "/models/well-by-quaternius-qlqnckyxxb.glb",
     group: "well",
     position: [0, 0, 0],
     rotation: [0, -1.57, 0],
@@ -242,7 +242,7 @@ export const PROPS: Record<PropId, PropConfig> = {
     selfLight: 0.12,
   },
   chest: {
-    url: "/models/Chest Gold by Quaternius - 4jqKCGHpUO.glb",
+    url: "/models/chest-gold-by-quaternius-4jqkcghpuo.glb",
     group: "chest",
     position: [0, 0, 0],
     rotation: [0, 0, 0],
@@ -508,7 +508,7 @@ export const SCATTER_CLEARANCE = {
 
 export const SCATTER_MODELS = {
   tree: {
-    url: "/models/Pine Trees by Quaternius - oYtDty0fR6.glb",
+    url: "/models/pine-trees-by-quaternius-oytdty0fr6.glb",
     /** The file holds ten pines; this circle cuts out one. */
     cut: { x: -0.504, z: -0.073, radius: 0.25 },
     scale: 4.4,
@@ -517,7 +517,7 @@ export const SCATTER_MODELS = {
     blockerRadius: 0.07,
   },
   rock: {
-    url: "/models/Rock by Poly by Google - dmRuyy1VXEv.glb",
+    url: "/models/rock-by-poly-by-google-dmruyy1vxev.glb",
     scale: 0.6,
     radius: 0.72,
   },

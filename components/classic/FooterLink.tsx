@@ -1,3 +1,4 @@
+import ComingSoonTrigger from "@/components/ui/coming-soon/ComingSoonTrigger";
 import RegistrationGate from "@/components/ui/RegistrationGate";
 import { registerLink, registrationClosedLabel } from "@/lib/content";
 
@@ -20,6 +21,11 @@ export default function FooterLink({ label, href }: FooterLinkProps) {
   return (
     <RegistrationGate
       open={link}
+      comingSoon={
+        <ComingSoonTrigger className={footerLinkClass}>
+          {label}
+        </ComingSoonTrigger>
+      }
       closed={<span className={textClass}>{registrationClosedLabel}</span>}
     />
   );

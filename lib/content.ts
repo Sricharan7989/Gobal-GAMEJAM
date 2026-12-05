@@ -602,6 +602,12 @@ export const siteMeta = {
   description: "A college gaming hackathon.", // TODO: confirm
 };
 
+export const registrationSoon = {
+  title: "REGISTRATIONS OPEN SOON",
+  subtitle: "Sign-ups aren't live yet. Check back shortly.",
+  close: "Close",
+};
+
 export const registrationClosedLabel = "Registrations closed";
 
 export const skipLinkLabel = "Skip to content";
