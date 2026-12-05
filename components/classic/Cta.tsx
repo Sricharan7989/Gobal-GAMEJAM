@@ -1,12 +1,11 @@
 import RegisterButton from "@/components/ui/RegisterButton";
 import { cta } from "@/lib/content";
-import { registrationStatusOf } from "@/lib/live-stats";
 import { loadStats } from "@/lib/stats";
 import Availability from "./Availability";
+import RegistrationNote from "./RegistrationNote";
 
 export default async function Cta() {
-  const stats = await loadStats();
-  const closed = registrationStatusOf(stats) === "closed";
+  const { status, figures } = await loadStats();
 
   return (
     <section
@@ -21,13 +20,17 @@ export default async function Cta() {
         >
           {cta.title}
         </h2>
-        <p className="mt-5 max-w-xl text-lg text-lo">
-          {closed ? cta.closedDescription : cta.description}
-        </p>
+        {status === "coming_soon" ? (
+          <RegistrationNote status={status} className="mt-5 text-lg" />
+        ) : (
+          <p className="mt-5 max-w-xl text-lg text-lo">
+            {status === "closed" ? cta.closedDescription : cta.description}
+          </p>
+        )}
         <div className="mt-9">
           <RegisterButton size="lg">{cta.button}</RegisterButton>
         </div>
-        {!closed && <Availability {...stats} />}
+        {figures && <Availability {...figures} />}
       </div>
     </section>
   );

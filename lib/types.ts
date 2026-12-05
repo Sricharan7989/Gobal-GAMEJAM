@@ -83,6 +83,8 @@ export type PanelKey =
 export type RegistrationStatus = "coming_soon" | "open" | "closed";
 
 export interface EventStats {
+  /** False only for real sign-up data. Counts are hidden otherwise. */
+  isMockData: boolean;
   spotsTotal: number;
   spotsLeft: number;
   teamsRegistered: number;

@@ -1,6 +1,5 @@
 import { Crown, Lock } from "lucide-react";
-import { registerPanel as copy } from "@/lib/content";
-import { registrationStatusOf } from "@/lib/live-stats";
+import { registerPanel as copy, registrationSoon } from "@/lib/content";
 import { useLiveStats } from "@/lib/useLiveStats";
 import RegisterCta from "./RegisterCta";
 import SlotMeter from "./SlotMeter";
@@ -8,7 +7,6 @@ import SlotMeter from "./SlotMeter";
 /** The reward for reaching the throne. */
 export default function RegisterPanel() {
   const stats = useLiveStats();
-  const status = stats && registrationStatusOf(stats);
 
   return (
     <div className="flex flex-col items-center gap-5 py-2 text-center">
@@ -25,7 +23,7 @@ export default function RegisterPanel() {
         <p className="mx-auto mt-2 max-w-md text-lo">{copy.pitch}</p>
       </div>
 
-      {status === "closed" ? (
+      {stats?.status === "closed" ? (
         <div className="w-full max-w-md rounded-md border border-base p-5">
           <Lock aria-hidden="true" className="mx-auto size-6 text-lo" />
           <p className="mt-2 font-display text-xl font-bold">
@@ -35,9 +33,13 @@ export default function RegisterPanel() {
         </div>
       ) : (
         <>
-          <SlotMeter stats={stats} />
+          {/* Nothing numeric until the status is known to be open. */}
+          {stats?.status === "open" && <SlotMeter figures={stats.figures} />}
+          {stats?.status === "coming_soon" && (
+            <p className="text-lo">{registrationSoon.line}</p>
+          )}
           {/* Shown even if the numbers fail: /register has the final say. */}
-          <RegisterCta status={status} />
+          <RegisterCta status={stats?.status ?? null} />
         </>
       )}
     </div>

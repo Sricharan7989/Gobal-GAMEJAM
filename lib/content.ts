@@ -586,12 +586,9 @@ export const registerPanel = {
   pitch: "Bring up to three friends, ship a playable game in 30 hours and play for the prize pool.", // TODO: confirm
   /** {left} and {total} are replaced with live numbers. */
   slots: "{left} of {total} slots left",
-  unknownCount: "–",
-  slotsLoading: "Checking availability",
   slotsUnavailable: "Live availability is unavailable right now",
   progressLabel: "Slots claimed",
   closes: "Registration closes",
-  closesUnknown: "to be announced",
   button: "CLAIM YOUR PLACE",
   closedTitle: "Registrations closed",
   closedBody: cta.closedDescription,
@@ -604,6 +601,7 @@ export const siteMeta = {
 
 export const registrationSoon = {
   title: "REGISTRATIONS OPEN SOON",
+  line: "Registrations open soon",
   subtitle: "Sign-ups aren't live yet. Check back shortly.",
   close: "Close",
 };

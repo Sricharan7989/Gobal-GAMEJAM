@@ -1,42 +1,58 @@
 import type { EventStats, RegistrationStatus } from "./types";
 
-/** Live data with anything missing or malformed reduced to null. */
-export type LiveStats = {
-  [Key in keyof EventStats]: EventStats[Key] | null;
-};
+/** Numbers that come from real sign-ups. Each is null when unknown. */
+export interface RegistrationFigures {
+  spotsTotal: number | null;
+  spotsLeft: number | null;
+  teamsRegistered: number | null;
+  /** ISO 8601 */
+  closesAt: string | null;
+}
 
-export const unknownStats: LiveStats = {
+/** Figures exist only while registration is open: nothing else can print one. */
+export type LiveStats =
+  | { status: "open"; figures: RegistrationFigures }
+  | { status: Exclude<RegistrationStatus, "open">; figures: null };
+
+const noFigures: RegistrationFigures = {
   spotsTotal: null,
   spotsLeft: null,
   teamsRegistered: null,
-  registrationOpen: null,
-  registrationStatus: null,
   closesAt: null,
 };
 
-const count = (value: unknown) =>
-  typeof value === "number" && Number.isFinite(value) && value >= 0
-    ? value
-    : null;
+/** An unreadable status counts as open: the register route has the final say. */
+export const unknownStats: LiveStats = { status: "open", figures: noFigures };
 
 const STATUSES: RegistrationStatus[] = ["coming_soon", "open", "closed"];
 
-/** An unreadable status counts as open: the register route has the final say. */
-export const registrationStatusOf = (stats: LiveStats): RegistrationStatus =>
-  stats.registrationStatus ??
-  (stats.registrationOpen === false ? "closed" : "open");
+const count = (value: unknown) =>
+  typeof value === "number" && Number.isInteger(value) && value >= 0
+    ? value
+    : null;
 
-export function readStats(stats: EventStats): LiveStats {
+const date = (value: unknown) =>
+  typeof value === "string" && !Number.isNaN(Date.parse(value)) ? value : null;
+
+function readFigures(stats: EventStats): RegistrationFigures {
+  // Only an explicit false is trusted: a source that says nothing is not.
+  if (stats.isMockData !== false) return noFigures;
   return {
-    spotsTotal: count(stats.spotsTotal),
+    // An event with no places is a missing value, not a fact.
+    spotsTotal: count(stats.spotsTotal) || null,
     spotsLeft: count(stats.spotsLeft),
     teamsRegistered: count(stats.teamsRegistered),
-    registrationOpen:
-      typeof stats.registrationOpen === "boolean"
-        ? stats.registrationOpen
-        : null,
-    registrationStatus:
-      STATUSES.find((status) => status === stats.registrationStatus) ?? null,
-    closesAt: Number.isNaN(Date.parse(stats.closesAt)) ? null : stats.closesAt,
+    closesAt: date(stats.closesAt),
   };
+}
+
+/** The only way from raw stats to the page. */
+export function readStats(stats: EventStats | null | undefined): LiveStats {
+  if (!stats) return unknownStats;
+  const status =
+    STATUSES.find((known) => known === stats.registrationStatus) ??
+    (stats.registrationOpen === false ? "closed" : "open");
+  return status === "open"
+    ? { status, figures: readFigures(stats) }
+    : { status, figures: null };
 }

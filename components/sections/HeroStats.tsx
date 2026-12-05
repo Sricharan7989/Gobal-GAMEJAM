@@ -36,13 +36,13 @@ const placeholder = (label: string) => (
 );
 
 async function SpotsLeft() {
-  const { spotsLeft } = await loadStats();
+  const spotsLeft = (await loadStats()).figures?.spotsLeft ?? null;
   if (spotsLeft === null) return placeholder(hero.statsUnavailable);
   return <Count value={spotsLeft} stat="spots" />;
 }
 
 async function Teams() {
-  const { teamsRegistered } = await loadStats();
+  const teamsRegistered = (await loadStats()).figures?.teamsRegistered ?? null;
   if (teamsRegistered === null) return placeholder(hero.statsUnavailable);
   return <Count value={teamsRegistered} />;
 }

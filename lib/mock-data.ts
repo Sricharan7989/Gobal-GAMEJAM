@@ -4,7 +4,9 @@ const TWO_WEEKS_MS = 14 * 24 * 60 * 60 * 1000;
 const DELAY_MS = 300;
 
 // TODO: confirm, every number here is replaced by the real endpoint
-export const mockStats: EventStats = {
+// isMockData is typed as literally true: invented numbers cannot be declared real.
+export const mockStats: EventStats & { isMockData: true } = {
+  isMockData: true,
   spotsTotal: 60,
   spotsLeft: 37,
   teamsRegistered: 23,

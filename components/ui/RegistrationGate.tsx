@@ -1,5 +1,4 @@
 import { Suspense, type ReactNode } from "react";
-import { registrationStatusOf } from "@/lib/live-stats";
 import { loadStats } from "@/lib/stats";
 
 interface GateProps {
@@ -9,7 +8,7 @@ interface GateProps {
 }
 
 async function Resolved({ open, comingSoon, closed }: GateProps) {
-  const status = registrationStatusOf(await loadStats());
+  const { status } = await loadStats();
   return { open, coming_soon: comingSoon, closed }[status];
 }
 
