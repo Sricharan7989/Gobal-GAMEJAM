@@ -4,6 +4,7 @@ export type TeamListFilters = {
   page: number;
   pageSize: number;
   trackId?: string;
+  status?: "registered" | "cancelled";
 };
 
 export class AdminTeamsRepository {
@@ -12,8 +13,16 @@ export class AdminTeamsRepository {
   async listTeams(filters: TeamListFilters) {
     const offset = (filters.page - 1) * filters.pageSize;
     const values: unknown[] = [filters.pageSize, offset];
-    const trackClause = filters.trackId ? "WHERE t.track_id = $3" : "";
-    if (filters.trackId) values.push(filters.trackId);
+    const conditions: string[] = [];
+    if (filters.trackId) {
+      values.push(filters.trackId);
+      conditions.push(`t.track_id = $${values.length}`);
+    }
+    if (filters.status) {
+      values.push(filters.status);
+      conditions.push(`t.status = $${values.length}`);
+    }
+    const trackClause = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
 
     const result = await this.pool.query(
       `SELECT
@@ -42,7 +51,7 @@ export class AdminTeamsRepository {
 
     const count = await this.pool.query(
       `SELECT COUNT(*)::int AS total FROM teams t ${trackClause}`,
-      filters.trackId ? [filters.trackId] : [],
+      values.slice(2),
     );
 
     return {
