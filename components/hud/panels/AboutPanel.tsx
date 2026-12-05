@@ -1,3 +1,4 @@
+import AssetCredits from "@/components/ui/AssetCredits";
 import { about } from "@/lib/content";
 
 // The heading is the dialog's title.
@@ -20,6 +21,9 @@ export default function AboutPanel() {
           </li>
         ))}
       </ul>
+      <div className="mt-8 border-t border-base pt-4 text-xs">
+        <AssetCredits />
+      </div>
     </>
   );
 }

@@ -608,6 +608,66 @@ export const registrationSoon = {
 
 export const registrationClosedLabel = "Registrations closed";
 
+interface CreditLink {
+  label: string;
+  url: string;
+}
+
+interface AssetCredit {
+  works: string;
+  author: string;
+  url: string;
+  licence?: CreditLink;
+}
+
+/**
+ * Shown on /classic and in the 3D About panel. CREDITS.md has the full table;
+ * name a licence here only once it is confirmed there.
+ */
+export const assetCredits: { heading: string; entries: AssetCredit[] } = {
+  heading: "3D assets",
+  entries: [
+    {
+      works: "Characters",
+      author: "Quaternius",
+      url: "https://quaternius.com/packs/rpgcharacters.html",
+      licence: {
+        label: "CC0",
+        url: "https://creativecommons.org/publicdomain/zero/1.0/",
+      },
+    },
+    {
+      works: "Banner, Chest, Well, Pine Trees",
+      author: "Quaternius",
+      url: "https://quaternius.com",
+    },
+    {
+      works: "Crown",
+      author: "Poly by Google",
+      url: "https://poly.pizza/m/0seQ0mn72s5",
+    },
+    {
+      works: "Rock",
+      author: "Poly by Google",
+      url: "https://poly.pizza/m/dmRuyy1VXEv",
+    },
+    {
+      works: "Park Info Board",
+      author: "J-Toastie",
+      url: "https://poly.pizza/m/KUjDbhPG3K",
+    },
+    {
+      works: "Dwarven kit, Suit of Armour, Tome Altar, Crypt Iron Gate (adapted)",
+      author: "vinish.dev",
+      url: "https://vinish.dev/free-3d-models/",
+      licence: {
+        label: "CC BY 4.0",
+        url: "https://creativecommons.org/licenses/by/4.0/",
+      },
+    },
+  ],
+};
+
 export const skipLinkLabel = "Skip to content";
 
 export const prizePool = [...prizes, ...specialPrizes].reduce(

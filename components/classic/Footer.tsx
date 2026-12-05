@@ -1,5 +1,5 @@
 import { Gamepad2 } from "lucide-react";
-import { classicCopy } from "@/lib/classic-copy";
+import AssetCredits from "@/components/ui/AssetCredits";
 import { event, footer } from "@/lib/content";
 import FooterLink, { footerLinkClass } from "./FooterLink";
 import Socials from "./Socials";
@@ -42,7 +42,7 @@ export default function Footer() {
         <div className="mt-12 flex flex-col-reverse items-center gap-6 border-t border-base pt-8 sm:flex-row sm:justify-between">
           <div className="space-y-1 text-center text-sm text-lo sm:text-left">
             <p>{footer.copyright}</p>
-            <p>{classicCopy.assetCredit}</p>
+            <AssetCredits />
           </div>
           <Socials />
         </div>

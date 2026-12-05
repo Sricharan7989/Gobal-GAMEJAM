@@ -1,5 +1,12 @@
 import type { PanelKey } from "./types";
 
+/**
+ * Search engine indexing, for both the robots meta tag and /robots.txt.
+ * Flip to true ONLY once every "TODO: confirm" placeholder (prize pool,
+ * college, contact email, sponsors, organizers) is replaced with real content.
+ */
+export const SITE_IS_PUBLIC: boolean = false;
+
 export type Vec3 = [x: number, y: number, z: number];
 
 export type StationId =
