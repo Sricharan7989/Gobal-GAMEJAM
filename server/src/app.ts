@@ -1,9 +1,12 @@
 import express, { type Express } from "express";
 import rateLimit from "express-rate-limit";
+import { createPool } from "./config/database.js";
+import { createHealthRouter } from "./health/health.routes.js";
 import { registrationSchema } from "./registration/validation.js";
 
 export function createApp(): Express {
   const app = express();
+  const pool = createPool();
   app.disable("x-powered-by");
   app.use(express.json({ limit: "16kb" }));
   app.use(
@@ -14,10 +17,7 @@ export function createApp(): Express {
       legacyHeaders: false,
     }),
   );
-
-  app.get("/health", (_request, response) => {
-    response.json({ ok: true });
-  });
+  app.use(createHealthRouter(pool));
 
   app.post("/api/registrations", (request, response) => {
     const result = registrationSchema.safeParse(request.body);
