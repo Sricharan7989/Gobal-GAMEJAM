@@ -1,6 +1,8 @@
 import express, { type Express } from "express";
 import rateLimit from "express-rate-limit";
 import { createPool } from "./config/database.js";
+import { createAdminRouter } from "./admin/admin.routes.js";
+import { AdminTeamsRepository } from "./admin/admin-teams.repository.js";
 import { createHealthRouter } from "./health/health.routes.js";
 import { PostgresRegistrationRepository } from "./registration/registration.repository.js";
 import { createRegistrationRouter } from "./registration/registration.routes.js";
@@ -21,6 +23,7 @@ export function createApp(): Express {
   );
   app.use(createHealthRouter(pool));
   app.use("/api", createRegistrationRouter(new RegistrationService(new PostgresRegistrationRepository(pool))));
+  app.use("/api/admin", createAdminRouter(new AdminTeamsRepository(pool)));
 
   return app;
 }
