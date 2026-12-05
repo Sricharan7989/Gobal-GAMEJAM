@@ -2,6 +2,7 @@ import { buttonSizes } from "@/components/ui/Button";
 import RegisterButton from "@/components/ui/RegisterButton";
 import { classicCopy } from "@/lib/classic-copy";
 import { event, hero, registerLink } from "@/lib/content";
+import ArenaLink from "./ArenaLink";
 import StatTiles from "./StatTiles";
 
 export default function Hero() {
@@ -25,14 +26,11 @@ export default function Hero() {
           <div className="grid uppercase">
             <RegisterButton size="lg">{registerLink.label}</RegisterButton>
           </div>
-          {/* A plain anchor: nothing 3D is fetched until the visitor asks. */}
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a
-            href="/"
+          <ArenaLink
             className={`inline-flex items-center justify-center rounded-md border border-base font-semibold transition-colors hover:border-accent hover:bg-raised ${buttonSizes.lg}`}
           >
             {classicCopy.enterArena}
-          </a>
+          </ArenaLink>
         </div>
 
         <StatTiles />
