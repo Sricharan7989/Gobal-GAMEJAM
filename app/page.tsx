@@ -1,33 +1,23 @@
-const sections = [
-  "home",
-  "about",
-  "tracks",
-  "timeline",
-  "prizes",
-  "sponsors",
-  "faq",
-  "cta",
-];
+import RegisterButton from "@/components/ui/RegisterButton";
+import Experience from "@/components/world/Experience";
+import { classicPath, event, hud, world } from "@/lib/content";
 
 export default function Home() {
   return (
     <main>
-      {sections.map((id) => (
-        <section
-          key={id}
-          id={id}
-          className="flex min-h-screen flex-col items-center justify-center gap-6 border-b border-base px-6"
-        >
-          <h2 className="text-4xl font-bold text-hi">{id}</h2>
-          <p className="text-lo">Placeholder section</p>
-          {/* Temporary: only here to verify anchor jumps until the nav exists. */}
-          {id === "home" && (
-            <a href="#tracks" className="rounded-sm text-accent underline">
-              Jump to #tracks
-            </a>
-          )}
-        </section>
-      ))}
+      <h1 className="sr-only">{event.name}</h1>
+      {/* A full page load, so the WebGL context is torn down cleanly. */}
+      <a
+        href={classicPath}
+        className="fixed top-4 right-4 z-50 rounded-md border border-base bg-raised px-4 py-3 text-sm font-medium text-lo hover:border-accent hover:text-hi"
+      >
+        {world.skipToClassic}
+      </a>
+      {/* Outside the 3D tree: signing up never waits for the island. */}
+      <div className="fixed right-4 bottom-4 z-50">
+        <RegisterButton>{hud.register}</RegisterButton>
+      </div>
+      <Experience />
     </main>
   );
 }
