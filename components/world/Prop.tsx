@@ -1,8 +1,9 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Instance, Instances, useGLTF } from "@react-three/drei";
 import type { Placement } from "@/lib/props";
 import { PROPS, type Vec3 } from "@/lib/world-config";
 import { cloneModel, isSkinned, modelParts, nightParts } from "./modelParts";
+import { useTints } from "./useTints";
 
 interface PropProps {
   url: string;
@@ -31,9 +32,14 @@ export default function Prop({
     () => (skinned ? cloneModel(scene) : null),
     [scene, skinned],
   );
+  const tints = useTints();
   const parts = useMemo(
-    () => (skinned ? [] : nightParts(modelParts(scene), selfLight)),
-    [scene, skinned, selfLight],
+    () => (skinned ? [] : nightParts(modelParts(scene), selfLight, tints)),
+    [scene, skinned, selfLight, tints],
+  );
+  useEffect(
+    () => () => parts.forEach(({ material }) => material.dispose()),
+    [parts],
   );
 
   if (instances) {

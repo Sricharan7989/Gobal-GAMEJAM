@@ -1,9 +1,10 @@
+import { useShallow } from "zustand/react/shallow";
+import { useSceneColors } from "@/lib/scene-colors";
 import { useTuning } from "@/lib/tuning";
 import {
-  COLORS,
-  FILL_INTENSITY,
+  FILL_LIGHT_POSITION,
   ISLAND_RADIUS,
-  LIGHT_COLORS,
+  MOON_LIGHT_POSITION,
 } from "@/lib/world-config";
 
 const SHADOW_EXTENT = ISLAND_RADIUS + 2;
@@ -12,20 +13,28 @@ const SHADOW_EXTENT = ISLAND_RADIUS + 2;
 export default function Lights() {
   const ambient = useTuning((state) => state.ambientIntensity);
   const moon = useTuning((state) => state.moonIntensity);
+  const fill = useTuning((state) => state.fillIntensity);
+  const colors = useSceneColors(
+    useShallow(({ shadow, moonlight, rimLight }) => ({
+      shadow,
+      moonlight,
+      rimLight,
+    })),
+  );
 
   return (
     <>
-      <ambientLight color={LIGHT_COLORS.ambient} intensity={ambient} />
+      <ambientLight color={colors.shadow} intensity={ambient} />
       <directionalLight
-        color={COLORS.accentAlt}
-        position={[6, 8, 20]}
-        intensity={FILL_INTENSITY}
+        color={colors.rimLight}
+        position={FILL_LIGHT_POSITION}
+        intensity={fill}
       />
       {/* Behind the island, so the throne gets a rim of moonlight. */}
       <directionalLight
         castShadow
-        color={LIGHT_COLORS.moon}
-        position={[-10, 24, -20]}
+        color={colors.moonlight}
+        position={MOON_LIGHT_POSITION}
         intensity={moon}
         shadow-mapSize={[1024, 1024]}
         shadow-camera-left={-SHADOW_EXTENT}

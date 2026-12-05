@@ -59,15 +59,24 @@ export interface AboutBlock {
   bullets: string[];
 }
 
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  /** path under /public */
+  photo?: string;
+  socials?: { id: string; label: string; href: string }[];
+}
+
 export interface NavLink {
   label: string;
   href: string;
   id: string;
 }
 
-/** The six station panels. A misspelt key is a compile error. */
+/** The station panels. A misspelt key is a compile error. */
 export type PanelKey =
-  "register" | "about" | "tracks" | "timeline" | "prizes" | "faq";
+  "register" | "about" | "tracks" | "timeline" | "prizes" | "faq" | "team";
 
 // Live data (backend will provide this)
 

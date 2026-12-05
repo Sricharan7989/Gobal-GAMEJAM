@@ -5,10 +5,11 @@ import type {
   PanelKey,
   Prize,
   Sponsor,
+  TeamMember,
   TimelineItem,
   Track,
 } from "./types";
-import type { PropStationId } from "./world-config";
+import type { StationId } from "./world-config";
 
 export const event = {
   name: "PixelForge 2027", // TODO: confirm
@@ -402,6 +403,84 @@ export const faqs: FaqItem[] = [
   },
 ];
 
+// Most senior first: the first entry's soldier stands nearest the throne.
+// Add or remove an entry and the honour guard in the avenue follows.
+export const team: TeamMember[] = [
+  {
+    id: "organizer-1",
+    name: "Organizer One", // TODO: confirm
+    role: "Event Lead", // TODO: confirm
+    socials: [
+      { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }, // TODO: confirm
+    ],
+  },
+  {
+    id: "organizer-2",
+    name: "Organizer Two", // TODO: confirm
+    role: "Co-Lead", // TODO: confirm
+    socials: [
+      { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }, // TODO: confirm
+    ],
+  },
+  {
+    id: "organizer-3",
+    name: "Organizer Three", // TODO: confirm
+    role: "Tech Lead", // TODO: confirm
+    socials: [
+      { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }, // TODO: confirm
+    ],
+  },
+  {
+    id: "organizer-4",
+    name: "Organizer Four", // TODO: confirm
+    role: "Design Lead", // TODO: confirm
+    socials: [
+      { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }, // TODO: confirm
+    ],
+  },
+  {
+    id: "organizer-5",
+    name: "Organizer Five", // TODO: confirm
+    role: "Sponsorship Lead", // TODO: confirm
+    socials: [
+      { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }, // TODO: confirm
+    ],
+  },
+  {
+    id: "organizer-6",
+    name: "Organizer Six", // TODO: confirm
+    role: "Operations Lead", // TODO: confirm
+    socials: [
+      { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }, // TODO: confirm
+    ],
+  },
+  {
+    id: "organizer-7",
+    name: "Organizer Seven", // TODO: confirm
+    role: "Outreach Lead", // TODO: confirm
+    socials: [
+      { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }, // TODO: confirm
+    ],
+  },
+  {
+    id: "organizer-8",
+    name: "Organizer Eight", // TODO: confirm
+    role: "Community Lead", // TODO: confirm
+    socials: [
+      { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }, // TODO: confirm
+    ],
+  },
+];
+
+export const teamSection = {
+  eyebrow: "The council",
+  title: "Meet the organizers",
+  subtitle: "The people running the event.", // TODO: confirm
+  /** {name} is replaced with the member's name. */
+  photoAlt: "Photo of {name}",
+  fullCouncil: "Full council",
+};
+
 export const navLinks: NavLink[] = [
   { id: "about", label: "About", href: "#about" },
   { id: "tracks", label: "Tracks", href: "#tracks" },
@@ -447,14 +526,43 @@ export const world = {
   day: "Day",
   fullSchedule: "Full schedule",
   minimapLabel: "Map of the island",
+  visited: "visited",
 };
 
-export const stationLabels: Record<PropStationId, string> = {
+export const controlsCard = {
+  title: "Controls",
+  button: "Show controls (H)",
+  or: "or",
+  /** Each row's key groups are alternatives. "click" is drawn as a mouse. */
+  rows: [
+    { action: "move", keys: [["W", "A", "S", "D"], ["←", "↑", "↓", "→"]] },
+    { action: "run", keys: [["SHIFT"]] },
+    { action: "roll", keys: [["SPACE"]] },
+    { action: "attack", keys: [["F"], ["click"]] },
+    { action: "punch", keys: [["Q"]] },
+    { action: "interact", keys: [["E"]] },
+    { action: "close", keys: [["ESC"]] },
+  ],
+};
+
+export const stationLabels: Record<StationId, string> = {
   throne: "THE THRONE",
   noticeboard: "NOTICEBOARD",
   banners: "THE TRACKS",
   well: "THE WELL",
   prizeVault: "PRIZE VAULT",
+  lanternPath: "LANTERN PATH",
+  avenue: "THE COUNCIL",
+};
+
+export const stationSubtitles: Record<StationId, string> = {
+  throne: "Claim your place",
+  noticeboard: "About the event",
+  banners: "Choose your track",
+  well: "Questions answered",
+  prizeVault: "What you can win",
+  lanternPath: "The schedule",
+  avenue: "Meet the organizers",
 };
 
 export const hud = { register: "REGISTER" };
@@ -468,6 +576,7 @@ export const panels = {
     timeline: sectionHeadings.timeline.title,
     prizes: sectionHeadings.prizes.title,
     faq: sectionHeadings.faq.title,
+    team: teamSection.title,
   } satisfies Record<PanelKey, string>,
 };
 

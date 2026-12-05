@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { stationLabels } from "@/lib/content";
 import { STATIONS, type PropStationId } from "@/lib/world-config";
 import ThroneMotes from "../arrival/ThroneMotes";
-import LanternPath from "../lantern-path/LanternPath";
+import TomeAltar from "../altar/TomeAltar";
 import Banners from "../props/Banners";
+import Avenue from "../avenue/Avenue";
 import Noticeboard from "../props/Noticeboard";
 import PrizeVault from "../props/PrizeVault";
 import Throne from "../props/Throne";
@@ -20,6 +20,7 @@ const PROPS: Record<PropStationId, ReactNode> = {
   banners: <Banners />,
   well: <Well />,
   prizeVault: <PrizeVault />,
+  lanternPath: <TomeAltar />,
 };
 
 export default function Stations() {
@@ -29,7 +30,6 @@ export default function Stations() {
         <Station
           key={station.id}
           {...station}
-          label={stationLabels[station.id]}
           base={
             station.id === "throne" && (
               // In the base, so none of these grow with the station.
@@ -46,7 +46,7 @@ export default function Stations() {
           {PROPS[station.id]}
         </Station>
       ))}
-      <LanternPath />
+      <Avenue />
     </>
   );
 }

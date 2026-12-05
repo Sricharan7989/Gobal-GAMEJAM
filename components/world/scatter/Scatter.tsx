@@ -1,9 +1,10 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Instance, Instances, useGLTF } from "@react-three/drei";
 import type { BufferGeometry, Material } from "three";
 import { useScatter, type Scattered } from "@/lib/scatter";
 import { SCATTER_MAX, SCATTER_MODELS } from "@/lib/world-config";
 import Blockers from "../stations/Blockers";
+import { useTints } from "../useTints";
 import { pineParts, rockParts } from "./natureParts";
 
 const { tree, rock } = SCATTER_MODELS;
@@ -45,8 +46,21 @@ export default function Scatter() {
   const { trees, rocks } = useScatter();
   const pineScene = useGLTF(tree.url).scene;
   const rockScene = useGLTF(rock.url).scene;
-  const pine = useMemo(() => pineParts(pineScene), [pineScene]);
-  const stone = useMemo(() => rockParts(rockScene), [rockScene]);
+  const tints = useTints();
+  const pine = useMemo(() => pineParts(pineScene, tints), [pineScene, tints]);
+  const stone = useMemo(
+    () => rockParts(rockScene, tints.stone),
+    [rockScene, tints.stone],
+  );
+  // Recolouring in dev mode builds new ones; free the old.
+  useEffect(
+    () => () => {
+      pine.geometry.dispose();
+      pine.material.dispose();
+    },
+    [pine],
+  );
+  useEffect(() => () => stone.material.dispose(), [stone]);
   // Trunks only. Walking through a rock beats hitting an unseen wall.
   const trunks = useMemo(
     () =>

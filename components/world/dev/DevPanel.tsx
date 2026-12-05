@@ -1,13 +1,17 @@
 import { button, Leva, useControls } from "leva";
 import { replayIntro } from "../arrival/introSequence";
 import { resetThrone } from "../arrival/throneSequence";
+import { useSceneColors } from "@/lib/scene-colors";
+import { forgetAllSeen } from "@/lib/session";
 import { TUNABLES, TUNING_KEYS, useTuning, type TuningKey } from "@/lib/tuning";
+import AnimationFolder from "./AnimationFolder";
+import ColorFolder from "./ColorFolder";
 import { useDevStore } from "./devStore";
 import { formatTuning } from "./formatTuning";
 
 const FOLDERS = [...new Set(TUNING_KEYS.map((key) => TUNABLES[key].folder))];
 // Closed at first so the whole panel fits on a laptop screen.
-const COLLAPSED = ["stations", "path", "beam", "intro", "throne moment"];
+const COLLAPSED = ["stations", "beam", "intro", "throne moment", "fog", "wisp"];
 const CAMERA_FOLDERS = ["camera", "intro", "throne moment"];
 
 function control(key: TuningKey) {
@@ -48,17 +52,26 @@ export default function DevPanel() {
 
   useControls({
     "log current values": button(() =>
-      console.log(formatTuning(useTuning.getState())),
+      console.log(
+        formatTuning(useTuning.getState(), useSceneColors.getState()),
+      ),
     ),
     "replay intro": button(() => {
       useDevStore.getState().setOrbit(false);
       replayIntro();
     }),
     "reset throne moment": button(() => resetThrone({ forget: true })),
+    // A reload, so everything that read a flag on mount reads it again.
+    "reset session flags": button(() => {
+      forgetAllSeen();
+      window.location.reload();
+    }),
   });
 
   return (
     <>
+      <ColorFolder />
+      <AnimationFolder />
       {FOLDERS.map((name) => (
         <Folder key={name} name={name} />
       ))}

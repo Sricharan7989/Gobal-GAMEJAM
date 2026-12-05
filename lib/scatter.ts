@@ -1,6 +1,7 @@
 import { useMemo } from "react";
-import { useLampLayout } from "@/lib/lantern-path";
+import { useAvenue } from "@/lib/avenue";
 import { seededRandom } from "@/lib/random";
+import { useRuins } from "@/lib/ruins";
 import { scatterZones, type Zone } from "@/lib/scatter-zones";
 import { useTuning } from "@/lib/tuning";
 import {
@@ -58,29 +59,31 @@ function scatter({ count, falloff, seed, model, zones, taken }: Request) {
 
 /** The same seed and sliders always give the same island. */
 export function useScatter() {
-  const lamps = useLampLayout();
+  const avenue = useAvenue();
+  const ruins = useRuins();
   const treeCount = useTuning((state) => state.treeCount);
   const rockCount = useTuning((state) => state.rockCount);
   const falloff = useTuning((state) => state.scatterFalloff);
   const seed = useTuning((state) => state.scatterSeed);
 
   return useMemo(() => {
-    const zones = scatterZones(lamps);
+    const zones = scatterZones(avenue);
     const shared = { falloff, zones };
+    const stones = ruins.all.map(({ area }) => ({ ...area, yaw: 0, scale: 0 }));
     const trees = scatter({
       ...shared,
       count: treeCount,
       seed: seed * 2,
       model: SCATTER_MODELS.tree,
-      taken: [],
+      taken: stones,
     });
     const rocks = scatter({
       ...shared,
       count: rockCount,
       seed: seed * 2 + 1,
       model: SCATTER_MODELS.rock,
-      taken: trees,
+      taken: [...stones, ...trees],
     });
     return { trees, rocks };
-  }, [lamps, treeCount, rockCount, falloff, seed]);
+  }, [avenue, ruins, treeCount, rockCount, falloff, seed]);
 }

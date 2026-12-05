@@ -3,8 +3,6 @@ import { cameraRig } from "@/lib/arrival";
 import type { Tuning } from "@/lib/tuning";
 import {
   CINEMA_FOG,
-  FOG_FAR,
-  FOG_NEAR,
   INTRO_LOOK,
   SUMMIT_LOOK_BIAS,
 } from "@/lib/world-config";
@@ -39,9 +37,9 @@ export function applyCinematics(
 }
 
 /** Pushes the fog back as far as the shot is wide. */
-export function applyFog(fog: Scene["fog"]) {
+export function applyFog(fog: Scene["fog"], tuning: Tuning) {
   if (!(fog instanceof Fog)) return;
   const wide = Math.max(1 - cameraRig.intro, cameraRig.summit);
-  fog.near = MathUtils.lerp(FOG_NEAR, CINEMA_FOG.near, wide);
-  fog.far = MathUtils.lerp(FOG_FAR, CINEMA_FOG.far, wide);
+  fog.near = MathUtils.lerp(tuning.fogNear, CINEMA_FOG.near, wide);
+  fog.far = MathUtils.lerp(tuning.fogFar, CINEMA_FOG.far, wide);
 }

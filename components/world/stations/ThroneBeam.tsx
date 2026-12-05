@@ -7,13 +7,9 @@ import {
   Float32BufferAttribute,
   type Mesh,
   type MeshBasicMaterial,
-  type PointLight,
 } from "three";
 import { useTuning } from "@/lib/tuning";
 import {
-  BEAM_LIGHT_DISTANCE,
-  BEAM_LIGHT_INTENSITY,
-  BEAM_LIGHT_POSITION,
   BEAM_RADIUS,
   BEAM_SPIN_SPEED,
   COLORS,
@@ -44,38 +40,28 @@ shaft.setAttribute(
 
 export default function ThroneBeam() {
   const beam = useRef<Mesh<CylinderGeometry, MeshBasicMaterial>>(null);
-  const light = useRef<PointLight>(null);
 
   useFrame(({ clock }, delta) => {
-    if (!beam.current || !light.current) return;
+    if (!beam.current) return;
     const { beamHeight, beamOpacity, beamPulseSpeed } = useTuning.getState();
     const pulse = 0.8 + 0.2 * Math.sin(clock.elapsedTime * beamPulseSpeed);
     beam.current.scale.y = beamHeight;
     beam.current.rotation.y += BEAM_SPIN_SPEED * delta;
     beam.current.material.opacity = beamOpacity * pulse;
-    light.current.intensity = BEAM_LIGHT_INTENSITY * pulse;
   });
 
   return (
-    <>
-      <mesh ref={beam} geometry={shaft} raycast={() => null}>
-        <meshBasicMaterial
-          color={COLORS.accent}
-          vertexColors
-          transparent
-          blending={AdditiveBlending}
-          side={DoubleSide}
-          depthWrite={false}
-          // Unfogged, so it reads as the goal from anywhere.
-          fog={false}
-        />
-      </mesh>
-      <pointLight
-        ref={light}
-        position={BEAM_LIGHT_POSITION}
+    <mesh ref={beam} geometry={shaft} raycast={() => null}>
+      <meshBasicMaterial
         color={COLORS.accent}
-        distance={BEAM_LIGHT_DISTANCE}
+        vertexColors
+        transparent
+        blending={AdditiveBlending}
+        side={DoubleSide}
+        depthWrite={false}
+        // Unfogged, so it reads as the goal from anywhere.
+        fog={false}
       />
-    </>
+    </mesh>
   );
 }

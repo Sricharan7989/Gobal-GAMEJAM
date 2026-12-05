@@ -6,7 +6,12 @@ import {
   THRONE_PLATFORM,
   type Vec3,
 } from "@/lib/world-config";
-import { arriveAtThrone, leaveThrone, resetThrone } from "./throneSequence";
+import {
+  arriveAtThrone,
+  cancelInvitation,
+  leaveThrone,
+  resetThrone,
+} from "./throneSequence";
 
 const throne = STATIONS.find(({ id }) => id === "throne");
 
@@ -25,7 +30,11 @@ function isOnPlatform([x, y, z]: Vec3, wasOn: boolean) {
 export function useThroneArrival() {
   useEffect(() => {
     let onTop = false;
-    const unsubscribe = useWorldStore.subscribe(({ playerPosition }) => {
+    useWorldStore.getState().recallThrone();
+    const unsubscribe = useWorldStore.subscribe((state) => {
+      const { playerPosition, openPanelKey } = state;
+      // Opened by hand: closing it must not bring the invitation back.
+      if (openPanelKey) cancelInvitation();
       const next = isOnPlatform(playerPosition, onTop);
       if (next === onTop) return;
       onTop = next;

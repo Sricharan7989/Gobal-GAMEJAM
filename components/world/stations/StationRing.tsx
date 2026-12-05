@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { RingGeometry, type Mesh, type MeshStandardMaterial } from "three";
+import { RingGeometry, type Mesh, type MeshBasicMaterial } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import {
   COLORS,
@@ -26,7 +26,7 @@ interface StationRingProps {
 }
 
 export default function StationRing({ active, radius, y }: StationRingProps) {
-  const ring = useRef<Mesh<typeof dashes, MeshStandardMaterial>>(null);
+  const ring = useRef<Mesh<typeof dashes, MeshBasicMaterial>>(null);
 
   useFrame((_, delta) => {
     const mesh = ring.current;
@@ -49,10 +49,9 @@ export default function StationRing({ active, radius, y }: StationRingProps) {
       // Not part of the prop, so dev-mode clicks pass through it.
       raycast={() => null}
     >
-      <meshStandardMaterial
+      {/* Unlit, so it is exactly the accent gold. */}
+      <meshBasicMaterial
         color={COLORS.accent}
-        emissive={COLORS.accent}
-        emissiveIntensity={1.5}
         transparent
         opacity={0}
         depthWrite={false}

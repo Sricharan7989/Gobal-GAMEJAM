@@ -6,20 +6,20 @@ import {
   Mesh,
   MeshStandardMaterial,
   type Group,
-  type PointLight,
   type Sprite,
 } from "three";
 import { crownMood } from "@/lib/arrival";
 import { usePropTransform } from "@/lib/props";
 import { useTuning } from "@/lib/tuning";
 import {
+  CROWN_ALBEDO,
   CROWN_BOB_SPEED,
-  CROWN_LIGHT,
+  CROWN_HALO,
   CROWN_PULSE,
   LIGHT_COLORS,
   PROPS,
 } from "@/lib/world-config";
-import { glowTexture } from "../lantern-path/glowTexture";
+import { glowTexture } from "../fire/glowTexture";
 import { modelParts } from "../modelParts";
 
 /** The beacon over the throne: spins, bobs and glows. */
@@ -28,7 +28,6 @@ export default function Crown() {
   const { position, rotation, scale } = usePropTransform("crown");
   const float = useRef<Group>(null);
   const spin = useRef<Group>(null);
-  const light = useRef<PointLight>(null);
   const halo = useRef<Sprite>(null);
 
   // Own materials, glowing in the model's colours: gold stays gold, gems red.
@@ -43,7 +42,7 @@ export default function Crown() {
           geometry,
           // The model has no normals, so it has to be shaded flat.
           material: new MeshStandardMaterial({
-            color,
+            color: color?.clone().multiplyScalar(CROWN_ALBEDO),
             emissive: color,
             flatShading: true,
           }),
@@ -68,9 +67,6 @@ export default function Crown() {
     spin.current?.traverse((object) => {
       if (object instanceof Mesh) object.material.emissiveIntensity = crownGlow;
     });
-    if (light.current) {
-      light.current.intensity = CROWN_LIGHT.intensity * crownGlow;
-    }
     if (halo.current) {
       halo.current.material.opacity = Math.min(0.35 * crownGlow, 1);
     }
@@ -90,12 +86,7 @@ export default function Crown() {
             ))}
           </group>
         </group>
-        <pointLight
-          ref={light}
-          color={LIGHT_COLORS.gold}
-          distance={CROWN_LIGHT.distance}
-        />
-        <sprite ref={halo} scale={CROWN_LIGHT.halo} raycast={() => null}>
+        <sprite ref={halo} scale={CROWN_HALO} raycast={() => null}>
           <spriteMaterial
             map={glowTexture}
             color={LIGHT_COLORS.gold}

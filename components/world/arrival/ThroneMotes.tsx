@@ -4,7 +4,7 @@ import { AdditiveBlending, type Points } from "three";
 import { useArrival, type MoteStart } from "@/lib/arrival";
 import { useTuning } from "@/lib/tuning";
 import { MOTES } from "@/lib/world-config";
-import { glowTexture } from "../lantern-path/glowTexture";
+import { glowTexture } from "../fire/glowTexture";
 import { createMoteCloud } from "./moteCloud";
 
 function Cloud({ count, start }: { count: number; start: MoteStart }) {

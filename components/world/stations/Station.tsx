@@ -1,7 +1,6 @@
 import { useRef, type ReactNode } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Group } from "three";
-import { useArrival } from "@/lib/arrival";
 import { useWorldStore } from "@/lib/store";
 import { useTuning } from "@/lib/tuning";
 import {
@@ -13,14 +12,12 @@ import {
 } from "@/lib/world-config";
 import { smoothing } from "../movement";
 import Blockers from "./Blockers";
-import StationLabel from "./StationLabel";
 import StationRing from "./StationRing";
 import { useStationBlockers } from "./useStationBlockers";
 import { useInteract } from "./useInteract";
 import { useProximity } from "./useProximity";
 
 type StationProps = StationConfig & {
-  label: string;
   /** Scenery that must not grow or be rescaled, such as walkable surfaces. */
   base?: ReactNode;
   children: ReactNode;
@@ -28,7 +25,6 @@ type StationProps = StationConfig & {
 
 export default function Station({
   id,
-  label,
   position,
   interactRadius = INTERACT_RADIUS,
   panelKey,
@@ -40,12 +36,8 @@ export default function Station({
   const root = useRef<Group>(null);
   const pop = useRef<Group>(null);
   const isActive = useWorldStore((state) => state.activeStationId === id);
-  // From the throne view, its own label would sit right over the crown.
-  const isLabelHidden = useArrival(
-    (state) => id === "throne" && state.isSummitView,
-  );
   const size = useTuning((state) => state[`${id}Scale`]);
-  const { ringRadius, labelHeight } = STATION_PARTS[id];
+  const { ringRadius } = STATION_PARTS[id];
   const blockers = useStationBlockers(id);
 
   useProximity(id, root, interactRadius);
@@ -78,11 +70,6 @@ export default function Station({
         active={isActive}
         radius={ringRadius}
         y={0.03 - position[1]}
-      />
-      <StationLabel
-        position={[0, labelHeight * size, 0]}
-        text={label}
-        active={isActive && !isLabelHidden}
       />
     </group>
   );

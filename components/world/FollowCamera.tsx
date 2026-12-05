@@ -33,7 +33,7 @@ export default function FollowCamera() {
       camera.fov = fov;
       camera.updateProjectionMatrix();
     }
-    applyFog(scene.fog);
+    applyFog(scene.fog, tuning);
     follow.current ??= camera.position.clone();
     // Dev mode's orbit controls own the camera while they are mounted.
     if (controls) {

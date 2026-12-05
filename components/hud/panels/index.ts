@@ -4,6 +4,7 @@ import AboutPanel from "./AboutPanel";
 import FaqPanel from "./FaqPanel";
 import PrizesPanel from "./PrizesPanel";
 import RegisterPanel from "./RegisterPanel";
+import TeamPanel from "./TeamPanel";
 import TimelinePanel from "./TimelinePanel";
 import TracksPanel from "./TracksPanel";
 
@@ -14,4 +15,5 @@ export const PANELS: Record<PanelKey, ComponentType> = {
   timeline: TimelinePanel,
   prizes: PrizesPanel,
   faq: FaqPanel,
+  team: TeamPanel,
 };

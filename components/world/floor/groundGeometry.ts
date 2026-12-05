@@ -6,12 +6,6 @@ export interface Warmth {
   z: number;
 }
 
-const base = new Color(COLORS.border).lerp(
-  new Color(COLORS.textLo),
-  GROUND.lift,
-);
-const patch = new Color(COLORS.raised);
-const edge = new Color(COLORS.base);
 const warm = new Color(COLORS.accent);
 
 const hash = (x: number, z: number) => {
@@ -33,7 +27,13 @@ function noise(x: number, z: number) {
 }
 
 /** A flat disc whose colour varies, darkens to the rim and warms near light. */
-export function groundGeometry(sources: Warmth[]) {
+export function groundGeometry(
+  sources: Warmth[],
+  ground: string,
+  groundPatch: string,
+) {
+  const base = new Color(ground);
+  const patch = new Color(groundPatch);
   const geometry = new RingGeometry(
     0,
     ISLAND_RADIUS,
@@ -63,7 +63,7 @@ export function groundGeometry(sources: Warmth[]) {
     color
       .copy(base)
       .lerp(patch, mottle * GROUND.noiseStrength)
-      .lerp(edge, rim * GROUND.rimStrength)
+      .multiplyScalar(MathUtils.lerp(1, GROUND.rimShade, rim))
       .lerp(warm, Math.min(glow, 1) * GROUND.warmStrength)
       .toArray(colors, i * 3);
   }

@@ -1,7 +1,7 @@
 "use client";
 
+import { useAvenue } from "@/lib/avenue";
 import { world } from "@/lib/content";
-import { useLampLayout } from "@/lib/lantern-path";
 import { useWorldStore } from "@/lib/store";
 import { ISLAND_RADIUS, STATIONS } from "@/lib/world-config";
 
@@ -13,9 +13,7 @@ export default function Minimap() {
   const x = useWorldStore((state) => state.playerPosition[0].toFixed(1));
   const z = useWorldStore((state) => state.playerPosition[2].toFixed(1));
 
-  const lamps = useLampLayout();
-  // The path has no single position, so its dot sits on the middle lamp.
-  const middle = lamps[Math.floor(lamps.length / 2)];
+  const avenue = useAvenue();
 
   return (
     <svg
@@ -38,14 +36,13 @@ export default function Minimap() {
           className={id === "throne" ? "fill-accent" : "fill-(--text-color-lo)"}
         />
       ))}
-      {middle && (
-        <circle
-          cx={middle.x}
-          cy={middle.z}
-          r={1.4}
-          className="fill-(--text-color-lo)"
-        />
-      )}
+      {/* The avenue has no one position, so it gets its middle. */}
+      <circle
+        cx={avenue.middle.x}
+        cy={avenue.middle.z}
+        r={1.4}
+        className="fill-(--text-color-lo)"
+      />
       <circle
         cx={x}
         cy={z}

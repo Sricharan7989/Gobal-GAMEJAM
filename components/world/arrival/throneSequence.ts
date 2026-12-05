@@ -1,14 +1,20 @@
 import gsap from "gsap";
 import { prefersReducedMotion } from "@/lib/animations/media";
 import { cameraRig, useArrival } from "@/lib/arrival";
-import { forgetSeen, hasSeen, markSeen } from "@/lib/session";
+import { createTrigger } from "@/lib/rearm";
 import { useWorldStore } from "@/lib/store";
 import { useTuning } from "@/lib/tuning";
-import { STATIONS, SUMMIT_DURATION } from "@/lib/world-config";
+import { wizardReact } from "@/lib/wizard";
+import {
+  REACTION_COOLDOWN,
+  STATIONS,
+  SUMMIT_DURATION,
+} from "@/lib/world-config";
 import { flareCrown, restoreCrown, settleCrown } from "./crownReactions";
 
 const throne = STATIONS.find(({ id }) => id === "throne");
 let invitation: gsap.core.Tween | null = null;
+const trigger = createTrigger(REACTION_COOLDOWN);
 
 function moveCamera(summit: number) {
   useArrival.setState({ isSummitView: summit > 0 });
@@ -25,36 +31,50 @@ function openRegisterPanel() {
   if (!openPanelKey && throne) setOpenPanelKey(throne.panelKey);
 }
 
-/** The camera moves on every arrival; the rest happens once per session. */
+export const cancelInvitation = () => invitation?.kill();
+
+/** The wizard casts, then the register panel follows a beat later. */
+function invite() {
+  wizardReact("throne");
+  cancelInvitation();
+  const delay = prefersReducedMotion() ? 0 : useTuning.getState().panelDelay;
+  invitation = gsap.delayedCall(delay, openRegisterPanel);
+}
+
+/**
+ * Every arrival moves the camera and invites; the crown's flare and the burst
+ * of motes mark only the first of the session.
+ */
 export function arriveAtThrone() {
+  const { hasReachedThrone, reachThrone } = useWorldStore.getState();
+  reachThrone();
   const reduce = prefersReducedMotion();
   if (!reduce) moveCamera(1);
 
-  if (hasSeen("throne")) {
+  if (hasReachedThrone) {
     settleCrown();
     if (!reduce && !useArrival.getState().motes) {
       useArrival.setState({ motes: "drift" });
     }
-    return;
+  } else {
+    flareCrown();
+    if (!reduce) useArrival.setState({ motes: "burst" });
   }
-
-  markSeen("throne");
-  flareCrown();
-  if (!reduce) useArrival.setState({ motes: "burst" });
-  // The view lands before the invitation does.
-  const delay = reduce ? 0 : useTuning.getState().panelDelay;
-  invitation = gsap.delayedCall(delay, openRegisterPanel);
+  if (trigger.enter()) invite();
 }
 
 export function leaveThrone() {
+  trigger.leave();
+  cancelInvitation();
   moveCamera(0);
 }
 
 export function resetThrone({ forget = false } = {}) {
-  invitation?.kill();
+  trigger.reset();
+  cancelInvitation();
   gsap.killTweensOf(cameraRig, "summit");
   cameraRig.summit = 0;
   restoreCrown();
   useArrival.setState({ motes: null, isSummitView: false });
-  if (forget) forgetSeen("throne");
+  if (forget) useWorldStore.getState().forgetThrone();
 }

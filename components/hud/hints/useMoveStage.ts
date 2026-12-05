@@ -2,19 +2,20 @@ import { useEffect, useState } from "react";
 import { useWorldStore } from "@/lib/store";
 import { HINTS } from "@/lib/world-config";
 
-type Stage = "move" | "quiet" | "gap" | "path" | "done";
+/** "path" always shows; "linger" gives way once the throne has been found. */
+type Stage = "wait" | "gap" | "path" | "linger" | "done";
 
 const NEXT: Partial<Record<Stage, { stage: Stage; after: number }>> = {
-  move: { stage: "quiet", after: HINTS.moveFor },
   gap: { stage: "path", after: HINTS.pathDelay },
-  path: { stage: "done", after: HINTS.pathFor },
+  path: { stage: "linger", after: HINTS.pathMin },
+  linger: { stage: "done", after: HINTS.pathFor - HINTS.pathMin },
 };
 
-/** How to move, then, once the player has, where to go. */
+/** Once the player has moved, and the slot is free, where to go. */
 export function useMoveStage(ready: boolean) {
   const hasMoved = useWorldStore((state) => state.hasPlayerMoved);
-  const [stage, setStage] = useState<Stage>("move");
-  if (hasMoved && (stage === "move" || stage === "quiet")) setStage("gap");
+  const [stage, setStage] = useState<Stage>("wait");
+  if (ready && hasMoved && stage === "wait") setStage("gap");
 
   useEffect(() => {
     const next = NEXT[stage];

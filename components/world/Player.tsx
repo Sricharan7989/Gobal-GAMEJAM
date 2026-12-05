@@ -7,6 +7,7 @@ import { isCinematic } from "@/lib/arrival";
 import { useWorldStore } from "@/lib/store";
 import { useTuning } from "@/lib/tuning";
 import { SPAWN } from "@/lib/world-config";
+import { createRollMotion } from "./animation/rollMotion";
 import type { Control } from "./controls";
 import { moveOnGround } from "./ground";
 import { inputDirection, shortestAngle, smoothing } from "./movement";
@@ -32,11 +33,12 @@ export default function Player() {
     });
     return copy;
   }, [scene]);
-  const { actions, names } = useAnimations(animations, body);
+  const { actions, names, mixer } = useAnimations(animations, body);
+  const rollStep = useMemo(() => createRollMotion(), []);
   const [, getKeys] = useKeyboardControls<Control>();
 
   useEffect(() => console.log("[Player] clips:", names.join(", ")), [names]);
-  usePlayerAnimation(actions);
+  usePlayerAnimation(actions, mixer);
 
   useFrame(({ camera }, frameDelta) => {
     const group = body.current;
@@ -47,10 +49,16 @@ export default function Player() {
     const { isInputLocked, openPanelKey, setPlayer } = useWorldStore.getState();
     const tuning = useTuning.getState();
     inputDirection(keys, camera, direction);
-    if (isInputLocked || openPanelKey || isCinematic()) direction.set(0, 0, 0);
+    const locked = isInputLocked || Boolean(openPanelKey) || isCinematic();
+    // A roll replaces steering: straight ahead, however the keys are held.
+    const rolled = rollStep(delta);
+    if (rolled !== null) {
+      direction.set(Math.sin(group.rotation.y), 0, Math.cos(group.rotation.y));
+    }
+    if (locked) direction.set(0, 0, 0);
 
     const speed = keys.run ? tuning.runSpeed : tuning.walkSpeed;
-    const stride = speed * delta;
+    const stride = rolled ?? speed * delta;
     previous.copy(group.position);
     ground.current = moveOnGround(
       group.position,
@@ -77,7 +85,7 @@ export default function Player() {
     }
 
     const { x, y, z } = group.position;
-    setPlayer([x, y, z], moving, moving && keys.run);
+    setPlayer([x, y, z], moving, moving && keys.run && rolled === null);
   });
 
   return (

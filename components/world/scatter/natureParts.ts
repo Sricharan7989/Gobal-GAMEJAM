@@ -6,9 +6,10 @@ import {
   MeshStandardMaterial,
   type Object3D,
 } from "three";
+import type { SceneColors } from "@/lib/scene-colors";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { COLORS, SCATTER_MODELS } from "@/lib/world-config";
-import { modelParts } from "../modelParts";
+import { SCATTER_MODELS, STONE_SHADE } from "@/lib/world-config";
+import { modelParts, nightParts, type Tints } from "../modelParts";
 
 /** The triangles of `geometry` inside the cut circle, in one flat colour. */
 function cutOut(geometry: BufferGeometry, material: MeshStandardMaterial) {
@@ -39,11 +40,12 @@ function cutOut(geometry: BufferGeometry, material: MeshStandardMaterial) {
 }
 
 /** One pine, trunk and needles together, so all trees are one draw call. */
-export function pineParts(scene: Object3D) {
-  const pieces = modelParts(scene).flatMap(({ geometry, material }) =>
-    material instanceof MeshStandardMaterial
-      ? [cutOut(geometry, material)]
-      : [],
+export function pineParts(scene: Object3D, tints: Tints) {
+  const pieces = nightParts(modelParts(scene), 0, tints).flatMap(
+    ({ geometry, material }) =>
+      material instanceof MeshStandardMaterial
+        ? [cutOut(geometry, material)]
+        : [],
   );
   return {
     geometry: mergeGeometries(pieces),
@@ -55,12 +57,12 @@ export function pineParts(scene: Object3D) {
  * The rock model without its texture: that is bright sandstone orange, which no
  * tint turns into night-time stone.
  */
-export function rockParts(scene: Object3D) {
+export function rockParts(scene: Object3D, stone: SceneColors["stone"]) {
   const [part] = modelParts(scene);
   return {
     geometry: part.geometry,
     material: new MeshLambertMaterial({
-      color: new Color(COLORS.textLo).lerp(new Color(COLORS.border), 0.25),
+      color: new Color(stone).multiplyScalar(STONE_SHADE.rock),
       flatShading: true,
     }),
   };

@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { forgetSeen, hasSeen, markSeen } from "@/lib/session";
 import type { PanelKey } from "@/lib/types";
 import { SPAWN, type StationId, type Vec3 } from "@/lib/world-config";
 
@@ -13,20 +14,26 @@ interface WorldState {
   isInputLocked: boolean;
   /** Stations the player has been in reach of. */
   visitedStationIds: StationId[];
-  /** Nearest timeline lamp in reach, even if another station is closer. */
-  nearLampId: string | null;
-  visitedLampIds: string[];
-  setNearLampId: (id: string | null) => void;
-  visitLamp: (id: string) => void;
+  /** Nearest soldier of the honour guard in reach. */
+  nearMemberId: string | null;
+  visitedMemberIds: string[];
+  /** Set the first time the platform is stood on, and kept for the session. */
+  hasReachedThrone: boolean;
+  reachThrone: () => void;
+  /** Reads the flag back after a reload. */
+  recallThrone: () => void;
+  forgetThrone: () => void;
+  setNearMemberId: (id: string | null) => void;
+  visitMember: (id: string) => void;
   setPlayer: (position: Vec3, isMoving: boolean, isRunning: boolean) => void;
   setActiveStationId: (id: StationId | null) => void;
   setOpenPanelKey: (key: PanelKey | null) => void;
   setInputLocked: (locked: boolean) => void;
 }
 
-/** The one lamp being read: none while another station is nearer. */
-export const selectActiveLampId = (state: WorldState) =>
-  state.activeStationId === "lanternPath" ? state.nearLampId : null;
+/** The one soldier being read: none away from the avenue. */
+export const selectActiveMemberId = (state: WorldState) =>
+  state.activeStationId === "avenue" ? state.nearMemberId : null;
 
 export const useWorldStore = create<WorldState>()((set) => ({
   playerPosition: SPAWN,
@@ -37,14 +44,24 @@ export const useWorldStore = create<WorldState>()((set) => ({
   openPanelKey: null,
   isInputLocked: false,
   visitedStationIds: [],
-  nearLampId: null,
-  visitedLampIds: [],
-  setNearLampId: (nearLampId) => set({ nearLampId }),
-  visitLamp: (id) =>
+  nearMemberId: null,
+  visitedMemberIds: [],
+  hasReachedThrone: false,
+  reachThrone: () => {
+    markSeen("throne");
+    set({ hasReachedThrone: true });
+  },
+  recallThrone: () => set({ hasReachedThrone: hasSeen("throne") }),
+  forgetThrone: () => {
+    forgetSeen("throne");
+    set({ hasReachedThrone: false });
+  },
+  setNearMemberId: (nearMemberId) => set({ nearMemberId }),
+  visitMember: (id) =>
     set((state) =>
-      state.visitedLampIds.includes(id)
+      state.visitedMemberIds.includes(id)
         ? state
-        : { visitedLampIds: [...state.visitedLampIds, id] },
+        : { visitedMemberIds: [...state.visitedMemberIds, id] },
     ),
   setPlayer: (playerPosition, isMoving, isRunning) =>
     set((state) => ({

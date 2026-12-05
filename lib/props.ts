@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { Euler, Vector3 } from "three";
 import { useShallow } from "zustand/react/shallow";
 import { propKeys, useTuning } from "@/lib/tuning";
 import {
@@ -62,4 +63,18 @@ export function placeFootprint(
           };
     }),
   );
+}
+
+/** Where a point given in a model's own units ends up at one placement. */
+export function modelPoint(
+  place: Placement,
+  { position, rotation, scale }: Transform,
+  local: Vec3,
+): Vec3 {
+  const point = new Vector3(...local)
+    .multiplyScalar(scale)
+    .applyEuler(new Euler(...rotation))
+    .add(new Vector3(...position))
+    .applyAxisAngle(new Vector3(0, 1, 0), place.yaw);
+  return [point.x + place.x, point.y, point.z + place.z];
 }

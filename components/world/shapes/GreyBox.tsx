@@ -1,5 +1,6 @@
-import { COLORS, type Vec3 } from "@/lib/world-config";
+import { STONE_SHADE, type Vec3 } from "@/lib/world-config";
 import { walkableRef } from "../ground";
+import { useStoneColor } from "../useStoneColor";
 
 interface GreyBoxProps {
   size: Vec3;
@@ -14,6 +15,8 @@ export default function GreyBox({
   rotation,
   walkable,
 }: GreyBoxProps) {
+  const stone = useStoneColor(STONE_SHADE.platform);
+
   return (
     <mesh
       ref={walkable ? walkableRef : undefined}
@@ -23,7 +26,7 @@ export default function GreyBox({
       receiveShadow
     >
       <boxGeometry args={size} />
-      <meshStandardMaterial color={COLORS.textLo} />
+      <meshStandardMaterial color={stone} />
     </mesh>
   );
 }

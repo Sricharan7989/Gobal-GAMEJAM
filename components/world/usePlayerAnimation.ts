@@ -1,22 +1,21 @@
-import { useEffect } from "react";
-import type { AnimationAction } from "three";
+import type { AnimationAction, AnimationMixer } from "three";
 import { useWorldStore } from "@/lib/store";
-import { ANIMATION_FADE } from "@/lib/world-config";
+import type { ClipName } from "@/lib/world-config";
+import { useClipPlayer } from "./animation/useClipPlayer";
+import { useIdleVariation } from "./animation/useIdleVariation";
+import { useMoveInput } from "./animation/useMoveInput";
 
-/** Idle, Walk or Run from the store, always crossfaded. */
+/** Idle, Walk or Run from the store, with the player's moves played over. */
 export function usePlayerAnimation(
   actions: Record<string, AnimationAction | null>,
+  mixer: AnimationMixer,
 ) {
-  const clip = useWorldStore((state) => {
+  const base = useWorldStore((state): ClipName => {
     if (!state.isMoving) return "Idle";
     return state.isRunning ? "Run" : "Walk";
   });
 
-  useEffect(() => {
-    const action = actions[clip];
-    action?.reset().fadeIn(ANIMATION_FADE).play();
-    return () => {
-      action?.fadeOut(ANIMATION_FADE);
-    };
-  }, [actions, clip]);
+  useClipPlayer({ actor: "warrior", actions, mixer, base });
+  useMoveInput();
+  useIdleVariation();
 }

@@ -1,5 +1,6 @@
 /** Things a visitor only needs to see once per browser session. */
-export type SessionFlag = "intro" | "throne" | "interactHint";
+const FLAGS = ["intro", "throne", "interactHint", "controls"] as const;
+export type SessionFlag = (typeof FLAGS)[number];
 
 const key = (flag: SessionFlag) => `arena:${flag}`;
 
@@ -23,3 +24,5 @@ export function forgetSeen(flag: SessionFlag) {
     window.sessionStorage.removeItem(key(flag));
   } catch {}
 }
+
+export const forgetAllSeen = () => FLAGS.forEach(forgetSeen);

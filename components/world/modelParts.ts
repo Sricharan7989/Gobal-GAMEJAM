@@ -8,6 +8,8 @@ import {
 } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
+import type { SceneColors } from "@/lib/scene-colors";
+import { MATERIAL_TINTS } from "@/lib/world-config";
 
 export interface ModelPart {
   /** Name of the first mesh in the part. */
@@ -48,7 +50,7 @@ const cache = new WeakMap<Object3D, ModelPart[]>();
 
 /**
  * A static model as one geometry per material, with node transforms baked in.
- * The throne arrives as 1,119 meshes; this makes it 3 draw calls.
+ * A model exported as many small meshes becomes a few draw calls.
  */
 export function modelParts(scene: Object3D): ModelPart[] {
   const cached = cache.get(scene);
@@ -86,16 +88,27 @@ export function modelParts(scene: Object3D): ModelPart[] {
   return parts;
 }
 
+export type Tints = Pick<SceneColors, "wood" | "stone" | "foliage">;
+
 /**
  * These exports are slightly metallic, which with nothing to reflect only
- * darkens them. This also lets each glow faintly in its own colours.
+ * darkens them. This also gives wood, stone and leaves the scene's colours,
+ * and lets each part glow faintly.
  */
-export function nightParts(parts: ModelPart[], selfLight: number) {
+export function nightParts(
+  parts: ModelPart[],
+  selfLight: number,
+  tints: Tints,
+) {
   return parts.map((part) => {
     if (!(part.material instanceof MeshStandardMaterial)) return part;
     const material = part.material.clone();
     material.metalness = 0;
-    if (selfLight > 0) {
+    const tint = MATERIAL_TINTS[material.name];
+    // Textured stone already carries its own colour.
+    if (tint && !material.map) material.color.set(tints[tint.color]).multiplyScalar(tint.shade);
+    // A part the model already lights, such as a gem, keeps its own glow.
+    if (selfLight > 0 && material.emissive.getHex() === 0) {
       material.emissive.copy(material.color);
       material.emissiveMap = material.map;
       material.emissiveIntensity = selfLight;

@@ -111,6 +111,21 @@
   box-shadow: 0 0 32px 0 color-mix(in srgb, var(--color-accent) 28%, transparent);
 }
 
+/* A still night sky with a low lantern glow, for the classic page. */
+@utility classic-sky {
+  background-image:
+    radial-gradient(
+      60% 55% at 50% 0%,
+      color-mix(in srgb, var(--color-accent-alt) 22%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      45% 40% at 50% 100%,
+      color-mix(in srgb, var(--color-accent) 12%, transparent),
+      transparent
+    );
+}
+
 @utility hero-pulse {
   box-shadow: 0 0 28px 4px color-mix(in srgb, var(--color-accent) 55%, transparent);
 }

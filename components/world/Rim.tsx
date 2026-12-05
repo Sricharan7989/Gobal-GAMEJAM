@@ -1,5 +1,6 @@
 import { AdditiveBlending, DoubleSide, Vector2 } from "three";
-import { COLORS, ISLAND_RADIUS, RIM } from "@/lib/world-config";
+import { COLORS, ISLAND_RADIUS, RIM, STONE_SHADE } from "@/lib/world-config";
+import { useStoneColor } from "./useStoneColor";
 
 const SEGMENTS = 96;
 const outer = ISLAND_RADIUS + RIM.width;
@@ -19,12 +20,14 @@ const GLOW = [
 ];
 
 export default function Rim() {
+  const stone = useStoneColor(STONE_SHADE.rim);
+
   return (
     <group>
       <mesh castShadow receiveShadow>
         <latheGeometry args={[profile, SEGMENTS]} />
         <meshStandardMaterial
-          color={COLORS.textLo}
+          color={stone}
           side={DoubleSide}
           flatShading
         />

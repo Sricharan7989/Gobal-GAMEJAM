@@ -1,11 +1,19 @@
-import { STONES } from "@/lib/walkway";
+import type { Avenue } from "@/lib/avenue";
+import {
+  MONUMENT_PILLARS,
+  PLATFORM_BRAZIERS,
+  SITE_BRAZIERS_PLACED,
+  STAIR_ORIGIN,
+  STATUES,
+} from "@/lib/monument";
 import {
   BANNER_ROW,
   ISLAND_RADIUS,
   SCATTER_CLEARANCE,
   SPAWN,
+  STAIR,
   STATIONS,
-  THRONE_PLATFORM,
+  STONE_SIZES,
 } from "@/lib/world-config";
 
 /** Gap from a point to an excluded area; negative is inside it. */
@@ -35,27 +43,40 @@ function stationZones(): Zone[] {
       const half = ((BANNER_ROW.count - 1) * BANNER_ROW.spacing) / 2;
       zones.push(rectangle(x, z, (half + station) * 2, station * 2));
     }
-    if (id === "throne") {
-      const { radius, stepCount, stepDepth, stepWidth } = THRONE_PLATFORM;
-      const length = radius + stepCount * stepDepth;
-      zones.push(circle(x, z, radius));
-      zones.push(rectangle(x, z + length / 2, stepWidth, length));
-    }
     return zones;
   });
 }
 
+const { parapet, scale, backZ } = STAIR;
+
+/** The stairs, and room round each fixed stone piece. */
+const monumentZones: Zone[] = [
+  rectangle(
+    STAIR_ORIGIN.x,
+    STAIR_ORIGIN.z,
+    parapet.outer * 2 * scale,
+    (parapet.frontZ - backZ) * scale,
+  ),
+  ...[
+    ...MONUMENT_PILLARS,
+    ...STATUES,
+    ...PLATFORM_BRAZIERS,
+    ...SITE_BRAZIERS_PLACED,
+  ].map(
+    ({ position: [x, , z] }) => circle(x, z, STONE_SIZES.pillar.width),
+  ),
+];
+
 const fixed: Zone[] = [
   ...stationZones(),
-  ...STONES.map(({ x, z, radius }) =>
-    circle(x, z, SCATTER_CLEARANCE.path + radius),
-  ),
+  ...monumentZones,
   circle(SPAWN[0], SPAWN[2], SCATTER_CLEARANCE.spawn),
   (x, z) => ISLAND_RADIUS - SCATTER_CLEARANCE.rim - Math.hypot(x, z),
 ];
 
-/** Every excluded area, including one round each lamp on the lantern path. */
-export const scatterZones = (lamps: { x: number; z: number }[]): Zone[] => [
+/** Every excluded area, including the avenue. */
+export const scatterZones = (avenue: Avenue): Zone[] => [
   ...fixed,
-  ...lamps.map(({ x, z }) => circle(x, z, SCATTER_CLEARANCE.station)),
+  // Walls and braziers stand just outside the road.
+  (x, z) => avenue.distanceFrom(x, z) - 1 - SCATTER_CLEARANCE.path,
 ];

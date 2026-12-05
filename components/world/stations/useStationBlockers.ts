@@ -5,7 +5,8 @@ import { bannerRow } from "../props/bannerRow";
 
 /** Footprints follow each model's sliders, so they never drift apart. */
 export function useStationBlockers(id: PropStationId) {
-  const prop = id === "prizeVault" ? "chest" : id;
+  const prop =
+    id === "prizeVault" ? "chest" : id === "lanternPath" ? "altar" : id;
   const transform = usePropTransform(prop);
 
   return useMemo(
