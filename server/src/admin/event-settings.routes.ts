@@ -15,12 +15,12 @@ export function createEventSettingsRouter(repository: EventSettingsRepository): 
 
   router.patch("/settings", requireAdmin, async (request, response, next) => {
     try {
-      const { registrationOpen, maxTeams } = request.body ?? {};
-      if (typeof registrationOpen !== "boolean" || (maxTeams !== null && (!Number.isInteger(maxTeams) || maxTeams < 1))) {
+      const { registrationOpen } = request.body ?? {};
+      if (typeof registrationOpen !== "boolean") {
         response.status(400).json({ error: "Invalid event settings" });
         return;
       }
-      response.json(await repository.update({ registrationOpen, maxTeams }));
+      response.json(await repository.update({ registrationOpen }));
     } catch (error) {
       next(error);
     }

@@ -18,22 +18,14 @@ export class PostgresRegistrationRepository implements RegistrationRepository {
     const client = await this.pool.connect();
     try {
       await client.query("BEGIN");
-      const settings = await client.query<{ registration_open: boolean; max_teams: number | null }>(
-        "SELECT registration_open, max_teams FROM event_settings WHERE id = 1 FOR UPDATE",
+      const settings = await client.query<{ registration_open: boolean }>(
+        "SELECT registration_open FROM event_settings WHERE id = 1 FOR UPDATE",
       );
       const event = settings.rows[0];
       if (!event?.registration_open) {
         const error = new Error("Registration is closed");
         (error as Error & { code?: string }).code = "REGISTRATION_CLOSED";
         throw error;
-      }
-      if (event.max_teams !== null) {
-        const count = await client.query<{ count: number }>("SELECT COUNT(*)::int AS count FROM teams WHERE status = 'registered'");
-        if ((count.rows[0]?.count ?? 0) >= event.max_teams) {
-          const error = new Error("Registration capacity reached");
-          (error as Error & { code?: string }).code = "REGISTRATION_FULL";
-          throw error;
-        }
       }
       const teamCode = createTeamCode();
       const team = await client.query<{ id: string }>(
