@@ -11,5 +11,25 @@ export function createRegistrationRouter(service: RegistrationService): Router {
       next(error);
     }
   });
+  router.get("/registrations/:teamCode", async (request, response, next) => {
+    try {
+      const team = await service.getTeam(request.params.teamCode);
+      if (!team) {
+        response.status(404).json({ error: "Team not found" });
+        return;
+      }
+      response.json(team);
+    } catch (error) {
+      next(error);
+    }
+  });
+  router.put("/registrations/:teamCode", async (request, response, next) => {
+    try {
+      const result = await service.updateTeam(request.params.teamCode, request.body);
+      response.status(result.status).json(result.ok ? { message: "Team updated" } : { error: result.error });
+    } catch (error) {
+      next(error);
+    }
+  });
   return router;
 }

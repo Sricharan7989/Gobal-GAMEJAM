@@ -22,12 +22,16 @@ export const registrationSchema = z.object({
   const participants = [registration.lead, ...registration.members];
   const collegeIds = new Set(participants.map((participant) => normalizeIdentity(participant.primaryCollegeId)));
   const phoneNumbers = new Set(participants.map((participant) => normalizePhone(participant.whatsappNumber)));
+  const emails = new Set(participants.map((participant) => normalizeIdentity(participant.email)));
 
   if (collegeIds.size !== participants.length) {
     context.addIssue({ code: "custom", path: ["members"], message: "Participant college IDs must be unique" });
   }
   if (phoneNumbers.size !== participants.length) {
     context.addIssue({ code: "custom", path: ["members"], message: "Participant WhatsApp numbers must be unique" });
+  }
+  if (emails.size !== participants.length) {
+    context.addIssue({ code: "custom", path: ["members"], message: "Participant emails must be unique" });
   }
 });
 
