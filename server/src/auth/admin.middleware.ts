@@ -1,9 +1,7 @@
 import crypto from "node:crypto";
 
-const ADMIN_TOKEN_HASH = process.env.ADMIN_TOKEN_SHA256;
-
 export function requireAdmin(request: { header(name: string): string | undefined }, response: { status(code: number): { json(body: unknown): unknown } }, next: () => void) {
-  const configuredHash = ADMIN_TOKEN_HASH?.toLowerCase();
+  const configuredHash = process.env.ADMIN_TOKEN_SHA256?.trim().toLowerCase();
   const providedToken = request.header("x-admin-token");
   if (!configuredHash || !providedToken) {
     response.status(401).json({ error: "Admin authentication required" });

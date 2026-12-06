@@ -1,7 +1,9 @@
 import { createApp } from "./app.js";
 import { createPool } from "./config/database.js";
 import { runMigrations } from "./database/migrations.js";
+import dotenv from "dotenv";
 
+dotenv.config();
 const port = Number(process.env.PORT ?? 4000);
 const pool = createPool();
 

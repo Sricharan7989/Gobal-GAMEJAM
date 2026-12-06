@@ -15,6 +15,7 @@ describe("PostgresRegistrationRepository", () => {
     const client = { query: vi.fn(), release: vi.fn() };
     client.query
       .mockResolvedValueOnce({})
+      .mockResolvedValueOnce({ rows: [{ registration_open: true }] })
       .mockResolvedValueOnce({ rows: [{ id: "team-id" }] })
       .mockResolvedValueOnce({})
       .mockResolvedValueOnce({});
