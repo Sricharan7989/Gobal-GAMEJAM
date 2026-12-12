@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
 import DevTodoBanner from "@/components/ui/DevTodoBanner";
 import { siteMeta } from "@/lib/content";
 import { COLORS, SITE_IS_PUBLIC } from "@/lib/world-config";
@@ -13,16 +12,6 @@ const tokens = Object.entries(COLORS)
   })
   .join(";");
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-display",
-  subsets: ["latin"],
-});
-
-const inter = Inter({
-  variable: "--font-body",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   ...siteMeta,
   robots: { index: SITE_IS_PUBLIC, follow: SITE_IS_PUBLIC },
@@ -34,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       // The hero's pre-paint script adds attributes here before hydration.
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} antialiased`}
+      className="antialiased"
     >
       <head>
         <style>{`:root{${tokens}}`}</style>

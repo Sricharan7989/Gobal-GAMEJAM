@@ -27,10 +27,9 @@
   --container-site: 1280px;
 }
 
-/* `reference` stops Tailwind re-declaring the variables next/font sets, which would be circular. */
-@theme inline reference {
-  --font-display: var(--font-display);
-  --font-body: var(--font-body);
+@theme inline {
+  --font-display: "Trebuchet MS", "Arial", sans-serif;
+  --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 
 @layer base {
