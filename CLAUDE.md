@@ -1,15 +1,18 @@
-# Project: Gaming Hackathon Site — 3D Arena
+# Project: Global Game Jam 2027 — Interactive Event Site
 
 ## What this is
 A gamified event site for a college gaming hackathon. Visitors control a
 low-poly warrior in a single 3D island scene and walk to stations to read
-about the event. Registration happens on the official Global Game Jam page.
+about the event. The planned registration flow saves team details here before
+sending the team lead to complete registration on the official Global Game Jam
+page.
 
 ## Division of work
 The repository contains the Next.js frontend in `app/`, `components/`, and
 `lib/`, plus static assets in `public/`.
-Registration is external; do not add a local registration API, database,
-admin panel, or registration form to this site.
+Follow `REGISTRATION_DATA_DESIGN.md` for registration fields, uniqueness rules,
+and privacy boundaries. Do not expose participant details publicly or place
+database credentials in browser code.
 
 ## Stack
 Next.js App Router, TypeScript strict, Tailwind CSS.

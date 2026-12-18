@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>Global Game Jam event mark</title>
+  <rect width="64" height="64" rx="14" fill="#07070F"/>
+  <path d="M16 18h32v8H24v12h18v8H24v8h-8V18Z" fill="#FFB547"/>
+  <path d="M42 38h6v16h-6z" fill="#7C5CFF"/>
+  <circle cx="45" cy="18" r="5" fill="#F2F2F5"/>
+</svg>

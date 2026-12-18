@@ -51,6 +51,10 @@
     background-color: var(--background-color-base);
     color: var(--text-color-hi);
     font-family: var(--font-body), sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   /* Condensed navbar height, so anchored headings are not hidden under it. */
@@ -66,6 +70,29 @@
   h5,
   h6 {
     font-family: var(--font-display), sans-serif;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (max-width: 40rem) {
+    body {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    section[id] {
+      scroll-margin-top: 3.5rem;
+    }
   }
 
   ::selection {
