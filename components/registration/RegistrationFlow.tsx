@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { ArrowRight, Check, Clipboard, ExternalLink, Plus, Trash2 } from "lucide-react";
 import { officialRegistrationUrl } from "@/lib/content";
 
@@ -152,6 +153,7 @@ export default function RegistrationFlow() {
           Continue to official GGJ registration <ExternalLink aria-hidden="true" className="size-4" />
         </a>
         <p className="mt-4 text-xs text-lo">This opens the official site in a new tab. Return here if you need to copy your team ID.</p>
+        <p className="mt-5 text-sm text-lo">Curious who else is joining? <Link href="/teams" className="font-medium text-accent underline underline-offset-4">Browse registered teams</Link>.</p>
       </section>
     );
   }
