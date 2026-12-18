@@ -16,7 +16,7 @@ export default function Timeline() {
             <h3 className="font-mono text-sm tracking-widest text-accent uppercase">
               {formatDay(day)}
             </h3>
-        <ol className="mt-6 ml-1.5 border-l-2 border-base">
+            <ol className="mt-6 ml-1.5 border-l-2 border-base">
               {items.map((item) => (
                 <li key={item.id} className="relative pb-8 pl-6 sm:pl-8 last:pb-0">
                   <span

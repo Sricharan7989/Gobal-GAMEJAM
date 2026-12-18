@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { SITE_IS_PUBLIC } from "@/lib/world-config";
+import { SITE_IS_PUBLIC } from "@/lib/site-visibility";
 
 function countTodos() {
   const source = readFileSync(join(process.cwd(), "lib", "content.ts"), "utf8");

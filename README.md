@@ -16,11 +16,16 @@ the server environment variables before accepting live registrations.
 ## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
+
+For registration locally, copy `.env.example` to `.env.local`, fill in the
+server-only Supabase URL and key plus a random admin token of at least 32
+characters, then apply the SQL migrations in [`supabase/migrations`](./supabase/migrations).
+Never use a `NEXT_PUBLIC_` prefix for private credentials.
 
 Useful checks:
 
@@ -34,7 +39,5 @@ React Three Fiber, GSAP, and Zustand.
 
 ## Deployment
 
-Deploy the Next.js application and registration service to the chosen hosting
-provider, with PostgreSQL configured for registration storage. Registration
-must remain unavailable until the server-side credentials and database are
-configured.
+See [`DEPLOYMENT.md`](./DEPLOYMENT.md) for hosting requirements, production
+environment variables, Supabase migrations, and the pre-launch content checklist.
