@@ -540,7 +540,7 @@ export const controlsCard = {
 
 export const stationLabels: Record<StationId, string> = {
   throne: "THE THRONE",
-  noticeboard: "NOTICEBOARD",
+  noticeboard: "TEAM DIRECTORY",
   banners: "THE TRACKS",
   well: "THE WELL",
   prizeVault: "PRIZE VAULT",
@@ -550,7 +550,7 @@ export const stationLabels: Record<StationId, string> = {
 
 export const stationSubtitles: Record<StationId, string> = {
   throne: "Claim your place",
-  noticeboard: "About the event",
+  noticeboard: "Browse registered teams",
   banners: "Choose your track",
   well: "Questions answered",
   prizeVault: "What you can win",
@@ -558,7 +558,7 @@ export const stationSubtitles: Record<StationId, string> = {
   avenue: "Meet the organizers",
 };
 
-export const hud = { register: "REGISTER" };
+export const hud = { register: "REGISTER", teams: "TEAMS" };
 
 export const panels = {
   close: "Close panel",
@@ -570,6 +570,7 @@ export const panels = {
     prizes: sectionHeadings.prizes.title,
     faq: sectionHeadings.faq.title,
     team: teamSection.title,
+    teams: "Registered teams",
   } satisfies Record<PanelKey, string>,
 };
 

@@ -5,7 +5,7 @@ const RUNES: Record<StationId, string> = {
   // Crown
   throne: "M3 18 L3 6 L8 11 L12 4 L16 11 L21 6 L21 18 Z",
   // Scroll with lines
-  noticeboard: "M5 3 H19 V21 H5 Z M8 8 H16 M8 12 H16 M8 16 H13",
+  noticeboard: "M16 21 V19 A4 4 0 0 0 8 19 V21 M12 11 A3 3 0 1 0 12 5 A3 3 0 0 0 12 11 M22 21 V19 A4 4 0 0 0 18 15 M18 5.1 A3 3 0 0 1 18 10.9",
   // Forked pennant
   banners: "M6 22 V2 M6 3 H20 L15 8 L20 13 H6",
   // Rings of water
