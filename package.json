@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --conditions=react-server --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types tests/registration.test.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -24,6 +25,7 @@
     "react-dom": "19.3.0",
     "react-hook-form": "^7.92.0",
     "resend": "^6.41.0",
+    "server-only": "^0.0.1",
     "three": "^0.182.0",
     "zod": "^4.6.7",
     "zustand": "^5.1.0"
