@@ -1,4 +1,5 @@
 import { Gamepad2 } from "lucide-react";
+import Link from "next/link";
 import AssetCredits from "@/components/ui/AssetCredits";
 import { event, footer } from "@/lib/content";
 import FooterLink, { footerLinkClass } from "./FooterLink";
@@ -19,6 +20,7 @@ export default function Footer() {
             <a href={`mailto:${event.contactEmail}`} className={footerLinkClass}>
               {event.contactEmail}
             </a>
+            <p><Link href="/teams" className={footerLinkClass}>Browse registered teams</Link></p>
           </div>
           <nav
             aria-label={footer.navLabel}
