@@ -23,3 +23,9 @@ The public API is `POST /api/registrations` and `GET /api/teams`. Admin-only
 routes are `GET /api/admin/registrations` and
 `GET /api/admin/registrations/{teamId}`. Both directory and admin list routes
 accept `page` and `pageSize` query parameters, with a maximum page size of 100.
+
+Organizers can use `/admin/registrations` to review teams. Enter the admin
+token in the page; it stays in page memory and is cleared on logout or when the
+page is closed. The list shows team summaries. Participant details are fetched
+only when an organizer selects a team. Use HTTPS in deployed environments and
+share the token only with organizers who need access.

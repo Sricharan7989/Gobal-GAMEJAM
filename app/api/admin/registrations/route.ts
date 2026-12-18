@@ -26,13 +26,16 @@ export async function GET(request: Request) {
     const teams = data ?? [];
     const { data: participants, error: participantError } = teams.length
       ? await database.from("registration_participants")
-          .select("id, team_id, full_name, email, college_name, is_lead, whatsapp_number")
+          .select("team_id")
           .in("team_id", teams.map((team) => team.id))
       : { data: [], error: null };
     if (participantError) throw participantError;
     const records = teams.map((team) => ({
-      ...team,
-      participants: (participants ?? []).filter((participant) => participant.team_id === team.id),
+      teamId: team.team_id,
+      teamName: team.team_name,
+      status: team.status,
+      createdAt: team.created_at,
+      participantCount: (participants ?? []).filter((participant) => participant.team_id === team.id).length,
     }));
     return NextResponse.json({ teams: records, page, pageSize, total: count ?? 0 }, {
       headers: { "Cache-Control": "no-store" },
