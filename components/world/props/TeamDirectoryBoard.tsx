@@ -1,5 +1,5 @@
 import PlacedProp from "./PlacedProp";
 
-export default function Noticeboard() {
+export default function TeamDirectoryBoard() {
   return <PlacedProp id="noticeboard" />;
 }

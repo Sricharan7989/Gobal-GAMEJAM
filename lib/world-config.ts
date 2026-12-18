@@ -93,7 +93,7 @@ export const STATIONS: Station[] = [
   {
     id: "noticeboard",
     position: [10, 0, -6],
-    panelKey: "about",
+    panelKey: "teams",
   },
   {
     id: "banners",

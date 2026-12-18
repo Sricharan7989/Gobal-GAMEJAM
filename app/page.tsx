@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Users } from "lucide-react";
 import RegisterButton from "@/components/ui/RegisterButton";
 import Experience from "@/components/world/Experience";
 import { classicPath, event, hud, world } from "@/lib/content";
@@ -17,6 +18,14 @@ export default function Home() {
       <div className="fixed right-4 bottom-4 z-50">
         <RegisterButton>{hud.register}</RegisterButton>
       </div>
+      <Link
+        href="/teams"
+        aria-label="Browse registered teams"
+        className="fixed bottom-4 left-4 z-50 inline-flex min-h-11 items-center gap-2 rounded-md border border-accent bg-raised/95 px-4 py-3 text-sm font-semibold text-hi shadow-lg backdrop-blur transition-colors hover:bg-raised hover:text-accent"
+      >
+        <Users aria-hidden="true" className="size-4 text-accent" />
+        {hud.teams}
+      </Link>
       <Experience />
     </main>
   );

@@ -4,7 +4,7 @@ import ThroneMotes from "../arrival/ThroneMotes";
 import TomeAltar from "../altar/TomeAltar";
 import Banners from "../props/Banners";
 import Avenue from "../avenue/Avenue";
-import Noticeboard from "../props/Noticeboard";
+import TeamDirectoryBoard from "../props/TeamDirectoryBoard";
 import PrizeVault from "../props/PrizeVault";
 import Throne from "../props/Throne";
 import Well from "../props/Well";
@@ -16,7 +16,7 @@ import ThroneBeam from "./ThroneBeam";
 
 const PROPS: Record<PropStationId, ReactNode> = {
   throne: <Throne />,
-  noticeboard: <Noticeboard />,
+  noticeboard: <TeamDirectoryBoard />,
   banners: <Banners />,
   well: <Well />,
   prizeVault: <PrizeVault />,

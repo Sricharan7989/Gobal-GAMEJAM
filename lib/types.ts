@@ -76,4 +76,4 @@ export interface NavLink {
 
 /** The station panels. A misspelt key is a compile error. */
 export type PanelKey =
-  "register" | "about" | "tracks" | "timeline" | "prizes" | "faq" | "team";
+  "register" | "about" | "tracks" | "timeline" | "prizes" | "faq" | "team" | "teams";
