@@ -7,9 +7,10 @@ export interface RegistrationDatabase {
           team_id: string;
           team_name: string;
           status: "submitted";
+          consent_at: string;
           created_at: string;
         };
-        Insert: { id?: string; team_id: string; team_name: string; status?: "submitted"; created_at?: string };
+        Insert: { id?: string; team_id: string; team_name: string; status?: "submitted"; consent_at?: string; created_at?: string };
         Update: Partial<{ team_name: string; status: "submitted" }>;
         Relationships: [];
       };
@@ -41,7 +42,7 @@ export interface RegistrationDatabase {
     Views: Record<string, never>;
     Functions: {
       create_team_registration: {
-        Args: { p_team_id: string; p_team_name: string; p_lead: RegistrationParticipantInput; p_members: RegistrationParticipantInput[] };
+        Args: { p_team_id: string; p_team_name: string; p_lead: RegistrationParticipantInput; p_members: RegistrationParticipantInput[]; p_consent: boolean };
         Returns: undefined;
       };
       get_public_team_directory: {

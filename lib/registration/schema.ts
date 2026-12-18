@@ -10,6 +10,7 @@ const participantSchema = z.object({
 
 export const registrationSchema = z.object({
   teamName: z.string().trim().min(2).max(120),
+  consent: z.literal(true),
   lead: participantSchema.extend({
     whatsappNumber: z.string().trim().transform((value) => value.replace(/[\s()-]/g, ""))
       .pipe(z.string().regex(/^\+?[1-9]\d{7,14}$/)),

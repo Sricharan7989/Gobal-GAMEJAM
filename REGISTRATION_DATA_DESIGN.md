@@ -34,6 +34,7 @@ sent to the official Global Game Jam site.
 | `team_name` | Required, trimmed, 2–120 characters, unique case-insensitively |
 | `created_at` | Server-generated timestamp |
 | `status` | Server-controlled state, initially `submitted` |
+| `consent_at` | Server-generated timestamp recording the lead's confirmation that teammates know their details are submitted |
 
 ### Participant
 
@@ -78,6 +79,7 @@ so simultaneous submissions cannot create duplicates.
   another team.
 - Reject a team name already in use, including case-only differences.
 - Return the generated `team_id` only after the full transaction commits.
+- Require the lead to confirm that teammates know their details are being submitted, and record the confirmation time.
 - Return generic conflict responses for duplicate team names or emails without
   disclosing the other team or participant using that value.
 - Provide a separate, privacy-safe public directory response containing only

@@ -136,7 +136,7 @@ export const footer = {
     {
       title: "Get involved",
       links: [
-        { label: "Register on Global Game Jam", href: "https://globalgamejam.org/jam-sites/2027/ggj27-sri-city-iiit" },
+        { label: "Register your team", href: "/register" },
         { label: "Email us", href: "mailto:hello@example.com" }, // TODO: confirm
         { label: "Back to top", href: "#home" },
       ],
@@ -493,9 +493,12 @@ export const nav = {
 
 export const registerLink: NavLink = {
   id: "register",
-  label: "Register on Global Game Jam",
-  href: "https://globalgamejam.org/jam-sites/2027/ggj27-sri-city-iiit",
+  label: "Register your team",
+  href: "/register",
 };
+
+export const officialRegistrationUrl =
+  "https://globalgamejam.org/jam-sites/2027/ggj27-sri-city-iiit";
 
 export const classicPath = "/classic";
 
