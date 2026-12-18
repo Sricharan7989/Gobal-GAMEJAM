@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { registerLink } from "@/lib/content";
-import Button from "./Button";
+import Button, { buttonSizes } from "./Button";
 
 interface RegisterButtonProps {
   children: ReactNode;
