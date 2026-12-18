@@ -1,4 +1,4 @@
-# Global Game Jam 2027 — Event Site
+# Global Game Jam 2027 — Sri City IIIT
 
 An interactive 3D landing and information site for the college event. The
 classic 2D experience is available at `/classic`.

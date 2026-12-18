@@ -14,7 +14,7 @@ export default function Hero() {
       <InlineScript html={heroIntroScript} />
       <HeroMotion>
         <HeroBackdrop />
-        <div className="mx-auto flex w-full max-w-site flex-1 flex-col items-center justify-center px-6 pt-20 text-center md:pb-8 md:pt-24">
+        <div className="mx-auto flex w-full max-w-site flex-1 flex-col items-center justify-center px-4 pt-16 text-center sm:px-6 sm:pt-20 md:pb-8 md:pt-24">
           <p
             data-hero="badge"
             data-reveal
@@ -40,7 +40,7 @@ export default function Hero() {
                 <h1
                   data-hero="headline"
                   data-reveal
-                  className="max-w-5xl text-[clamp(2.25rem,1rem+6vw,6rem)] leading-[1.05] font-bold tracking-tight text-balance"
+                  className="max-w-5xl text-[clamp(2rem,8vw,6rem)] leading-[1.05] font-bold tracking-tight text-balance"
                 >
                   {hero.headline}
                 </h1>
@@ -48,14 +48,14 @@ export default function Hero() {
             </div>
           </div>
 
-          <p data-hero="tagline" data-reveal className="mt-6 max-w-2xl text-lg text-lo">
+          <p data-hero="tagline" data-reveal className="mt-5 max-w-2xl text-base text-lo sm:mt-6 sm:text-lg">
             {hero.subheadline}
           </p>
-          <p data-hero="meta" data-reveal className="mt-2 text-sm text-lo">
+          <p data-hero="meta" data-reveal className="mt-2 max-w-full text-xs text-lo sm:text-sm">
             {event.dates} · {event.city}
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-7 flex w-full max-w-md flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row">
             {/* No glow behind the closed state. */}
             <div
               data-hero="button"

@@ -12,7 +12,7 @@ import type {
 import type { StationId } from "./world-config";
 
 export const event = {
-  name: "PixelForge 2027", // TODO: confirm
+  name: "Global Game Jam 2027",
   college: "Your College of Engineering", // TODO: confirm
   city: "Hyderabad", // TODO: confirm
   dates: "30–31 January 2027", // TODO: confirm
@@ -24,7 +24,7 @@ export const hero = {
   eyebrow: "30-hour gaming hackathon", // TODO: confirm
   headline: "Build the game you wish existed.",
   subheadline: "Two days, one campus, playable games by student teams.",
-  primaryCta: "Register your team",
+  primaryCta: "Start your registration",
   secondaryCta: "Explore tracks",
   scrollCue: "Scroll",
   statLabels: {
@@ -39,7 +39,7 @@ export const about: AboutBlock & { eyebrow: string; imageLabel: string } = {
   eyebrow: "The event",
   heading: "About the hackathon", // TODO: confirm
   paragraphs: [
-    "PixelForge is a student-run hackathon for people who love making and breaking games. Bring a team, pick a track and ship something playable before the clock runs out.", // TODO: confirm
+    "Global Game Jam brings people together to make games, share ideas, and turn creative sparks into playable experiences. Gather your team, choose a track, and build something memorable.",
     "Mentors from studios and the developer community are on the floor throughout, so first-timers are as welcome as seasoned jammers.", // TODO: confirm
   ],
   bullets: [
@@ -115,7 +115,7 @@ export const footer = {
   navLabel: "Footer",
   socialLabel: "Social media",
   note: "Made by students, for students.",
-  copyright: "© 2027 PixelForge. All rights reserved.", // TODO: confirm
+  copyright: "© 2027 Global Game Jam. All rights reserved.",
   columns: [
     {
       title: "Explore",
@@ -578,8 +578,8 @@ export const registerPanel = {
 };
 
 export const siteMeta = {
-  title: "Gaming Hackathon", // TODO: confirm
-  description: "A college gaming hackathon.", // TODO: confirm
+  title: "Global Game Jam 2027",
+  description: "Join Global Game Jam 2027 at Sri City IIIT. Explore the event, meet fellow jammers, and make a game together.",
 };
 
 interface CreditLink {

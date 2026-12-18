@@ -7,18 +7,18 @@ import StatTiles from "./StatTiles";
 
 export default function Hero() {
   return (
-    <section id="home" className="classic-sky py-16 text-center md:py-28">
+    <section id="home" className="classic-sky py-12 text-center sm:py-16 md:py-28">
       <div className="mx-auto flex max-w-site flex-col items-center px-4 sm:px-6">
-        <p className="rounded-lg border border-base bg-raised px-4 py-2 font-mono text-xs tracking-widest text-accent uppercase">
+        <p className="max-w-full rounded-lg border border-base bg-raised px-3 py-2 font-mono text-[0.65rem] tracking-[0.16em] text-accent uppercase sm:px-4 sm:text-xs sm:tracking-widest">
           {hero.eyebrow}
         </p>
-        <h1 className="mt-6 text-[clamp(2.5rem,1rem+7vw,6rem)] leading-[1.05] font-bold tracking-tight text-balance">
+        <h1 className="mt-5 max-w-5xl text-[clamp(2.25rem,10vw,6rem)] leading-[1.05] font-bold tracking-tight text-balance sm:mt-6">
           {event.name}
         </h1>
-        <p className="mt-5 max-w-2xl text-lg text-balance md:text-2xl">
+        <p className="mt-4 max-w-2xl text-base text-balance sm:mt-5 sm:text-lg md:text-2xl">
           {hero.headline}
         </p>
-        <p className="mt-3 text-sm text-lo md:text-base">
+        <p className="mt-3 max-w-2xl text-xs text-lo sm:text-sm md:text-base">
           {event.dates} · {event.venue}, {event.city}
         </p>
 

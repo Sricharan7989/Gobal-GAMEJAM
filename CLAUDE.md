@@ -1,4 +1,4 @@
-# Project: Gaming Hackathon Site — 3D Arena
+# Project: Global Game Jam 2027 — Interactive Event Site
 
 ## What this is
 A gamified event site for a college gaming hackathon. Visitors control a
