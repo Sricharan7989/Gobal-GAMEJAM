@@ -20,10 +20,18 @@ export async function GET(request: Request, context: { params: Promise<{ teamId:
     if (!data) return NextResponse.json({ error: "Registration not found." }, { status: 404 });
     const { data: participants, error: participantError } = await database
       .from("registration_participants")
-      .select("id, team_id, full_name, email, college_name, is_lead, whatsapp_number")
+      .select("full_name, email, college_name, is_lead, whatsapp_number")
       .eq("team_id", data.id);
     if (participantError) throw participantError;
-    return NextResponse.json({ team: { ...data, participants: participants ?? [] } }, {
+    return NextResponse.json({
+      team: {
+        teamId: data.team_id,
+        teamName: data.team_name,
+        status: data.status,
+        createdAt: data.created_at,
+        participants: participants ?? [],
+      },
+    }, {
       headers: { "Cache-Control": "no-store" },
     });
   } catch (error) {
