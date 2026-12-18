@@ -1,9 +1,10 @@
 # Registration database setup
 
-Apply `migrations/202612190001_registration.sql` to the Supabase project using
-its SQL editor before enabling registration. The migration creates private team
-and participant tables, uniqueness constraints, row-level security, and the
-transactional team creation function used by the app.
+Apply the SQL files in `migrations/` order to the Supabase project using its SQL
+editor before enabling registration. They create private team and participant
+tables, uniqueness constraints, row-level security, and the transactional team
+creation function used by the app. The second migration requires the lead's
+teammate-notification confirmation and stores its timestamp.
 
 Configure these variables in the server environment. Keep them out of browser
 bundles and source control.

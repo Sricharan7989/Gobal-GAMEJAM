@@ -30,6 +30,7 @@ export async function POST(request: Request) {
       p_team_name: input.teamName,
       p_lead: input.lead,
       p_members: input.members,
+      p_consent: input.consent,
     });
 
     if (error?.code === "23505") {
