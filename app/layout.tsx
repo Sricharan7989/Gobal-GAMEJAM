@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import DevTodoBanner from "@/components/ui/DevTodoBanner";
 import { siteMeta } from "@/lib/content";
-import { COLORS, SITE_IS_PUBLIC } from "@/lib/world-config";
+import { COLORS } from "@/lib/world-config";
+import { SITE_IS_PUBLIC } from "@/lib/site-visibility";
 import "./globals.css";
 
 // Turns COLORS.textHi into --token-text-hi, which globals.css builds on.

@@ -41,8 +41,8 @@ export default function Nav() {
         </a>
         <Links className="hidden gap-1 lg:flex" />
         {/* The longer closed label shrinks on phones so the event name fits. */}
-        <div className="shrink-0 leading-tight uppercase max-sm:*:px-3 max-sm:*:data-[registration=closed]:w-28 max-sm:*:data-[registration=closed]:px-1 max-sm:*:data-[registration=closed]:text-[0.6875rem] lg:ml-4">
-          <RegisterButton>{registerLink.label}</RegisterButton>
+        <div className="max-[380px]:hidden shrink-0 leading-tight uppercase lg:ml-4">
+          <RegisterButton size="md">{registerLink.label}</RegisterButton>
         </div>
         <MenuDisclosure className="lg:hidden">
           <summary
@@ -58,7 +58,7 @@ export default function Nav() {
         {/* Top right, mirroring the island's "Skip to classic site". */}
         <ArenaLink
           aria-label={classicCopy.enterArena}
-          className="flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-md border border-base text-sm font-medium whitespace-nowrap text-lo transition-colors hover:border-accent hover:text-hi sm:px-3"
+          className="flex h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-md border border-base text-sm font-medium whitespace-nowrap text-lo transition-colors hover:border-accent hover:text-hi max-sm:px-2 sm:px-3"
         >
           <Swords aria-hidden="true" className="size-4 text-accent" />
           <span className="hidden sm:inline xl:hidden">

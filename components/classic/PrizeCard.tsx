@@ -21,7 +21,7 @@ export default function PrizeCard(props: { prize: Prize; index: number }) {
       />
       <h3 className="mt-4 text-lg font-medium text-lo">{prize.rank}</h3>
       <p
-        className={`mt-2 font-display font-bold tabular-nums ${prize.highlight ? "text-5xl text-accent md:text-4xl lg:text-5xl" : "text-3xl"}`}
+        className={`mt-2 font-display font-bold tabular-nums ${prize.highlight ? "text-4xl text-accent sm:text-5xl md:text-4xl lg:text-5xl" : "text-2xl sm:text-3xl"}`}
       >
         {formatRupees(prize.amount)}
       </p>

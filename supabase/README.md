@@ -12,7 +12,7 @@ bundles and source control.
 ```text
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=your-server-only-service-role-key
-REGISTRATION_ADMIN_TOKEN=long-random-admin-secret
+REGISTRATION_ADMIN_TOKEN=at-least-32-random-characters
 ```
 
 The app uses the service-role key only in server-only modules. The admin API
@@ -23,6 +23,10 @@ The public API is `POST /api/registrations` and `GET /api/teams`. Admin-only
 routes are `GET /api/admin/registrations` and
 `GET /api/admin/registrations/{teamId}`. Both directory and admin list routes
 accept `page` and `pageSize` query parameters, with a maximum page size of 100.
+
+`SUPABASE_URL` must be the project root, such as `https://project-ref.supabase.co`,
+without `/rest/v1` or another path. Admin tokens shorter than 32 characters are
+rejected.
 
 Organizers can use `/admin/registrations` to review teams. Enter the admin
 token in the page; it stays in page memory and is cleared on logout or when the

@@ -36,7 +36,7 @@ export default function TeamCard({ member }: { member: TeamMember }) {
           {initials(name)}
         </span>
       )}
-      <h3 className="mt-4 font-display text-lg font-semibold">{name}</h3>
+      <h3 className="mt-4 break-words font-display text-lg font-semibold">{name}</h3>
       <p className="mt-1 text-sm text-lo">{role}</p>
       <ul className="mt-3 flex gap-2">
         {socials.map((social) => {
