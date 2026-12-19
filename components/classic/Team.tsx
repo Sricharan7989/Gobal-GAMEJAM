@@ -14,6 +14,7 @@ export default function Team() {
           </li>
         ))}
       </ul>
+      {!team.length && <p className="max-w-2xl text-lo">IOTA is the student-driven projects club at IIIT Sri City, bringing this Global Game Jam gathering to campus.</p>}
     </Section>
   );
 }

@@ -6,6 +6,7 @@ import { formatRupees } from "@/lib/format";
 export default function PrizesPanel() {
   return (
     <>
+      {!prizes.length && <p className="text-center text-lo">Prize categories and awards will be announced by the organizers.</p>}
       <ol className="grid gap-3 sm:grid-cols-3">
         {prizes.map((prize) => (
           <li key={prize.rank} className="flex">
@@ -33,9 +34,9 @@ export default function PrizesPanel() {
         ))}
       </ol>
 
-      <h3 className="mt-8 text-center font-mono text-sm tracking-widest text-lo uppercase">
+      {specialPrizes.length > 0 && <h3 className="mt-8 text-center font-mono text-sm tracking-widest text-lo uppercase">
         {specialPrizesLabel}
-      </h3>
+      </h3>}
       <ul className="mt-3 grid gap-3 sm:grid-cols-3">
         {specialPrizes.map((prize) => (
           <li

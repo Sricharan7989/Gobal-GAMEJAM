@@ -1,5 +1,5 @@
 import SectionHeading from "@/components/ui/SectionHeading";
-import { sectionHeadings, sponsorTierLabels, sponsors } from "@/lib/content";
+import { event, sectionHeadings, sponsorTierLabels, sponsors } from "@/lib/content";
 import type { Sponsor } from "@/lib/types";
 import { SponsorsSection } from "./AnimatedSections";
 import SponsorLink from "./SponsorLink";
@@ -26,6 +26,7 @@ export default function Sponsors() {
       <div className="mx-auto max-w-site px-6">
         <SectionHeading {...sectionHeadings.sponsors} align="center" />
 
+        {!sponsors.length ? <p className="mx-auto mt-8 max-w-2xl text-center text-lo">Sponsor and partner details will be announced here. To discuss supporting the event, email <a className="text-accent underline" href={`mailto:${event.contactEmail}`}>{event.contactEmail}</a>.</p> : <>
         <div data-tier className="mt-10">
           <TierLabel>{sponsorTierLabels.title}</TierLabel>
           {titleSponsors.map((sponsor) => (
@@ -53,7 +54,7 @@ export default function Sponsors() {
         <div data-tier className="mt-10">
           <TierLabel>{sponsorTierLabels.partner}</TierLabel>
           <SponsorMarquee sponsors={partners} />
-        </div>
+        </div></>}
       </div>
     </SponsorsSection>
   );

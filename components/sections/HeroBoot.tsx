@@ -5,8 +5,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { BOOT_KEY } from "@/lib/animations/heroIntroScript";
 import { isMobileScreen, motionTime } from "@/lib/animations/media";
-import { boot, prizePool, tracks } from "@/lib/content";
-import { formatCount } from "@/lib/format";
+import { boot, event, tracks } from "@/lib/content";
 
 gsap.registerPlugin(useGSAP);
 
@@ -107,7 +106,7 @@ export default function HeroBoot({ onDone }: { onDone: () => void }) {
         <p data-boot-line>{boot.init}</p>
         <p data-boot-line>{row(boot.tracks, String(tracks.length))}</p>
         <p data-boot-line>
-          {row(boot.prizePool, formatCount(prizePool, boot.currency))}
+          {row(boot.location, event.city)}
         </p>
         <p data-boot-line ref={slots}>
           {row(boot.slots, boot.pending)}

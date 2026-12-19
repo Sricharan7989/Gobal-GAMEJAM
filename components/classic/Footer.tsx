@@ -46,7 +46,7 @@ export default function Footer() {
             <p>{footer.copyright}</p>
             <AssetCredits />
           </div>
-          <Socials />
+          {footer.socials.length > 0 && <Socials />}
         </div>
       </div>
     </footer>
