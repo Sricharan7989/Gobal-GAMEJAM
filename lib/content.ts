@@ -63,12 +63,12 @@ export const sectionHeadings = {
   prizes: {
     eyebrow: "Rewards",
     title: "Prizes",
-    subtitle: "Prize details will be announced when confirmed.",
+    subtitle: "Current prize details are placeholders and will be updated when awards are confirmed.",
   },
   sponsors: {
     eyebrow: "Partnerships",
     title: "Sponsors",
-    subtitle: "Sponsor and partner announcements will be shared here.",
+    subtitle: "Sponsor names and logos are placeholders until partner details are confirmed.",
   },
   faq: {
     eyebrow: "Good to know",
@@ -142,7 +142,12 @@ export const footer = {
       ],
     },
   ],
-  socials: [],
+  socials: [
+    { id: "instagram", label: "Instagram", href: "https://instagram.com" },
+    { id: "discord", label: "Discord", href: "https://discord.com" },
+    { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" },
+    { id: "github", label: "GitHub", href: "https://github.com" },
+  ],
 };
 
 export const tracks: Track[] = [
@@ -208,12 +213,98 @@ export const timeline: TimelineItem[] = [
   },
 ];
 
-export const prizes: Prize[] = [];
+export const prizes: Prize[] = [
+  {
+    rank: "1st Place",
+    amount: 75000,
+    perks: ["Winner's trophy", "Internship interviews", "Sponsor goodie kits"],
+    highlight: true,
+  },
+  {
+    rank: "2nd Place",
+    amount: 45000,
+    perks: ["Runner-up trophy", "Sponsor goodie kits"],
+    highlight: false,
+  },
+  {
+    rank: "3rd Place",
+    amount: 25000,
+    perks: ["Certificate of merit", "Sponsor goodie kits"],
+    highlight: false,
+  },
+];
 
-export const specialPrizes: Prize[] = [];
+export const specialPrizes: Prize[] = [
+  {
+    rank: "Best Game Art",
+    amount: 10000,
+    perks: ["Certificate"],
+    highlight: false,
+  },
+  {
+    rank: "Best First-Year Team",
+    amount: 10000,
+    perks: ["Certificate", "Mentorship session"],
+    highlight: false,
+  },
+  {
+    rank: "Players' Choice",
+    amount: 10000,
+    perks: ["Certificate"],
+    highlight: false,
+  },
+];
 
-export const sponsors: Sponsor[] = [];
-
+export const sponsors: Sponsor[] = [
+  {
+    name: "Title Sponsor",
+    logo: "/sponsors/title.svg",
+    tier: "title",
+    url: "https://example.com",
+  },
+  {
+    name: "Gold Sponsor One",
+    logo: "/sponsors/gold-1.svg",
+    tier: "gold",
+    url: "https://example.com",
+  },
+  {
+    name: "Gold Sponsor Two",
+    logo: "/sponsors/gold-2.svg",
+    tier: "gold",
+    url: "https://example.com",
+  },
+  {
+    name: "Silver Sponsor One",
+    logo: "/sponsors/silver-1.svg",
+    tier: "silver",
+    url: "https://example.com",
+  },
+  {
+    name: "Silver Sponsor Two",
+    logo: "/sponsors/silver-2.svg",
+    tier: "silver",
+    url: "https://example.com",
+  },
+  {
+    name: "Community Partner",
+    logo: "/sponsors/partner-community.svg",
+    tier: "partner",
+    url: "https://example.com",
+  },
+  {
+    name: "Media Partner",
+    logo: "/sponsors/partner-media.svg",
+    tier: "partner",
+    url: "https://example.com",
+  },
+  {
+    name: "Food Partner",
+    logo: "/sponsors/partner-food.svg",
+    tier: "partner",
+    url: "https://example.com",
+  },
+];
 export const faqs: FaqItem[] = [
   {
     id: "solo",
@@ -240,17 +331,59 @@ export const faqs: FaqItem[] = [
   },
 ];
 
-// Most senior first: the first entry's soldier stands nearest the throne.
-// Add or remove an entry and the honour guard in the avenue follows.
-export const team: TeamMember[] = [];
+// The first two team members stand nearest the throne; every entry also gets a 3D crest.
+export const team: TeamMember[] = [
+  {
+    id: "krish",
+    name: "Krish",
+    role: "Website & Digital Experience Lead",
+    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
+  },
+  {
+    id: "sricharan",
+    name: "Sricharan",
+    role: "Web Systems & AI/ML Lead",
+    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
+  },
+  {
+    id: "faculty-mentor",
+    name: "Dr. Himangshu Sarma",
+    role: "Faculty Mentor",
+    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
+  },
+  {
+    id: "club-lead",
+    name: "Siddharth K",
+    role: "Club Lead",
+    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
+  },
+  {
+    id: "club-co-lead",
+    name: "Jyothikiran",
+    role: "Club Co-Lead",
+    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
+  },
+  {
+    id: "sponsorship-lead",
+    name: "Sahasra",
+    role: "Sponsorship Lead",
+    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
+  },
+  {
+    id: "sponsorship-co-lead",
+    name: "Satyanarayanan",
+    role: "Sponsorship Co-Lead",
+    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
+  },
+];
 
 export const teamSection = {
-  eyebrow: "Organizing club",
-  title: "Hosted by IOTA",
-  subtitle: "Organized by IOTA, the student projects club at IIIT Sri City.",
+  eyebrow: "The event team",
+  title: "Meet the organizers",
+  subtitle: "The people bringing Global Game Jam to IIIT Sri City.",
   /** {name} is replaced with the member's name. */
   photoAlt: "Photo of {name}",
-  fullCouncil: "About IOTA",
+  fullCouncil: "Event team",
 };
 
 export const navLinks: NavLink[] = [
