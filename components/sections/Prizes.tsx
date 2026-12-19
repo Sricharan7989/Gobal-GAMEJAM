@@ -31,6 +31,7 @@ export default function Prizes() {
     <PrizesSection id="prizes" className="py-section lg:py-section-lg">
       <div className="mx-auto max-w-site px-6">
         <SectionHeading {...sectionHeadings.prizes} align="center" />
+        {!prizes.length && <p className="mx-auto mt-8 max-w-2xl text-center text-lo">Prize categories and awards will be announced by the organizers. Contact <a className="text-accent underline" href="mailto:iota@iiits.in">IOTA</a> with event questions.</p>}
 
         <ol
           data-podium
@@ -74,9 +75,9 @@ export default function Prizes() {
           ))}
         </ol>
 
-        <h3 className="mt-12 text-center font-mono text-sm uppercase tracking-widest text-lo">
+        {specialPrizes.length > 0 && <h3 className="mt-12 text-center font-mono text-sm uppercase tracking-widest text-lo">
           {specialPrizesLabel}
-        </h3>
+        </h3>}
         <ul
           data-count-group
           className="mx-auto mt-4 grid max-w-5xl gap-3 sm:grid-cols-3"

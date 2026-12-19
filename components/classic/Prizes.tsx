@@ -11,15 +11,16 @@ import Section from "./Section";
 export default function Prizes() {
   return (
     <Section id="prizes" {...sectionHeadings.prizes}>
+      {!prizes.length && <p className="text-lo">Prize categories and awards will be announced by the organizers. Contact <a className="text-accent underline" href="mailto:iota@iiits.in">IOTA</a> with event questions.</p>}
       <ol className="grid gap-4 md:grid-cols-3 md:items-end">
         {prizes.map((prize, index) => (
           <PrizeCard key={prize.rank} prize={prize} index={index} />
         ))}
       </ol>
 
-      <h3 className="mt-12 font-mono text-sm tracking-widest text-lo uppercase">
+      {specialPrizes.length > 0 && <h3 className="mt-12 font-mono text-sm tracking-widest text-lo uppercase">
         {specialPrizesLabel}
-      </h3>
+      </h3>}
       <ul className="mt-4 grid gap-3 sm:grid-cols-3">
         {specialPrizes.map((prize) => (
           <li

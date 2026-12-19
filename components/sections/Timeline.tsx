@@ -41,9 +41,7 @@ export default function Timeline() {
                       className="absolute top-0.5 left-0 size-3.5 rounded-full border-2 border-accent bg-base"
                     />
                     <div data-timeline-text>
-                      <time className="block font-mono text-sm text-lo">
-                        {item.time}
-                      </time>
+                      {item.time && <time className="block font-mono text-sm text-lo">{item.time}</time>}
                       <h4 className="mt-1 text-xl font-bold">{item.title}</h4>
                       <p className="mt-1 text-lo">{item.description}</p>
                     </div>
