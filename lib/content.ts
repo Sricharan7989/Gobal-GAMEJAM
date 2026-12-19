@@ -331,20 +331,8 @@ export const faqs: FaqItem[] = [
   },
 ];
 
-// The first two team members stand nearest the throne; every entry also gets a 3D crest.
+// The roster is ordered by role seniority; its first member stands nearest the throne.
 export const team: TeamMember[] = [
-  {
-    id: "krish",
-    name: "Krish",
-    role: "Website & Digital Experience Lead",
-    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
-  },
-  {
-    id: "sricharan",
-    name: "Sricharan",
-    role: "Web Systems & AI/ML Lead",
-    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
-  },
   {
     id: "faculty-mentor",
     name: "Dr. Himangshu Sarma",
@@ -373,6 +361,18 @@ export const team: TeamMember[] = [
     id: "sponsorship-co-lead",
     name: "Satyanarayanan",
     role: "Sponsorship Co-Lead",
+    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
+  },
+  {
+    id: "krish",
+    name: "Krish",
+    role: "Website & Digital Experience Lead",
+    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
+  },
+  {
+    id: "sricharan",
+    name: "Sricharan",
+    role: "Web Systems & AI/ML Lead",
     socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
   },
 ];
