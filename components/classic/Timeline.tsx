@@ -23,9 +23,7 @@ export default function Timeline() {
                     aria-hidden="true"
                     className="absolute top-0.5 -left-2 size-3.5 rounded-full border-2 border-accent bg-base"
                   />
-                  <time className="block font-mono text-sm text-lo">
-                    {item.time}
-                  </time>
+                  {item.time && <time className="block font-mono text-sm text-lo">{item.time}</time>}
                   <h4 className="mt-1 text-lg font-bold sm:text-xl">{item.title}</h4>
                   <p className="mt-1 text-lo">{item.description}</p>
                 </li>

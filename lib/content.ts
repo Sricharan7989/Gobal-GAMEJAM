@@ -13,63 +13,62 @@ import type { StationId } from "./world-config";
 
 export const event = {
   name: "Global Game Jam 2027",
-  college: "Your College of Engineering", 
-  city: "Hyderabad", 
-  dates: "30–31 January 2027", 
-  venue: "Main Auditorium and CS Block Labs", 
-  contactEmail: "hello@example.com", 
+  college: "Indian Institute of Information Technology, Sri City",
+  city: "Sri City, Andhra Pradesh",
+  dates: "Workshop: 22 January / Main jam: 29-31 January 2027",
+  venue: "IIIT Sri City",
+  contactEmail: "iota@iiits.in",
 };
 
 export const hero = {
-  eyebrow: "30-hour gaming hackathon", 
-  headline: "Build the game you wish existed.",
-  subheadline: "Two days, one campus, playable games by student teams.",
+  eyebrow: "48-hour game jam / 29-31 January 2027",
+  headline: "Make a game. Find your people. Play together.",
+  subheadline: "A Global Game Jam gathering hosted by IIIT Sri City, with a workshop on 22 January.",
   primaryCta: "Start your registration",
-  secondaryCta: "Explore tracks",
+  secondaryCta: "Explore areas",
   scrollCue: "Scroll",
   statLabels: {
-    prizePool: "Prize pool",
-    duration: "Of hacking",
+    location: "Location",
+    workshopDate: "Workshop date",
   },
-  durationHours: 30, 
-  durationSuffix: " hrs",
+  workshopDate: "22 Jan 2027",
 };
 
 export const about: AboutBlock & { eyebrow: string; imageLabel: string } = {
   eyebrow: "The event",
-  heading: "About the hackathon", 
+  heading: "A jam built around making and sharing",
   paragraphs: [
-    "Global Game Jam brings people together to make games, share ideas, and turn creative sparks into playable experiences. Gather your team, choose a track, and build something memorable.",
-    "Mentors from studios and the developer community are on the floor throughout, so first-timers are as welcome as seasoned jammers.", 
+    "Global Game Jam is a worldwide game-making event where people come together to turn a shared creative prompt into playable experiences. The Sri City jam welcomes participants from different colleges and backgrounds.",
+    "The event is hosted by IOTA, the student-driven projects club at the Indian Institute of Information Technology, Sri City. IIIT Sri City is an Institute of National Importance in Andhra Pradesh, near Chennai. IOTA explores game development, data science, machine learning, blockchain and Web3, and cybersecurity.",
   ],
   bullets: [
-    "Mentors on the floor from start to finish", 
-    "Meals, snacks and a place to rest included", 
-    "Open to every branch, year and skill level", 
+    "Pre-event workshop: 22 January 2027",
+    "Main Global Game Jam: 29-31 January 2027",
+    "Intercollege teams of 1-4 participants, including solo jammers",
   ],
-  imageLabel: "Event photo",
+  imageLabel: "Event photos will be shared closer to the jam",
 };
 
 export const sectionHeadings = {
   tracks: {
-    eyebrow: "Choose your path",
-    title: "Tracks",
-    subtitle: "Pick one lane and go deep.",
+    eyebrow: "IOTA's project domains",
+    title: "Areas to explore",
+    subtitle: "These are interests of the host club, not required jam tracks. Bring any idea that fits the Global Game Jam prompt.",
   },
   timeline: {
     eyebrow: "Schedule",
     title: "Timeline",
-    subtitle: "Two days, start to finish.",
+    subtitle: "Workshop and main jam dates are confirmed; session timings will be announced.",
   },
   prizes: {
     eyebrow: "Rewards",
     title: "Prizes",
-    subtitle: "Cash, goodies and bragging rights.",
+    subtitle: "Current prize details are placeholders and will be updated when awards are confirmed.",
   },
   sponsors: {
-    eyebrow: "Backed by",
+    eyebrow: "Partnerships",
     title: "Sponsors",
-    subtitle: "The people making it happen.",
+    subtitle: "Sponsor names and logos are placeholders until partner details are confirmed.",
   },
   faq: {
     eyebrow: "Good to know",
@@ -78,18 +77,19 @@ export const sectionHeadings = {
   },
 };
 
-export const trackCardCta = "Learn more";
+export const trackCardCta = "IOTA area of interest";
 
 export const dayLabels = [
-  "Day 1 · Saturday, 30 January", 
-  "Day 2 · Sunday, 31 January", 
+  "Pre-event workshop / 22 January 2027",
+  "Main jam begins / 29 January 2027",
+  "Main jam / 30-31 January 2027",
 ];
 
 export const boot = {
   label: "Loading",
   init: "> initializing arena...",
   tracks: "> tracks loaded",
-  prizePool: "> prize pool",
+  location: "> location",
   slots: "> slots remaining",
   currency: "Rs ",
   pending: "--",
@@ -107,21 +107,21 @@ export const sponsorTierLabels = {
 
 export const cta = {
   title: "Ready to press start?",
-  description: "Spots are limited. Lock in your team before they fill up.",
+  description: "Save your team details here, then complete registration on the official Global Game Jam site.",
   button: "Register now",
 };
 
 export const footer = {
   navLabel: "Footer",
   socialLabel: "Social media",
-  note: "Made by students, for students.",
+  note: "Hosted by IOTA at IIIT Sri City.",
   copyright: "© 2027 Global Game Jam. All rights reserved.",
   columns: [
     {
       title: "Explore",
       links: [
         { label: "About", href: "#about" },
-        { label: "Tracks", href: "#tracks" },
+        { label: "Explore areas", href: "#tracks" },
         { label: "Timeline", href: "#timeline" },
       ],
     },
@@ -137,16 +137,16 @@ export const footer = {
       title: "Get involved",
       links: [
         { label: "Register your team", href: "/register" },
-        { label: "Email us", href: "mailto:hello@example.com" }, 
+        { label: "Email us", href: "mailto:iota@iiits.in" },
         { label: "Back to top", href: "#home" },
       ],
     },
   ],
   socials: [
-    { id: "instagram", label: "Instagram", href: "https://instagram.com" },
-    { id: "discord", label: "Discord", href: "https://discord.com" },
-    { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" },
-    { id: "github", label: "GitHub", href: "https://github.com" },
+    { id: "instagram", label: "Instagram", href: "https://www.instagram.com/iota_iiits/" },
+    { id: "discord", label: "Discord", href: "https://discord.gg/vxtKyV6rn" },
+    { id: "linkedin", label: "LinkedIn", href: "https://in.linkedin.com/company/iota-iiits" },
+    { id: "github", label: "GitHub", href: "https://github.com/Project-Club-IIITS" },
   ],
 };
 
@@ -154,36 +154,36 @@ export const tracks: Track[] = [
   {
     id: "game-dev",
     title: "Game Dev",
-    tagline: "Make it fun in 30 hours.", 
+    tagline: "Design playful experiences.",
     description:
-      "Build an original game in any engine or from scratch. Tight mechanics and a playable loop matter more than scope.",
+      "IOTA explores game development and the craft of making interactive experiences.",
     icon: "Gamepad2",
     accent: "accent",
   },
   {
-    id: "ai-in-games",
-    title: "AI in Games",
-    tagline: "Smarter worlds, smarter foes.", 
+    id: "data-ml",
+    title: "Data science & machine learning",
+    tagline: "Explore patterns and intelligent systems.",
     description:
-      "Use AI to drive NPC behaviour, procedural content, adaptive difficulty or new kinds of play.",
+      "Data science and machine learning are among IOTA's areas of interest and project work.",
     icon: "Bot",
     accent: "accent",
   },
   {
-    id: "web3-gaming",
-    title: "Web3 Gaming",
-    tagline: "Players own the loot.", 
+    id: "blockchain-web3",
+    title: "Blockchain & Web3",
+    tagline: "Explore decentralized technologies.",
     description:
-      "Experiment with on-chain assets, player-owned economies or decentralised multiplayer. Testnets only.",
+      "Blockchain and Web3 are part of the club's broader technology interests.",
     icon: "Blocks",
     accent: "accent",
   },
   {
-    id: "open-innovation",
-    title: "Open Innovation",
-    tagline: "Break the genre.", 
+    id: "cybersecurity",
+    title: "Cybersecurity",
+    tagline: "Think about safer digital worlds.",
     description:
-      "Anything play-related: accessibility tools, serious games, hardware controllers or ideas that fit nowhere else.",
+      "Cybersecurity is another area explored by the IOTA projects community.",
     icon: "Lightbulb",
     accent: "accent",
   },
@@ -191,287 +191,271 @@ export const tracks: Track[] = [
 
 export const timeline: TimelineItem[] = [
   {
-    id: "check-in",
+    id: "workshop",
     day: 1,
-    time: "09:00", 
-    title: "Check-in and breakfast",
-    description: "Collect your ID card and kit, then find your team's desk.",
+    time: "",
+    title: "Pre-event workshop",
+    description: "Join us at IIIT Sri City on 22 January. Session details will be announced.",
   },
   {
-    id: "opening",
-    day: 1,
-    time: "10:30", 
-    title: "Opening ceremony",
-    description: "Rules, tracks, judging criteria and sponsor introductions.",
-  },
-  {
-    id: "hacking",
-    day: 1,
-    time: "11:00", 
-    title: "Hacking begins",
-    description: "The clock starts. Commit early, commit often.",
-  },
-  {
-    id: "mentor-round",
-    day: 1,
-    time: "18:00", 
-    title: "Mentor round",
-    description: "Mentors visit each team to review scope and unblock you.",
-  },
-  {
-    id: "midnight-games",
+    id: "jam-opening",
     day: 2,
-    time: "00:00", 
-    title: "Midnight mini-games",
-    description: "Optional tournament and snacks to keep the energy up.",
+    time: "",
+    title: "Main jam opens",
+    description: "The main Global Game Jam runs from 29 to 31 January at IIIT Sri City. Exact session timings will follow.",
   },
   {
-    id: "code-freeze",
-    day: 2,
-    time: "17:00", 
-    title: "Code freeze and submission",
-    description: "Upload your build, repository link and a short demo video.",
-  },
-  {
-    id: "demos",
-    day: 2,
-    time: "18:00", 
-    title: "Demos and judging",
-    description: "Every team gets a short slot to demo a live, playable build.",
-  },
-  {
-    id: "awards",
-    day: 2,
-    time: "21:00", 
-    title: "Awards and closing",
-    description: "Winners announced, photos taken, everyone finally sleeps.",
+    id: "jam-days",
+    day: 3,
+    time: "",
+    title: "Create, play and share",
+    description: "Continue making and sharing games through 31 January. The detailed schedule will be published closer to the event.",
   },
 ];
 
 export const prizes: Prize[] = [
   {
-    rank: "1st Place", 
-    amount: 75000, 
-    perks: ["Winner's trophy", "Internship interviews", "Sponsor goodie kits"], 
+    rank: "1st Place",
+    amount: 75000,
+    perks: ["Winner's trophy", "Internship interviews", "Sponsor goodie kits"],
     highlight: true,
   },
   {
-    rank: "2nd Place", 
-    amount: 45000, 
-    perks: ["Runner-up trophy", "Sponsor goodie kits"], 
+    rank: "2nd Place",
+    amount: 45000,
+    perks: ["Runner-up trophy", "Sponsor goodie kits"],
     highlight: false,
   },
   {
-    rank: "3rd Place", 
-    amount: 25000, 
-    perks: ["Certificate of merit", "Sponsor goodie kits"], 
+    rank: "3rd Place",
+    amount: 25000,
+    perks: ["Certificate of merit", "Sponsor goodie kits"],
     highlight: false,
   },
 ];
 
 export const specialPrizes: Prize[] = [
   {
-    rank: "Best Game Art", 
-    amount: 10000, 
-    perks: ["Certificate"], 
+    rank: "Best Game Art",
+    amount: 10000,
+    perks: ["Certificate"],
     highlight: false,
   },
   {
-    rank: "Best First-Year Team", 
-    amount: 10000, 
-    perks: ["Certificate", "Mentorship session"], 
+    rank: "Best First-Year Team",
+    amount: 10000,
+    perks: ["Certificate", "Mentorship session"],
     highlight: false,
   },
   {
-    rank: "Players' Choice", 
-    amount: 10000, 
-    perks: ["Certificate"], 
+    rank: "Players' Choice",
+    amount: 10000,
+    perks: ["Certificate"],
     highlight: false,
   },
 ];
 
 export const sponsors: Sponsor[] = [
   {
-    name: "Title Sponsor", 
+    name: "Title Sponsor",
     logo: "/sponsors/title.svg",
     tier: "title",
     url: "https://example.com",
   },
   {
-    name: "Gold Sponsor One", 
+    name: "Gold Sponsor One",
     logo: "/sponsors/gold-1.svg",
     tier: "gold",
     url: "https://example.com",
   },
   {
-    name: "Gold Sponsor Two", 
+    name: "Gold Sponsor Two",
     logo: "/sponsors/gold-2.svg",
     tier: "gold",
     url: "https://example.com",
   },
   {
-    name: "Silver Sponsor One", 
+    name: "Silver Sponsor One",
     logo: "/sponsors/silver-1.svg",
     tier: "silver",
     url: "https://example.com",
   },
   {
-    name: "Silver Sponsor Two", 
+    name: "Silver Sponsor Two",
     logo: "/sponsors/silver-2.svg",
     tier: "silver",
     url: "https://example.com",
   },
   {
-    name: "Community Partner", 
+    name: "Community Partner",
     logo: "/sponsors/partner-community.svg",
     tier: "partner",
     url: "https://example.com",
   },
   {
-    name: "Media Partner", 
+    name: "Media Partner",
     logo: "/sponsors/partner-media.svg",
     tier: "partner",
     url: "https://example.com",
   },
   {
-    name: "Food Partner", 
+    name: "Food Partner",
     logo: "/sponsors/partner-food.svg",
     tier: "partner",
     url: "https://example.com",
   },
 ];
-
 export const faqs: FaqItem[] = [
   {
     id: "solo",
     question: "Can I participate solo?",
     answer:
-      "Yes. You can register on your own, and we will help you find teammates at check-in if you want them.", 
+      "Yes. Solo teams are allowed; you can register with one participant.",
   },
   {
     id: "team-size",
     question: "How big can a team be?",
     answer:
-      "Up to 4 members. Teams can mix branches, years and colleges.", 
+      "Teams can have 1 to 4 members. Solo teams are allowed, and members can come from different colleges.",
   },
   {
-    id: "fee",
-    question: "Is there a registration fee?",
-    answer: "No, participation is free for all college students.", 
+    id: "one-team",
+    question: "Can a participant join more than one team?",
+    answer:
+      "No. Each participant can register with one team only. Use a unique email address for each member.",
+  },
+  {
+    id: "unique-team-name",
+    question: "Does each team need a unique name?",
+    answer:
+      "Yes. Team names must be unique, and a team can only be registered once on this site.",
+  },
+  {
+    id: "who-can-join",
+    question: "Can students from other colleges participate?",
+    answer:
+      "Yes. This is an intercollege event, and teams may include members from different colleges.",
+  },
+  {
+    id: "register",
+    question: "How do I register?",
+    answer:
+      "The team lead first submits the team details on this site. Then use the provided link to complete registration on the official Global Game Jam site. Both steps are required.",
+  },
+  {
+    id: "dates",
+    question: "When are the workshop and main jam?",
+    answer:
+      "The workshop is on 22 January 2027. The main jam runs from 29 to 31 January 2027 at IIIT Sri City. Session timings will be announced later.",
   },
   {
     id: "skill",
     question: "Do I need to be an experienced game developer?",
     answer:
-      "Not at all. Beginners are welcome, and mentors are available throughout the event.", 
+      "No. Global Game Jam brings people together to learn, experiment, make games, and share ideas. You can contribute with different skills, not only programming.",
   },
   {
     id: "bring",
     question: "What should I bring?",
     answer:
-      "Your laptop and charger, a valid college ID, any controllers or hardware you plan to use, and an extension board if you have one.", 
+      "Bring a laptop and charger, along with any tools or equipment your team plans to use. The organizers will share a detailed checklist closer to the event.",
   },
   {
-    id: "food",
-    question: "Will food be provided?",
+    id: "fee",
+    question: "Is there a participation fee?",
     answer:
-      "Yes. Meals, snacks and drinks are covered on both days, with vegetarian options.", 
+      "Fee details have not been confirmed yet. Contact IOTA at iota@iiits.in for the latest information.",
   },
   {
-    id: "stay",
-    question: "Is accommodation available?",
+    id: "food-stay",
+    question: "Will meals or accommodation be provided?",
     answer:
-      "Rest areas are available on campus overnight. Hostel accommodation for outstation participants is limited, so ask us early.", 
+      "These arrangements have not been confirmed yet. Please contact IOTA before making travel plans.",
+  },
+  {
+    id: "prizes",
+    question: "What can teams win?",
+    answer:
+      "Prize categories and amounts shown on this site are placeholders. The organizers will confirm the awards later.",
   },
   {
     id: "judging",
-    question: "How are projects judged?",
+    question: "How will games be judged?",
     answer:
-      "On gameplay and fun, originality, technical execution, art and polish, and the quality of your demo.", 
+      "Judging criteria have not been announced yet. The organizers will share them with the event schedule.",
+  },
+  {
+    id: "privacy",
+    question: "Will my registration details be public?",
+    answer:
+      "No. The public team directory displays team names and member counts only. Personal registration details are restricted to event administrators.",
+  },
+  {
+    id: "venue",
+    question: "Where is the event being held?",
+    answer:
+      "The event is hosted at the Indian Institute of Information Technology, Sri City, Andhra Pradesh.",
   },
 ];
 
-// Most senior first: the first entry's soldier stands nearest the throne.
-// Add or remove an entry and the honour guard in the avenue follows.
+// The roster is ordered by role seniority; its first member stands nearest the throne.
 export const team: TeamMember[] = [
   {
-    id: "organizer-1",
-    name: "Organizer One", 
-    role: "Event Lead", 
-    socials: [
-      { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }, 
-    ],
+    id: "faculty-mentor",
+    name: "Dr. Himangshu Sarma",
+    role: "Faculty Mentor",
+    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
   },
   {
-    id: "organizer-2",
-    name: "Organizer Two", 
-    role: "Co-Lead", 
-    socials: [
-      { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }, 
-    ],
+    id: "club-lead",
+    name: "Siddharth K",
+    role: "Club Lead",
+    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
   },
   {
-    id: "organizer-3",
-    name: "Organizer Three", 
-    role: "Tech Lead", 
-    socials: [
-      { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }, 
-    ],
+    id: "club-co-lead",
+    name: "Jyothikiran",
+    role: "Club Co-Lead",
+    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
   },
   {
-    id: "organizer-4",
-    name: "Organizer Four", 
-    role: "Design Lead", 
-    socials: [
-      { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }, 
-    ],
+    id: "sponsorship-lead",
+    name: "Sahasra",
+    role: "Sponsorship Lead",
+    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
   },
   {
-    id: "organizer-5",
-    name: "Organizer Five", 
-    role: "Sponsorship Lead", 
-    socials: [
-      { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }, 
-    ],
+    id: "sponsorship-co-lead",
+    name: "Satyanarayanan",
+    role: "Sponsorship Co-Lead",
+    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
   },
   {
-    id: "organizer-6",
-    name: "Organizer Six", 
-    role: "Operations Lead", 
-    socials: [
-      { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }, 
-    ],
+    id: "krish",
+    name: "Krish",
+    role: "Web Lead & Digital Experience",
+    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
   },
   {
-    id: "organizer-7",
-    name: "Organizer Seven", 
-    role: "Outreach Lead", 
-    socials: [
-      { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }, 
-    ],
-  },
-  {
-    id: "organizer-8",
-    name: "Organizer Eight", 
-    role: "Community Lead", 
-    socials: [
-      { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }, 
-    ],
+    id: "sricharan",
+    name: "Sricharan",
+    role: "Web Lead & AI/ML",
+    socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
   },
 ];
 
 export const teamSection = {
-  eyebrow: "The council",
+  eyebrow: "The event team",
   title: "Meet the organizers",
-  subtitle: "The people running the event.", 
+  subtitle: "The people bringing Global Game Jam to IIIT Sri City.",
   /** {name} is replaced with the member's name. */
   photoAlt: "Photo of {name}",
-  fullCouncil: "Full council",
+  fullCouncil: "Event team",
 };
 
 export const navLinks: NavLink[] = [
   { id: "about", label: "About", href: "#about" },
-  { id: "tracks", label: "Tracks", href: "#tracks" },
+  { id: "tracks", label: "Explore areas", href: "#tracks" },
   { id: "timeline", label: "Timeline", href: "#timeline" },
   { id: "prizes", label: "Prizes", href: "#prizes" },
   { id: "sponsors", label: "Sponsors", href: "#sponsors" },
@@ -538,21 +522,21 @@ export const controlsCard = {
 export const stationLabels: Record<StationId, string> = {
   throne: "THE THRONE",
   noticeboard: "TEAM DIRECTORY",
-  banners: "THE TRACKS",
+  banners: "AREAS TO EXPLORE",
   well: "THE WELL",
   prizeVault: "PRIZE VAULT",
   lanternPath: "LANTERN PATH",
-  avenue: "THE COUNCIL",
+  avenue: "IOTA",
 };
 
 export const stationSubtitles: Record<StationId, string> = {
   throne: "Claim your place",
   noticeboard: "Browse registered teams",
-  banners: "Choose your track",
+  banners: "Explore IOTA's project domains",
   well: "Questions answered",
-  prizeVault: "What you can win",
+  prizeVault: "Prize announcements",
   lanternPath: "The schedule",
-  avenue: "Meet the organizers",
+  avenue: "About the organizing club",
 };
 
 export const hud = { register: "REGISTER", teams: "TEAMS" };
@@ -574,13 +558,13 @@ export const panels = {
 export const registerPanel = {
   eyebrow: "You reached the throne",
   headline: "Your seat is waiting.", 
-  pitch: "Bring up to three friends, ship a playable game in 30 hours and play for the prize pool.", 
+  pitch: "Register solo or with up to three teammates, then complete your official Global Game Jam registration.",
   button: "CLAIM YOUR PLACE",
 };
 
 export const siteMeta = {
   title: "Global Game Jam 2027",
-  description: "Join Global Game Jam 2027 at Sri City IIIT. Explore the event, meet fellow jammers, and make a game together.",
+  description: "Join Global Game Jam 2027 at IIIT Sri City. Attend the 22 January workshop and make games together during the 29–31 January jam.",
 };
 
 interface CreditLink {

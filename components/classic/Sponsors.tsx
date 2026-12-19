@@ -1,4 +1,4 @@
-import { sectionHeadings, sponsorTierLabels, sponsors } from "@/lib/content";
+import { event, sectionHeadings, sponsorTierLabels, sponsors } from "@/lib/content";
 import type { Sponsor } from "@/lib/types";
 import Section from "./Section";
 import SponsorCard from "./SponsorCard";
@@ -33,7 +33,7 @@ const groups = [
 export default function Sponsors() {
   return (
     <Section id="sponsors" {...sectionHeadings.sponsors}>
-      <div className="space-y-10">
+      {!sponsors.length ? <p className="max-w-2xl text-lo">Sponsor and partner details will be announced here. To discuss supporting the event, email <a className="text-accent underline" href={`mailto:${event.contactEmail}`}>{event.contactEmail}</a>.</p> : <div className="space-y-10">
         {groups.map((group) => (
           <div key={group.label}>
             <h3 className="mb-4 font-mono text-sm tracking-widest text-lo uppercase">
@@ -52,7 +52,7 @@ export default function Sponsors() {
             </ul>
           </div>
         ))}
-      </div>
+      </div>}
     </Section>
   );
 }
