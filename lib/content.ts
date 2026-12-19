@@ -366,13 +366,13 @@ export const team: TeamMember[] = [
   {
     id: "krish",
     name: "Krish",
-    role: "Website & Digital Experience Lead",
+    role: "Web Lead & Digital Experience",
     socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
   },
   {
     id: "sricharan",
     name: "Sricharan",
-    role: "Web Systems & AI/ML Lead",
+    role: "Web Lead & AI/ML",
     socials: [{ id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" }],
   },
 ];
