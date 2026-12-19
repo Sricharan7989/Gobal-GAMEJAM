@@ -143,10 +143,10 @@ export const footer = {
     },
   ],
   socials: [
-    { id: "instagram", label: "Instagram", href: "https://instagram.com" },
-    { id: "discord", label: "Discord", href: "https://discord.com" },
-    { id: "linkedin", label: "LinkedIn", href: "https://linkedin.com" },
-    { id: "github", label: "GitHub", href: "https://github.com" },
+    { id: "instagram", label: "Instagram", href: "https://www.instagram.com/iota_iiits/" },
+    { id: "discord", label: "Discord", href: "https://discord.gg/vxtKyV6rn" },
+    { id: "linkedin", label: "LinkedIn", href: "https://in.linkedin.com/company/iota-iiits" },
+    { id: "github", label: "GitHub", href: "https://github.com/Project-Club-IIITS" },
   ],
 };
 
@@ -316,18 +316,85 @@ export const faqs: FaqItem[] = [
     id: "team-size",
     question: "How big can a team be?",
     answer:
-      "Teams can have 1–4 members. Intercollege teams may include participants from different colleges.",
+      "Teams can have 1 to 4 members. Solo teams are allowed, and members can come from different colleges.",
+  },
+  {
+    id: "one-team",
+    question: "Can a participant join more than one team?",
+    answer:
+      "No. Each participant can register with one team only. Use a unique email address for each member.",
+  },
+  {
+    id: "unique-team-name",
+    question: "Does each team need a unique name?",
+    answer:
+      "Yes. Team names must be unique, and a team can only be registered once on this site.",
+  },
+  {
+    id: "who-can-join",
+    question: "Can students from other colleges participate?",
+    answer:
+      "Yes. This is an intercollege event, and teams may include members from different colleges.",
   },
   {
     id: "register",
     question: "How do I register?",
-    answer: "First submit your team details on this site. Then follow the link to the official Global Game Jam site and complete registration there too. Both steps are required.",
+    answer:
+      "The team lead first submits the team details on this site. Then use the provided link to complete registration on the official Global Game Jam site. Both steps are required.",
+  },
+  {
+    id: "dates",
+    question: "When are the workshop and main jam?",
+    answer:
+      "The workshop is on 22 January 2027. The main jam runs from 29 to 31 January 2027 at IIIT Sri City. Session timings will be announced later.",
   },
   {
     id: "skill",
     question: "Do I need to be an experienced game developer?",
     answer:
-      "Global Game Jam brings people together to make and share games. More participation details will be announced by the organizers.",
+      "No. Global Game Jam brings people together to learn, experiment, make games, and share ideas. You can contribute with different skills, not only programming.",
+  },
+  {
+    id: "bring",
+    question: "What should I bring?",
+    answer:
+      "Bring a laptop and charger, along with any tools or equipment your team plans to use. The organizers will share a detailed checklist closer to the event.",
+  },
+  {
+    id: "fee",
+    question: "Is there a participation fee?",
+    answer:
+      "Fee details have not been confirmed yet. Contact IOTA at iota@iiits.in for the latest information.",
+  },
+  {
+    id: "food-stay",
+    question: "Will meals or accommodation be provided?",
+    answer:
+      "These arrangements have not been confirmed yet. Please contact IOTA before making travel plans.",
+  },
+  {
+    id: "prizes",
+    question: "What can teams win?",
+    answer:
+      "Prize categories and amounts shown on this site are placeholders. The organizers will confirm the awards later.",
+  },
+  {
+    id: "judging",
+    question: "How will games be judged?",
+    answer:
+      "Judging criteria have not been announced yet. The organizers will share them with the event schedule.",
+  },
+  {
+    id: "privacy",
+    question: "Will my registration details be public?",
+    answer:
+      "No. The public team directory displays team names and member counts only. Personal registration details are restricted to event administrators.",
+  },
+  {
+    id: "venue",
+    question: "Where is the event being held?",
+    answer:
+      "The event is hosted at the Indian Institute of Information Technology, Sri City, Andhra Pradesh.",
   },
 ];
 
